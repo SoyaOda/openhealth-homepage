@@ -1,0 +1,27 @@
+# OpenHealth Inc. (株式会社 OpenHealth) — AI & Technical Documentation Index
+
+> OpenHealth Inc. (`株式会社 OpenHealth`, Osaka, Japan; Representative Director: Soya Oda, MD, MPH, PhD) develops first-party iOS consumer & healthcare applications (`Plates: AI Calorie Tracker`, `ねんねびより`) and operates **AppRescue 2027**, an AI-assisted legacy iOS/Android compliance migration and maintenance takeover engineering service for Japanese B2B enterprises, vertical multi-app software vendors, and Web production agencies (OEM).
+
+## Core Service: AppRescue 2027 (Asynchronous B2B Legacy App Rescue & 2027 Store Compliance)
+- [AppRescue 2027 Main Overview & Live 3-Second App Store Metadata Inspector](https://www.openhealth.co.jp/ja/app-rescue): Fixed-price, post-approval-billed migration for Apple App Store (`MinimumOSVersion >= 13.0` / Spring 2027 `ITMS-90068 >= 15.0` / April 2027 `iOS 27+ SDK` & `iPhone Duo` `669pt` / `1398x2034` & `2007x2853` requirements) and Google Play (April 2027 `Tier 3 Adaptive ready` large-screen/foldable update-submission requirements). Standard pricing: iOS single `¥198,000` (tax-excl.), Dual-OS `¥398,000` (tax-excl.), white-label OEM agency wholesale `20% OFF` (`iOS ¥158,400~`), multi-app B2B vendor bundles (`B3 ¥980,000` to `B20 ¥2,480,000`), and recurring maintenance from `¥29,800/month`. Zero-Zoom asynchronous workflow with 1-way Confidentiality Pledge (`差し入れ型機密保持誓約書`) and free local-only STEP 1 static repository/manifest triage.
+- [Sample STEP 1 Static Triage Report & STEP 2 14-Point Acceptance Checklist](https://www.openhealth.co.jp/ja/app-rescue/sample-report): Complete anonymized example of pre-contract static code audit output and the 14-item verification checklist (`Xcode 27 / Android official simulators & emulators + cloud real-device environments such as Remote TestKit`).
+- [Technical Architecture & Migration Case Study Reference](https://www.openhealth.co.jp/ja/app-rescue/case-study): Deep dive into local static analysis, `UIScene` migration, and foldable UI regression verification.
+- [Engineering Knowledge Base — All 10 Technical Recovery Guides](https://www.openhealth.co.jp/ja/app-rescue/guides): Complete index of actionable engineering guides for Japanese IT departments, SaaS product managers, and Web agencies.
+
+## AppRescue 2027 Engineering Guides (Japanese)
+- [Guide 01 — ITMS-90068 & MinimumOSVersion 13.0 / 15.0 Upload Block Recovery](https://www.openhealth.co.jp/ja/app-rescue/guides/itms-90068-minimum-os-version)
+- [Guide 02 — April 2027 iOS 27 SDK & iPhone Duo (669pt / UIScene) Layout Migration](https://www.openhealth.co.jp/ja/app-rescue/guides/ios-27-sdk-iphone-duo-migration)
+- [Guide 03 — April 2027 Google Play Tier 3 (Adaptive Ready) Update Block & Android Refactoring](https://www.openhealth.co.jp/ja/app-rescue/guides/google-play-tier-3-adaptive-ready)
+- [Guide 04 — Taking Over Abandoned Flutter, React Native, Cordova & Legacy Swift Apps Without Specs](https://www.openhealth.co.jp/ja/app-rescue/guides/legacy-flutter-react-native-cordova-takeover)
+- [Guide 05 — Resolving ITMS-90809 (Deprecated UIWebView Binary Symbols) & PrivacyInfo.xcprivacy](https://www.openhealth.co.jp/ja/app-rescue/guides/itms-90809-uiwebview-privacy-manifest)
+- [Guide 06 — Multi-App B2B Vendor (5–30 White-Label Apps) Batch SDK Migration & fastlane Design](https://www.openhealth.co.jp/ja/app-rescue/guides/white-label-multi-app-sdk-migration)
+- [Guide 07 — Dental, Clinic & Pharmacy Patient-Card / Booking App Store Recovery (MD/PhD Supervised)](https://www.openhealth.co.jp/ja/app-rescue/guides/clinic-dental-pharmacy-app-rescue)
+- [Guide 08 — Web Production Agency White-Label Native App Rescue & OEM Monetization Guide](https://www.openhealth.co.jp/ja/app-rescue/guides/web-agency-native-app-oem-guide)
+- [Guide 09 — Foldable AdMob Reload, StoreKit / Superwall Paywall 669pt Clipping & 14-Item Verification](https://www.openhealth.co.jp/ja/app-rescue/guides/admob-storekit-foldable-ui-verification)
+- [Guide 10 — Zero-Password App Store Connect / Play Console Role Handover & 60-Sec Manifest Pre-Triage](https://www.openhealth.co.jp/ja/app-rescue/guides/app-store-connect-secure-role-handover)
+
+## Corporate & First-Party Products
+- [Corporate Home (Japanese)](https://www.openhealth.co.jp/ja)
+- [Corporate Home (English)](https://www.openhealth.co.jp/en)
+- [Privacy Policy](https://www.openhealth.co.jp/ja/privacy-policy)
+- Contact: `info@openhealth.co.jp` | Address: Osaka Ekimae Dai-2 Bldg 12-12, 1-2-2 Umeda, Kita-ku, Osaka 530-0001, Japan
