@@ -26,6 +26,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: { ja: `${baseUrl}/ja/app-rescue`, en: `${baseUrl}/en/app-rescue` } },
     },
     {
+      url: `${baseUrl}/ja/app-rescue/case-study`,
+      lastModified: now,
+      alternates: {
+        languages: {
+          ja: `${baseUrl}/ja/app-rescue/case-study`,
+          en: `${baseUrl}/en/app-rescue/case-study`,
+        },
+      },
+    },
+    {
+      url: `${baseUrl}/en/app-rescue/case-study`,
+      lastModified: now,
+      alternates: {
+        languages: {
+          ja: `${baseUrl}/ja/app-rescue/case-study`,
+          en: `${baseUrl}/en/app-rescue/case-study`,
+        },
+      },
+    },
+    {
       url: `${baseUrl}/ja/local-funnels`,
       lastModified: now,
       alternates: { languages: { ja: `${baseUrl}/ja/local-funnels`, en: `${baseUrl}/en/local-funnels` } },

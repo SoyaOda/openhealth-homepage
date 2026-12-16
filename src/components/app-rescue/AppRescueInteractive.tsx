@@ -337,6 +337,201 @@ interface InquiryFormProps {
   variant: 'a' | 'b'
 }
 
+interface LookupResultItem {
+  trackId: number
+  trackName: string
+  sellerName: string
+  bundleId: string
+  version: string
+  minimumOsVersion: string
+  releaseDate: string
+  artworkUrl100: string
+  hasIpadScreenshots: boolean
+  cohort: 'blocked_now' | 'spring_2027' | 'april_2027_sdk' | 'low_risk'
+}
+
+export function LiveAppStoreChecker({ isJa }: { isJa: boolean }) {
+  const [query, setQuery] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [items, setItems] = useState<LookupResultItem[]>([])
+  const [searched, setSearched] = useState(false)
+
+  const executeLookup = async (searchValue: string) => {
+    const trimmed = searchValue.trim()
+    if (trimmed.length < 2) return
+    setLoading(true)
+    setSearched(true)
+    track('app_rescue_live_checker_search')
+    try {
+      const res = await fetch(`/api/app-lookup?q=${encodeURIComponent(trimmed)}`)
+      if (!res.ok) {
+        setItems([])
+        return
+      }
+      const data: unknown = await res.json()
+      if (
+        typeof data === 'object' &&
+        data !== null &&
+        'items' in data &&
+        Array.isArray((data as { items: unknown }).items)
+      ) {
+        setItems((data as { items: LookupResultItem[] }).items)
+      } else {
+        setItems([])
+      }
+    } catch {
+      setItems([])
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const onFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    await executeLookup(query)
+  }
+
+  const badgeForCohort = (cohort: LookupResultItem['cohort']) => {
+    switch (cohort) {
+      case 'blocked_now':
+        return {
+          text: isJa ? '現在すでに再提出不可 (MinOS < 13)' : 'Blocked Now (MinOS < 13)',
+          cls: 'bg-[#FEF2F2] text-[#DC2626] border-[#DC2626]/30',
+        }
+      case 'spring_2027':
+        return {
+          text: isJa ? '2027年春 ITMS-90068 対象 (MinOS < 15)' : 'Spring 2027 Gate (MinOS < 15)',
+          cls: 'bg-amber-50 text-amber-800 border-amber-300',
+        }
+      case 'april_2027_sdk':
+        return {
+          text: isJa ? '2027年4月 iOS 27 SDK 再ビルド対象' : 'April 2027 iOS 27 SDK Required',
+          cls: 'bg-amber-50 text-amber-800 border-amber-300',
+        }
+      case 'low_risk':
+        return {
+          text: isJa ? '直近ビルド・最低OS要件クリア済' : 'Recent Build · MinOS Passed',
+          cls: 'bg-[#ECFDF5] text-[#065F46] border-[#059669]/30',
+        }
+    }
+  }
+
+  return (
+    <div className="rounded-2xl bg-[#090D16] text-white border border-slate-800 shadow-device p-5 sm:p-7 space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold text-[#6EE7B7]">
+            <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+            <span>LIVE APP STORE METADATA INSPECTOR（登録不要・即時照合）</span>
+          </div>
+          <h3 className="text-base sm:text-xl font-extrabold tracking-tight jp-phrase">
+            {isJa
+              ? '3秒セルフチェック：アプリ名またはApp Store URLで「次回更新ブロック有無」を即時照合'
+              : 'Instant Live Check: Verify Any iOS App Against Spring & April 2027 Submission Gates'}
+          </h3>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            setQuery('6756692818')
+            void executeLookup('6756692818')
+          }}
+          className="font-mono text-[11px] text-slate-300 hover:text-white bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 px-3 py-1.5 rounded-lg transition-colors cursor-pointer self-start sm:self-auto shrink-0"
+        >
+          {isJa ? 'サンプル：自社アプリ Plates（適合済例）で試す' : 'Try Sample: Plates (Compliant)'}
+        </button>
+      </div>
+
+      <form onSubmit={onFormSubmit} className="flex flex-col sm:flex-row gap-2.5">
+        <input
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={
+            isJa
+              ? 'アプリ名、運営企業名、または https://apps.apple.com/.../id... を入力'
+              : 'Enter app name, company, or App Store URL / Track ID'
+          }
+          className="flex-1 px-4 py-3 rounded-xl bg-white/[0.08] border border-white/20 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-[#3B82F6]"
+        />
+        <button
+          type="submit"
+          disabled={loading || query.trim().length < 2}
+          className="px-6 py-3 rounded-xl bg-[#175CD3] hover:bg-[#1849A9] disabled:opacity-50 text-white font-bold text-sm transition-colors cursor-pointer whitespace-nowrap"
+        >
+          {loading
+            ? isJa
+              ? 'App Store照合中...'
+              : 'Checking...'
+            : isJa
+              ? '公開メタデータを照合 →'
+              : 'Inspect Metadata →'}
+        </button>
+      </form>
+
+      {searched && !loading && items.length === 0 && (
+        <div className="rounded-xl bg-white/[0.05] border border-white/10 px-4 py-3 text-xs text-slate-300">
+          {isJa
+            ? '日本のApp Store公開情報から該当アプリが見つかりませんでした。上部フォームよりURLをお送りいただければ個別調査いたします。'
+            : 'No matching Japanese App Store listing found. Submit the form above for a manual check.'}
+        </div>
+      )}
+
+      {items.length > 0 && (
+        <div className="grid gap-2.5 pt-1">
+          {items.map((item) => {
+            const badge = badgeForCohort(item.cohort)
+            return (
+              <div
+                key={item.trackId}
+                className="rounded-xl bg-white text-[#0B1220] p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.artworkUrl100}
+                    alt={item.trackName}
+                    width={48}
+                    height={48}
+                    className="h-12 w-12 rounded-xl border border-slate-900/[0.08] shrink-0 object-cover"
+                  />
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-extrabold text-sm text-[#0B1220] truncate max-w-[280px] sm:max-w-[360px]">
+                        {item.trackName}
+                      </span>
+                      <span
+                        className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded border ${badge.cls}`}
+                      >
+                        {badge.text}
+                      </span>
+                    </div>
+                    <div className="font-mono text-[11px] text-[#475467] flex flex-wrap gap-x-3 gap-y-0.5 tnum">
+                      <span>v{item.version}</span>
+                      <span>MinimumOS: iOS {item.minimumOsVersion}</span>
+                      <span>最終更新: {item.releaseDate}</span>
+                      <span className="truncate max-w-[220px]">{item.sellerName}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <a
+                  href={`/${isJa ? 'ja' : 'en'}/app-rescue/diagnosis?id=${item.trackId}`}
+                  onClick={() => track('app_rescue_live_checker_open_report')}
+                  className="inline-flex items-center justify-center gap-1.5 bg-[#0B1220] hover:bg-[#1E293B] text-white font-bold text-xs px-4 py-2.5 rounded-xl whitespace-nowrap shrink-0 transition-colors"
+                >
+                  <span>{isJa ? '1枚技術照合シートを開く' : 'Open Full Audit'}</span>
+                  <span aria-hidden="true" className="font-mono">→</span>
+                </a>
+              </div>
+            )
+          })}
+        </div>
+      )}
+    </div>
+  )
+}
+
 export function DiagnosisInquiryCard({ isJa, variant }: InquiryFormProps) {
   const [company, setCompany] = useState('')
   const [appUrl, setAppUrl] = useState('')
@@ -346,28 +541,28 @@ export function DiagnosisInquiryCard({ isJa, variant }: InquiryFormProps) {
       : 'No active maintenance contract with original developer'
   )
   const [email, setEmail] = useState('')
-  const [submittedBody, setSubmittedBody] = useState<string | null>(null)
+  const [draftMail, setDraftMail] = useState<{ subject: string; body: string } | null>(null)
   const [copied, setCopied] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    track(`app_rescue_form_submit_v_${variant}`)
+    track(`app_rescue_form_draft_v_${variant}`)
 
     const subject = isJa
-      ? `【無料1枚診断申込】${company} / ${appUrl}`
+      ? `【2027年4月アプリ要件・無料一次確認】${company} / ${appUrl}`
       : `[Free April 2027 App Audit] ${company} / ${appUrl}`
 
     const body = isJa
       ? [
           '株式会社OpenHealth AppRescue担当 宛',
           '',
-          '以下のアプリについて、2027年4月ストア規約変更（iPhone Duo / Google Play Tier 3）の無料1枚リスク診断書を申し込みます。',
+          '以下のアプリについて、2027年4月ストア要件（iOS 27 SDK・iPhone Duo / Google Play Tier 3）の無料一次確認を申し込みます。',
           '',
-          `■ 貴社名・屋号：${company}`,
+          `■ 貴社名・団体名：${company}`,
           `■ アプリ名 または ストアURL：${appUrl}`,
           `■ 現在の状況：${situation}`,
           `■ ご担当者メールアドレス：${email}`,
-          `■ 流入プラン軸：Variant ${variant.toUpperCase()}`,
+          `■ 参照プラン：Variant ${variant.toUpperCase()}`,
         ].join('\n')
       : [
           'To: OpenHealth Inc. AppRescue Engineering Team',
@@ -379,16 +574,20 @@ export function DiagnosisInquiryCard({ isJa, variant }: InquiryFormProps) {
           `Variant: ${variant.toUpperCase()}`,
         ].join('\n')
 
-    setSubmittedBody(body)
-    const mailto = `mailto:info@openhealth.co.jp?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    window.location.href = mailto
+    setDraftMail({ subject, body })
+    try {
+      await navigator.clipboard.writeText(body)
+      setCopied(true)
+    } catch {
+      setCopied(false)
+    }
   }
 
   const copyBody = async () => {
-    if (!submittedBody) return
-    await navigator.clipboard.writeText(submittedBody)
+    if (!draftMail) return
+    await navigator.clipboard.writeText(draftMail.body)
     setCopied(true)
-    track('app_rescue_form_copy_fallback')
+    track('app_rescue_form_copy_click')
   }
 
   return (
@@ -487,43 +686,67 @@ export function DiagnosisInquiryCard({ isJa, variant }: InquiryFormProps) {
           type="submit"
           className="w-full py-3.5 px-5 rounded-xl bg-[#175CD3] hover:bg-[#1849A9] text-white font-bold text-sm transition-colors cursor-pointer"
         >
-          {isJa ? '無料で1枚リスク診断書を申し込む →' : 'Request Free 1-Page Audit →'}
+          {isJa ? '無料診断の送信文を作成する（1クリック送信） →' : 'Prepare Inquiry Email (1-Click Send) →'}
         </button>
       </form>
 
-      {submittedBody && (
-        <div className="mt-4 p-3.5 rounded-xl bg-[#ECFDF5] border border-[#059669]/30 space-y-2">
-          <div className="text-xs font-bold text-[#065F46]">
+      {draftMail && (
+        <div className="mt-4 p-4 rounded-xl bg-[#EFF6FF] border-2 border-[#175CD3] space-y-3">
+          <div className="text-xs font-extrabold text-[#1E3A8A] leading-relaxed">
             {isJa
-              ? 'メーラーが起動しない場合は、以下ボタンで内容をコピーして info@openhealth.co.jp 宛にお送りください：'
-              : 'If your mail app did not open, copy the text below and email info@openhealth.co.jp:'}
+              ? '▼ あと1クリックで送信完了です：普段お使いのメール環境を選択して送信してください（本文はクリップボードにもコピー済みです）'
+              : '▼ Choose your email client below to complete sending (text also copied to clipboard):'}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="grid sm:grid-cols-2 gap-2">
+            <a
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=info@openhealth.co.jp&su=${encodeURIComponent(draftMail.subject)}&body=${encodeURIComponent(draftMail.body)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track(`app_rescue_send_gmail_v_${variant}`)}
+              className="inline-flex items-center justify-center px-3 py-2.5 rounded-lg bg-[#175CD3] hover:bg-[#1849A9] text-white text-xs font-bold text-center"
+            >
+              {isJa ? 'Gmail（Web）で開いて送信' : 'Send via Gmail Web'}
+            </a>
+            <a
+              href={`https://outlook.office.com/mail/deeplink/compose?to=info@openhealth.co.jp&subject=${encodeURIComponent(draftMail.subject)}&body=${encodeURIComponent(draftMail.body)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track(`app_rescue_send_outlook_v_${variant}`)}
+              className="inline-flex items-center justify-center px-3 py-2.5 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold text-center"
+            >
+              {isJa ? 'Outlook / M365（Web）で送信' : 'Send via Outlook Web'}
+            </a>
+            <a
+              href={`mailto:info@openhealth.co.jp?subject=${encodeURIComponent(draftMail.subject)}&body=${encodeURIComponent(draftMail.body)}`}
+              onClick={() => track(`app_rescue_send_mailto_v_${variant}`)}
+              className="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-white border border-slate-300 text-[#0B1220] text-xs font-bold text-center hover:bg-slate-50"
+            >
+              {isJa ? 'PC標準メールアプリを起動' : 'Open Default Mail App'}
+            </a>
             <button
               type="button"
               onClick={copyBody}
-              className="px-3 py-1.5 rounded-lg bg-[#059669] text-white text-xs font-bold cursor-pointer"
+              className="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-[#059669] text-white text-xs font-bold cursor-pointer"
             >
               {copied
                 ? isJa
-                  ? 'コピー完了 ✓'
-                  : 'Copied ✓'
+                  ? '本文コピー済 ✓ (info@openhealth.co.jp)'
+                  : 'Copied ✓ (info@openhealth.co.jp)'
                 : isJa
-                  ? '申込テキストをコピー'
+                  ? '申込本文を再コピー'
                   : 'Copy Inquiry Text'}
             </button>
-            <span className="font-mono text-xs text-[#065F46]">info@openhealth.co.jp</span>
           </div>
         </div>
       )}
 
       <div className="mt-4 p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-900/[0.08] text-xs text-[#475467] leading-relaxed">
         <strong className="text-[#0B1220]">
-          {isJa ? '【透明な2段階成果保証ルール】' : '[Transparent 2-Stage Guarantee]'}
+          {isJa ? '【透明な検収後払いルール】' : '[Transparent Post-Approval Billing]'}
         </strong>{' '}
         {isJa
-          ? 'STEP 1（無料）でGitソースコードとストア管理権限を確認し「引き受け可能」と判定した案件は、両ストア審査通過をご確認いただくまで改修費0円（万一不通過なら請求なし／全額返金）を契約書で保証します。'
-          : 'Once Step 1 (free source & store permission check) confirms eligibility, you pay ¥0 until your updated app passes App Store / Google Play review.'}
+          ? 'STEP 1（無料一次確認）で現行ソースコードのビルド再現性とストア管理権限を確認し「定額引き受け可能」と合意した案件は、着手金0円・ストア審査承認および実機確認表の充足をご確認いただくまで改修費をご請求いたしません。'
+          : 'Once Step 1 confirms build reproducibility and store permissions, you pay ¥0 upfront until your updated app passes store review.'}
       </div>
     </div>
   )

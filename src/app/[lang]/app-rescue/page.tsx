@@ -8,6 +8,7 @@ import { type Locale } from '@/lib/i18n'
 import {
   DiagnosisInquiryCard,
   FoldableSimulator,
+  LiveAppStoreChecker,
 } from '@/components/app-rescue/AppRescueInteractive'
 
 export async function generateMetadata(props: {
@@ -50,12 +51,12 @@ export default async function AppRescuePage(props: {
       {/* Urgent Compliance Strip */}
       <div className="bg-[#090D16] text-white border-b border-white/10 px-4 py-2.5 text-center text-xs sm:text-sm font-medium">
         <span className="inline-block font-mono text-[11px] font-bold text-[#FCA5A5] bg-[#DC2626]/25 border border-[#DC2626]/40 px-2 py-0.5 rounded mr-2 tnum">
-          2027.04 DEADLINE · 残り105日
+          2027.04 ENFORCEMENT · 残り約3.5ヶ月
         </span>
         <span>
           {isJa
-            ? 'Apple（iOS 27 SDK / iPhone Duo）＆ Google Play（Tier 3 更新完全ブロック）同時適用に向けた緊急引き継ぎ枠を受付中'
-            : 'Now accepting priority enterprise handovers ahead of the April 2027 Apple & Google Play update block'}
+            ? 'Apple（iOS 27 SDK / MinimumOS 15 / iPhone Duo）＆ Google Play（Tier 3 更新制限）適用に向けた引き継ぎ相談を受付中'
+            : 'Now accepting enterprise app handovers ahead of the April 2027 Apple & Google Play submission requirements'}
         </span>
       </div>
 
@@ -97,11 +98,11 @@ export default async function AppRescuePage(props: {
                   )
                 ) : isJa ? (
                   <>
-                    2027年4月のアプリ更新停止ロックを、
+                    2027年4月のアプリ更新停止リスクを、
                     <br />
-                    <span className="text-[#175CD3]">両ストア審査通過まで費用0円</span>で
+                    <span className="text-[#175CD3]">ストア審査承認まで着手金0円</span>で
                     <br />
-                    完全解除します。
+                    一括解除します。
                   </>
                 ) : (
                   <>
@@ -130,12 +131,12 @@ export default async function AppRescuePage(props: {
                 </div>
 
                 <div className="bg-white rounded-xl p-4 border border-slate-900/[0.08] shadow-whisper">
-                  <div className="font-mono text-2xl font-extrabold text-[#175CD3] tnum">100%</div>
+                  <div className="font-mono text-2xl font-extrabold text-[#175CD3] tnum">後払い</div>
                   <div className="text-xs font-bold text-[#0B1220] mt-1">
-                    {isJa ? 'ストア審査通過・完全成果保証' : 'Store Approval Guarantee'}
+                    {isJa ? 'ストア審査承認後の検収精算' : 'Post-Approval Billing'}
                   </div>
                   <div className="text-[11px] text-[#667085] mt-0.5">
-                    {isJa ? '合格確認まで改修費お支払い不要' : 'Pay nothing if not approved'}
+                    {isJa ? '対象要件の合格確認まで請求0円' : 'Pay after store approval'}
                   </div>
                 </div>
 
@@ -147,7 +148,7 @@ export default async function AppRescuePage(props: {
                     {isJa ? '移行後のAI定額アプリ保守' : 'Ongoing OS Retainer'}
                   </div>
                   <div className="text-[11px] text-[#667085] mt-0.5">
-                    {isJa ? '年2回OS対応保証＋月1軽微修正込' : 'Includes annual OS SDK updates'}
+                    {isJa ? '年次OS適合＋月2h軽微改修込' : 'Includes annual OS SDK updates'}
                   </div>
                 </div>
               </div>
@@ -167,6 +168,11 @@ export default async function AppRescuePage(props: {
               <DiagnosisInquiryCard isJa={isJa} variant={variant} />
             </div>
           </div>
+
+          {/* Instant Self-Serve App Store Metadata Checker */}
+          <div className="max-w-7xl mx-auto mt-10">
+            <LiveAppStoreChecker isJa={isJa} />
+          </div>
         </section>
 
         {/* 2. Interactive Visual Proof: Why April 2027 Breaks Legacy Apps */}
@@ -183,8 +189,8 @@ export default async function AppRescuePage(props: {
               </h2>
               <p className="text-sm sm:text-base text-[#344054] leading-relaxed jp-phrase">
                 {isJa
-                  ? 'Apple と Google が奇しくも同じ「2027年4月」を境に折りたたみ・大画面対応を義務化します。両ストアの規制内容は異なるため、正確な技術理解に基づいた対応が不可欠です。'
-                  : 'Both Apple and Google enforce mandatory foldable and large-screen standards in April 2027—each with distinct technical failure modes.'}
+                  ? 'Apple と Google が奇しくも同じ「2027年4月」から新SDK・大画面品質要件を適用します。公開中のアプリが直ちにストアから消えるわけではありませんが、4月以降は不具合修正・キャンペーン更新・OS不具合対応を含む次回のアップデート提出時に新要件への適合が必須となります。'
+                  : 'Both Apple and Google enforce new SDK and foldable/large-screen standards starting April 2027 for all subsequent app updates.'}
               </p>
 
               <div className="space-y-4">
@@ -273,7 +279,7 @@ export default async function AppRescuePage(props: {
                     <td className="py-4 px-5 font-extrabold text-[#0B1220] bg-[#059669]/[0.05] tnum">
                       iOS単体 198,000円〜 / 両OS 398,000円〜
                       <span className="block text-xs text-[#059669] mt-1">
-                        ※両ストア審査合格まで費用0円（完全成果保証）
+                        ※審査合格＆実機確認完了まで請求0円（検収後払い・6月末まで無償再対応保証）
                       </span>
                     </td>
                   </tr>
@@ -282,12 +288,12 @@ export default async function AppRescuePage(props: {
                     <td className="py-4 px-5 text-[#344054] tnum">月額 80,000〜200,000円</td>
                     <td className="py-4 px-5 text-[#344054]">継続保守なし（連絡途絶リスク）</td>
                     <td className="py-4 px-5 font-extrabold text-[#175CD3] bg-[#059669]/[0.05] tnum">
-                      月額 29,800円〜（年2回OS更新保証込）
+                      月額 29,800円〜／1アプリ（年次OS適合＋月2h軽微改修込）
                     </td>
                   </tr>
                   <tr>
                     <td className="py-4 px-5 font-bold text-[#0B1220]">開発体制・技術証明</td>
-                    <td className="py-4 px-5 text-[#344054]">営業窓口のみ（実作業は下請け丸投げ）</td>
+                    <td className="py-4 px-5 text-[#344054]">アカウント営業窓口（多階層プロジェクト体制）</td>
                     <td className="py-4 px-5 text-[#344054]">個人依存・法人与信なし</td>
                     <td className="py-4 px-5 font-bold text-[#0B1220] bg-[#059669]/[0.05]">
                       株式会社OpenHealth 直轄開発
@@ -369,12 +375,18 @@ export default async function AppRescuePage(props: {
                 <p className="text-xs sm:text-sm text-[#344054] leading-relaxed jp-phrase">
                   代表の小田 惣也（医師・大阪大学医学博士［AI診断学］・ハーバード大学公衆衛生大学院修士）のもと、自社でもマルチモーダルAI栄養管理アプリ『Plates』や育児支援アプリ『ねんねびより』を企画・ネイティブ開発・ストア運用しています。営業ブローカーではなく、一次開発チームが直接コードを引き継ぎます。
                 </p>
-                <div className="pt-1">
+                <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2">
                   <Link
-                    href={`/${locale}`}
+                    href={`/${locale}/app-rescue/case-study`}
                     className="text-xs sm:text-sm font-bold text-[#175CD3] hover:underline"
                   >
-                    株式会社OpenHealth コーポレートトップ・会社概要を見る →
+                    技術移行リファレンス・静的トリアージ仕様を見る →
+                  </Link>
+                  <Link
+                    href={`/${locale}`}
+                    className="text-xs sm:text-sm font-bold text-[#344054] hover:underline"
+                  >
+                    株式会社OpenHealth コーポレートトップ・会社概要 →
                   </Link>
                 </div>
               </div>
@@ -435,19 +447,28 @@ export default async function AppRescuePage(props: {
 
               <div className="bg-white rounded-xl p-6 border border-slate-900/[0.08]">
                 <h3 className="font-extrabold text-sm sm:text-base text-[#0B1220]">
-                  Q. 「審査通過まで費用0円（全額返金保証）」の適用条件を教えてください。
+                  Q. 「審査通過まで費用0円（検収後払い）」の適用条件と4月以降の保証を教えてください。
                 </h3>
                 <p className="text-xs sm:text-sm text-[#344054] mt-2 leading-relaxed jp-phrase">
-                  A. STEP 1の無料診断にて「①最新のソースコードが存在し第三者改変権に問題がないこと」「②貴社名義のストア管理権限にアクセス可能であること」を確認し、当社が「引き受け可能」として確定見積もりを提示・ご契約いただいた案件が対象です。その後、当社の改修によって2027年4月要件のApp Store / Google Play審査を通過できなかった場合、費用は一切ご請求いたしません（着手金も0円です）。
+                  A. STEP 1（無料一次確認）にて「①公開版と一致するソースコード・署名鍵が存在し、元開発会社との契約上改変権限に問題がないこと」「②貴社名義のストア管理権限が利用可能で現行ビルドが再現できること」を確認し、確定見積もりをご提示・ご契約いただいた案件が対象です。着手金は0円で、各OSのストア審査承認および実機確認表の充足をご確認いただいた後に初めてご請求いたします。さらに1〜3月中に先行アップデートした場合も、<strong>2027年6月30日までの初回提出で対象要件（新SDK・大画面UI・必須スクショ）に関する指摘があった場合は無償で再対応</strong>いたします。
                 </p>
               </div>
 
               <div className="bg-white rounded-xl p-6 border border-slate-900/[0.08]">
                 <h3 className="font-extrabold text-sm sm:text-base text-[#0B1220]">
-                  Q. Web制作会社・広告代理店ですが、クライアント企業のアプリ対応を黒子（OEM）でお願いできますか？
+                  Q. お預かりしたソースコードのセキュリティやAIへの入力はどう管理されていますか？
                 </h3>
                 <p className="text-xs sm:text-sm text-[#344054] mt-2 leading-relaxed jp-phrase">
-                  A. はい、大歓迎です。アプリ開発部隊を持たないWeb制作会社様・デザイン会社様向けに、貴社名義でのOEM実務代行およびご紹介パートナー制度をご用意しております。上記フォームの「現在の状況」からOEM相談を選択してお送りください。
+                  A. ソースコードご共有前に必ずNDA（または当社押印済の差し入れ型・機密保持誓約書）を締結いたします。お預かりしたコードや機密情報を外部AIサービス（モデル学習利用されるコンシューマAI等）へ送信することは社内規約で完全禁止しており、ローカル静的解析環境のみで厳格に取り扱います。また、単発改修のみ（初年度保守契約なし：iOS単体19.8万円〜／保守12ヶ月付帯時の初年度総額目安：55.56万円〜・税別）でのご発注も可能です。
+                </p>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 border border-slate-900/[0.08]">
+                <h3 className="font-extrabold text-sm sm:text-base text-[#0B1220]">
+                  Q. ITベンダー・Web制作会社ですが、自社パッケージや顧客アプリの改修を外注・黒子（OEM）で依頼できますか？
+                </h3>
+                <p className="text-xs sm:text-sm text-[#344054] mt-2 leading-relaxed jp-phrase">
+                  A. はい、多数のご相談を想定したパートナー枠をご用意しております。基幹システム開発で社内エンジニア様が多忙なソフトウェアベンダー様や、ネイティブアプリ部門を持たないWeb制作会社様向けに、顧客窓口は貴社のまま1アプリ単位でSDK移行・実機回帰確認・差分納品を行うOEM実務代行を承っております。
                 </p>
               </div>
             </div>
