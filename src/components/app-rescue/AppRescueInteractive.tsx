@@ -335,6 +335,7 @@ export function FoldableSimulator({
 interface InquiryFormProps {
   isJa: boolean
   variant: 'a' | 'b'
+  initialApp?: string
 }
 
 export function DiagnosisShareToolbar({
@@ -580,9 +581,9 @@ export function LiveAppStoreChecker({ isJa }: { isJa: boolean }) {
   )
 }
 
-export function DiagnosisInquiryCard({ isJa, variant }: InquiryFormProps) {
+export function DiagnosisInquiryCard({ isJa, variant, initialApp = '' }: InquiryFormProps) {
   const [company, setCompany] = useState('')
-  const [appUrl, setAppUrl] = useState('')
+  const [appUrl, setAppUrl] = useState(initialApp)
   const [situation, setSituation] = useState(
     isJa
       ? '当時の開発会社と保守契約が切れている／連絡が取れない'

@@ -105,7 +105,7 @@ export default async function AppRescueCaseStudyPage(props: {
                 href={`/${locale}/app-rescue/guides`}
                 className="inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-white/12 border border-white/15 text-slate-200 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition-colors"
               >
-                <span>技術復旧ガイド一覧（全5本） →</span>
+                <span>技術復旧ガイド一覧（全10本） →</span>
               </Link>
             </div>
           </div>
@@ -290,8 +290,8 @@ ESTIMATE: Dual-OS ¥398,000 (¥0 upfront until store approved)`}
                   </div>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B1220] mt-1 jp-phrase">
                     {isJa
-                      ? 'エラーコード・OS要件別の技術復旧ガイド（全5本）'
-                      : 'Deep-Dive Technical Recovery Guides (5 Articles)'}
+                      ? 'エラーコード・OS要件別の技術復旧ガイド（全10本）'
+                      : 'Deep-Dive Technical Recovery Guides (10 Articles)'}
                   </h2>
                 </div>
                 <Link

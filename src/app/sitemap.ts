@@ -6,6 +6,7 @@ const baseUrl = 'https://www.openhealth.co.jp'
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
 
+  // All 10 programmatic SEO technical guides × 2 locales (ja / en) = 20 static guide URLs
   const guideEntries: MetadataRoute.Sitemap = APP_RESCUE_GUIDE_SLUGS.flatMap((slug) => {
     const jaUrl = `${baseUrl}/ja/app-rescue/guides/${slug}`
     const enUrl = `${baseUrl}/en/app-rescue/guides/${slug}`

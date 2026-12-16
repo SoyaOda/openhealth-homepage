@@ -36,7 +36,7 @@ export async function generateMetadata(props: {
 
 export default async function AppRescuePage(props: {
   params: Promise<{ lang: string }>
-  searchParams: Promise<{ v?: string; sim?: string }>
+  searchParams: Promise<{ v?: string; sim?: string; app?: string }>
 }) {
   const { lang } = await props.params
   const query = await props.searchParams
@@ -46,6 +46,7 @@ export default async function AppRescuePage(props: {
   const variant: 'a' | 'b' = query.v === 'b' ? 'b' : 'a'
   const initialSimMode: 'legacy' | 'broken' | 'rescued' =
     query.sim === 'legacy' || query.sim === 'rescued' ? query.sim : 'broken'
+  const initialApp = typeof query.app === 'string' ? query.app.slice(0, 160) : ''
   const guides = getAllAppRescueGuides()
 
   const structuredData = {
@@ -210,7 +211,7 @@ export default async function AppRescuePage(props: {
 
             {/* Right 5 Cols: Conversion Form */}
             <div className="lg:col-span-5 min-w-0">
-              <DiagnosisInquiryCard isJa={isJa} variant={variant} />
+              <DiagnosisInquiryCard isJa={isJa} variant={variant} initialApp={initialApp} />
             </div>
           </div>
 
@@ -442,7 +443,7 @@ export default async function AppRescuePage(props: {
                     href={`/${locale}/app-rescue/guides`}
                     className="text-xs sm:text-sm font-bold text-[#175CD3] hover:underline"
                   >
-                    エラー・要件別の技術復旧ガイド（全5本） →
+                    エラー・要件別の技術復旧ガイド（全10本） →
                   </Link>
                   <Link
                     href={`/${locale}/app-rescue/case-study`}
@@ -514,7 +515,7 @@ export default async function AppRescuePage(props: {
                 href={`/${locale}/app-rescue/guides`}
                 className="inline-flex items-center gap-1.5 font-bold text-xs sm:text-sm text-[#175CD3] hover:underline shrink-0"
               >
-                <span>{isJa ? '技術復旧ガイド一覧（全5本）を見る' : 'View All 5 Engineering Guides'}</span>
+                <span>{isJa ? '技術復旧ガイド一覧（全10本）を見る' : 'View All 10 Engineering Guides'}</span>
                 <span aria-hidden="true" className="font-mono">→</span>
               </Link>
             </div>

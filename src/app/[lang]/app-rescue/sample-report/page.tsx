@@ -292,7 +292,7 @@ export default async function SampleReportPage(props: {
                   href={`/${locale}/app-rescue/guides`}
                   className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-[#0B1220] hover:bg-slate-50"
                 >
-                  技術復旧ガイド一覧（全5本）
+                  技術復旧ガイド一覧（全10本）
                 </Link>
                 <Link
                   href={`/${locale}/app-rescue/case-study`}

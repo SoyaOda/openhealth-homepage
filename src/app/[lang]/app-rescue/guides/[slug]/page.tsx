@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { getDictionary } from '@/lib/dictionary'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import GuideInlineChecker from '@/components/app-rescue/GuideInlineChecker'
 import { i18n, type Locale } from '@/lib/i18n'
 import {
   APP_RESCUE_GUIDE_SLUGS,
@@ -67,6 +68,11 @@ export default async function AppRescueGuideArticlePage(props: {
   const isJa = locale === 'ja'
   const content = guide[locale]
   const relatedGuides = getAllAppRescueGuides().filter((g) => g.slug !== guide.slug)
+  const authorLabel =
+    content.authorAttribution ??
+    (isJa
+      ? '監修・執筆：自社iOSアプリ（Plates等）開発・AIソフトウェア工学の株式会社OpenHealth（代表取締役・博士：小田 惣也）'
+      : 'Authored by OpenHealth Inc. Mobile Engineering (Representative Director: Soya Oda, PhD)')
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -81,7 +87,10 @@ export default async function AppRescueGuideArticlePage(props: {
         mainEntityOfPage: `https://www.openhealth.co.jp/${locale}/app-rescue/guides/${guide.slug}`,
         author: {
           '@type': 'Organization',
-          name: '株式会社OpenHealth（AppRescueエンジニアリングチーム）',
+          name:
+            guide.slug === 'clinic-dental-pharmacy-app-rescue'
+              ? '株式会社OpenHealth（代表取締役・医師・医学博士 小田 惣也）'
+              : '株式会社OpenHealth（AppRescueエンジニアリングチーム・代表取締役 博士 小田 惣也）',
           url: 'https://www.openhealth.co.jp',
         },
         publisher: {
@@ -157,11 +166,7 @@ export default async function AppRescueGuideArticlePage(props: {
 
             {/* Technical Tags & Author Attribution */}
             <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10 text-xs text-slate-300">
-              <div className="jp-phrase">
-                {isJa
-                  ? '監修・執筆：自社iOSアプリ（Plates等）開発・AIソフトウェア工学の株式会社OpenHealth（代表取締役・博士：小田 惣也）'
-                  : 'Authored by OpenHealth Inc. Mobile Engineering (Representative Director: Soya Oda, PhD)'}
-              </div>
+              <div className="jp-phrase">{authorLabel}</div>
               <div className="flex flex-wrap gap-1.5">
                 {guide.targetTags.map((tag) => (
                   <span
@@ -202,6 +207,9 @@ export default async function AppRescueGuideArticlePage(props: {
                   ))}
                 </ul>
               </div>
+
+              {/* Inline 3-Second Live App Store Metadata Checker */}
+              <GuideInlineChecker lang={locale} />
 
               {/* Technical Sections */}
               {content.sections.map((sec) => (
@@ -488,7 +496,7 @@ export default async function AppRescueGuideArticlePage(props: {
           </div>
         </section>
 
-        {/* Internal SEO Cross-Links: Other 4 Technical Guides */}
+        {/* Internal SEO Cross-Links: Other 9 Technical Guides */}
         <section className="py-16 px-4 sm:px-6 bg-white">
           <div className="max-w-6xl mx-auto space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -506,7 +514,7 @@ export default async function AppRescueGuideArticlePage(props: {
                 href={`/${locale}/app-rescue/guides`}
                 className="text-xs sm:text-sm font-bold text-[#175CD3] hover:underline"
               >
-                {isJa ? '技術ガイド一覧（全5本）へ →' : 'View All 5 Guides →'}
+                {isJa ? '技術ガイド一覧（全10本）へ →' : 'View All 10 Guides →'}
               </Link>
             </div>
 

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { getDictionary } from '@/lib/dictionary'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import GuideInlineChecker from '@/components/app-rescue/GuideInlineChecker'
 import { type Locale } from '@/lib/i18n'
 import { getAllAppRescueGuides, type AppRescueGuideLocaleContent } from '@/lib/appRescueGuides'
 
@@ -16,8 +17,8 @@ export async function generateMetadata(props: {
       ? '2027年春・4月 iOS / Android アプリ審査ブロック・保守引き継ぎ技術ガイド一覧 | AppRescue 2027'
       : 'Spring & April 2027 iOS / Android Compliance & Legacy Takeover Engineering Guides | AppRescue 2027',
     description: isJa
-      ? 'ITMS-90068（MinimumOSVersion 15.0）、iOS 27 SDK・iPhone Duo（669pt論理高・UIScene）、Google Play Tier 3（Adaptive ready）、仕様書なし放置アプリ引き継ぎ、ITMS-90809（UIWebView・PrivacyInfo.xcprivacy）の実務復旧ガイド全5本。'
-      : 'In-depth B2B mobile engineering guides covering ITMS-90068, iOS 27 SDK & iPhone Duo 669pt layouts, Google Play Tier 3 Adaptive ready, undocumented legacy app handovers, and ITMS-90809.',
+      ? 'ITMS-90068（MinimumOSVersion 15.0）、iOS 27 SDK・iPhone Duo（669pt論理高・UIScene）、Google Play Tier 3（Adaptive ready）、仕様書なし放置アプリ引き継ぎ、ホワイトラベル複数アプリ一括SDK移行、クリニック診察券アプリ復旧、Web制作会社黒子OEM、AdMob・StoreKit開閉検収、秘密鍵非共有ストア権限委託の実務復旧ガイド全10本。'
+      : 'Ten in-depth B2B mobile engineering guides covering ITMS-90068, iOS 27 SDK & iPhone Duo 669pt layouts, Google Play Tier 3, undocumented legacy handovers, white-label multi-app fastlane migration, clinic patient-card rescue, Web agency OEM, AdMob/StoreKit QA, and zero-password store role delegation.',
     alternates: {
       canonical: `/${lang}/app-rescue/guides`,
       languages: {
@@ -93,7 +94,7 @@ export default async function AppRescueGuidesHubPage(props: {
               </Link>
               <span className="font-mono text-slate-600">/</span>
               <span className="font-mono text-[#6EE7B7] font-semibold">
-                {isJa ? '技術復旧ガイド一覧（全5本）' : 'Engineering Guides (5 Articles)'}
+                {isJa ? '技術復旧ガイド一覧（全10本）' : 'Engineering Guides (10 Articles)'}
               </span>
             </div>
 
@@ -115,8 +116,8 @@ export default async function AppRescueGuidesHubPage(props: {
 
               <p className="text-sm sm:text-base text-slate-300 leading-[1.8] jp-phrase">
                 {isJa
-                  ? '自社iOSアプリ（Plates等）開発・AIソフトウェア工学の株式会社OpenHealth（代表取締役・博士：小田 惣也）が、法人向け放置iOS/Androidアプリの引き継ぎ・再提出時に直面する5大技術ゲートと具体的なコマンド・実装解を体系化しました。情報システム部門での影響調査や社内稟議資料としてご活用ください。'
-                  : 'Authored by OpenHealth Inc. (led by Soya Oda, PhD—shipping first-party iOS apps such as Plates), these five technical guides document exact compiler errors, layout regressions, and handover procedures ahead of the Spring and April 2027 Apple & Google Play submission gates.'}
+                  ? '自社iOSアプリ（Plates等）開発・AIソフトウェア工学の株式会社OpenHealth（代表取締役・博士：小田 惣也）が、法人向け放置iOS/Androidアプリの引き継ぎ・再提出時に直面する技術ゲートと業種・OEM・セキュリティ運用実務（全10本）を体系化しました。情報システム部門での影響調査や社内稟議資料としてご活用ください。'
+                  : 'Authored by OpenHealth Inc. (led by Soya Oda, PhD—shipping first-party iOS apps such as Plates), these ten technical guides document exact compiler errors, layout regressions, multi-app OEM automation, and least-privilege handover procedures ahead of the Spring and April 2027 Apple & Google Play submission gates.'}
               </p>
             </div>
 
@@ -156,18 +157,20 @@ export default async function AppRescueGuidesHubPage(props: {
           </div>
         </section>
 
-        {/* 5 Technical Guides Architectural List */}
-        <section className="py-16 sm:py-20 px-4 sm:px-6 bg-architectural-grid border-b border-slate-900/[0.08]">
-          <div className="max-w-6xl mx-auto space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2">
+        {/* 10 Technical Guides Architectural List */}
+        <section className="py-14 sm:py-20 px-4 sm:px-6 bg-architectural-grid border-b border-slate-900/[0.08]">
+          <div className="max-w-6xl mx-auto space-y-8">
+            <GuideInlineChecker lang={locale} />
+
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-1">
               <div>
                 <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#175CD3]">
-                  TECHNICAL GUIDE INDEX · 01 — 05
+                  TECHNICAL GUIDE INDEX · 01 — 10
                 </div>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B1220] mt-1 jp-phrase">
                   {isJa
-                    ? 'エラーコード・OS要件別の実務復旧ガイド（全5本）'
-                    : 'All 5 Error-Code & Store-Gate Engineering Guides'}
+                    ? 'エラーコード・OS要件・業種OEM別の実務復旧ガイド（全10本）'
+                    : 'All 10 Error-Code, Store-Gate & Enterprise Handover Guides'}
                 </h2>
               </div>
               <div className="font-mono text-xs text-[#667085] tnum">
