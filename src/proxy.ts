@@ -25,6 +25,8 @@ export function proxy(request: NextRequest) {
       '/manifest.json',
       '/favicon.ico',
       '/app-ads.txt',
+      '/llms.txt',
+      '/b8e4f2a9c1d74e63a5f092c81d4e7b3a.txt',
       '/google944bef3c8668483d.html',
       '/robots.txt',
       '/sitemap.xml',
