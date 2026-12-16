@@ -5,6 +5,7 @@ import { getDictionary } from '@/lib/dictionary'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { type Locale } from '@/lib/i18n'
+import { getAllAppRescueGuides } from '@/lib/appRescueGuides'
 
 export async function generateMetadata(props: {
   params: Promise<{ lang: string }>
@@ -35,9 +36,31 @@ export default async function AppRescueCaseStudyPage(props: {
   const locale = (lang === 'en' ? 'en' : 'ja') as Locale
   const dict = await getDictionary(locale)
   const isJa = locale === 'ja'
+  const guides = getAllAppRescueGuides()
+
+  const techArticleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline:
+      '仕様書なし・他社開発レガシーアプリの「2027年春・4月 両ストア新要件」技術移行リファレンス（ITMS-90068 / iPhone Duo 669pt / Google Play Tier 3）',
+    author: {
+      '@type': 'Organization',
+      name: '株式会社OpenHealth',
+      url: 'https://www.openhealth.co.jp',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: '株式会社OpenHealth',
+    },
+    datePublished: '2026-12-16',
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAFC] text-[#0B1220] overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(techArticleSchema) }}
+      />
       <Header dict={dict} lang={locale} />
 
       <main className="flex-1">
@@ -61,8 +84,8 @@ export default async function AppRescueCaseStudyPage(props: {
 
             <p className="text-sm sm:text-base text-slate-300 leading-[1.8] max-w-4xl jp-phrase">
               {isJa
-                ? '本稿では、株式会社OpenHealth（AppRescueエンジニアリングチーム）が他社開発の放置iOS/Androidアプリを引き継ぐ際に実行している「静的コードトリアージ（STEP 1）」から「iPhone Duo 7.6型（縦幅669pt）および Google Play Tier 3 実機回帰テスト（STEP 2）」までの技術工程を公開します。社内稟議・情報システム部門・委託元システム会社様での技術妥当性確認にご活用ください。'
-                : 'How OpenHealth’s engineering pipeline audits, modernizes, and regression-tests undocumented legacy iOS and Android codebases without sending client source code to consumer AI models.'}
+                ? '本稿では、株式会社OpenHealth（AppRescueエンジニアリングチーム）が他社開発の放置iOS/Androidアプリを引き継ぐ際に実行している「静的コードトリアージ（STEP 1）」から「Xcode 27 / Android 公式シミュレータ・エミュレータおよびクラウド実機環境（Remote TestKit等）による14項目検収（STEP 2）」までの技術工程を公開します。Zoom商談不要・メール＆ドキュメント完結での社内稟議・情報システム部門・委託元システム会社様での技術妥当性確認にご活用ください。'
+                : 'How OpenHealth’s Zero-Zoom async engineering pipeline audits, modernizes, and verifies undocumented legacy iOS and Android codebases via official simulators & cloud device environments without sending client source code to consumer AI models.'}
             </p>
 
             <div className="pt-2 flex flex-wrap gap-3">
@@ -71,6 +94,18 @@ export default async function AppRescueCaseStudyPage(props: {
                 className="inline-flex items-center gap-1.5 bg-[#175CD3] hover:bg-[#1849A9] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors"
               >
                 <span>← AppRescue サービス概要・無料照合へ戻る</span>
+              </Link>
+              <Link
+                href={`/${locale}/app-rescue/sample-report`}
+                className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors"
+              >
+                <span>無料診断書＆14項目ストア適合・検収確認表の見本 →</span>
+              </Link>
+              <Link
+                href={`/${locale}/app-rescue/guides`}
+                className="inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-white/12 border border-white/15 text-slate-200 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition-colors"
+              >
+                <span>技術復旧ガイド一覧（全5本） →</span>
               </Link>
             </div>
           </div>
@@ -246,13 +281,53 @@ ESTIMATE: Dual-OS ¥398,000 (¥0 upfront until store approved)`}
               </div>
             </div>
 
+            {/* Section 4: Deep-Dive Technical Guides Internal Links */}
+            <div className="pt-6 border-t border-slate-900/[0.08] space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                  <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#175CD3]">
+                    04 / DEEP-DIVE TECHNICAL GUIDES
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B1220] mt-1 jp-phrase">
+                    {isJa
+                      ? 'エラーコード・OS要件別の技術復旧ガイド（全5本）'
+                      : 'Deep-Dive Technical Recovery Guides (5 Articles)'}
+                  </h2>
+                </div>
+                <Link
+                  href={`/${locale}/app-rescue/guides`}
+                  className="text-xs sm:text-sm font-bold text-[#175CD3] hover:underline"
+                >
+                  {isJa ? 'ガイド一覧ページを開く →' : 'Open Guides Hub →'}
+                </Link>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-3.5">
+                {guides.map((g) => (
+                  <Link
+                    key={g.slug}
+                    href={`/${locale}/app-rescue/guides/${g.slug}`}
+                    className="group rounded-xl p-4 bg-[#FAFAFC] border border-slate-900/[0.08] hover:border-[#175CD3]/50 transition-colors space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between font-mono text-[11px]">
+                      <span className="font-bold text-[#175CD3] tnum">GUIDE {g.order}</span>
+                      <span className="text-[#667085]">{g.targetTags[0]}</span>
+                    </div>
+                    <div className="text-xs sm:text-sm font-extrabold text-[#0B1220] group-hover:text-[#175CD3] transition-colors leading-snug jp-phrase">
+                      {g[locale].title}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
             <div className="rounded-2xl bg-[#090D16] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div className="space-y-1.5">
                 <h3 className="text-base sm:text-lg font-extrabold jp-phrase">
-                  貴社アプリまたは顧問先アプリの公開メタデータ照合・一次コード確認（0円）
+                  貴社アプリまたは顧問先アプリの公開メタデータ照合・一次コード確認（0円・Zoom商談不要）
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 jp-phrase">
-                  事業会社様の直接ご依頼、ソフトウェアベンダー様の外注切り出し、Web制作会社様の黒子OEM提携まで柔軟に対応いたします。
+                  署名不要の差し入れ型機密保持誓約書PDF＋0円一次コード静的診断 → ストア審査承認後の検収精算まで、メール＆ドキュメント完結で対応いたします。
                 </p>
               </div>
               <Link

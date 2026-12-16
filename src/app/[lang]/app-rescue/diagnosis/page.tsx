@@ -5,6 +5,7 @@ import { getDictionary } from '@/lib/dictionary'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { type Locale } from '@/lib/i18n'
+import { DiagnosisShareToolbar } from '@/components/app-rescue/AppRescueInteractive'
 
 interface ItunesAppRecord {
   trackId: number
@@ -107,8 +108,8 @@ export default async function DynamicDiagnosisPage(props: {
             <h1 className="text-xl font-extrabold">
               対象アプリの公開情報が見つかりませんでした
             </h1>
-            <p className="text-sm text-[#344054]">
-              下記ページよりアプリ名またはストアURLをお送りいただければ、1営業日以内に公開メタデータおよび実機表示の検証結果をご共有いたします。
+            <p className="text-sm text-[#344054] jp-phrase">
+              下記ページよりアプリ名またはストアURLをお送りいただければ、Zoom商談不要・メール＆ドキュメント完結で1営業日以内に公開メタデータおよび公式シミュレータ＋クラウド実機環境による表示検証結果をご共有いたします。
             </p>
             <Link
               href={`/${locale}/app-rescue#diagnosis`}
@@ -187,6 +188,22 @@ export default async function DynamicDiagnosisPage(props: {
               App Store 公開API（Track ID: <code className="font-mono">{app.trackId}</code>）の技術メタデータに基づく自動照合結果です。
               現在ストアで公開中のアプリが直ちに削除・利用停止になるものではありませんが、<strong>今後アプリの修正・機能更新・キャンペーン変更等を提出する際</strong>に下記要件への適合が必要となります。
             </div>
+
+            <DiagnosisShareToolbar
+              trackId={app.trackId}
+              trackName={app.trackName}
+              version={app.version}
+              minimumOsVersion={app.minimumOsVersion}
+              statusSummary={
+                isLowRisk
+                  ? '直近ビルド・最低OS要件クリア済（低リスク）'
+                  : isBlockedNowMinOs
+                    ? `対応OS下限 iOS ${app.minimumOsVersion}（現行提出基準 iOS 13.0+ 未達により現在再提出不可）`
+                    : isBlockedSpring2027MinOs
+                      ? `対応OS下限 iOS ${app.minimumOsVersion}（2027年春 ITMS-90068 iOS 15.0+ 提出制限対象）`
+                      : `最終更新 ${releaseStr}（2027年4月 iOS 27+ SDK / iPhone Duo 再ビルド対象）`
+              }
+            />
 
             {/* App Metadata Header */}
             <div className="bg-[#FAFAFC] border border-slate-900/[0.08] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
@@ -281,7 +298,7 @@ export default async function DynamicDiagnosisPage(props: {
                     <p className="text-[#344054] leading-relaxed jp-phrase">
                       {isPreIos27Sdk
                         ? `最終リリース（${releaseStr}）が iOS 27 SDK 公開前のため、2027年4月以降にアップデートを提出する際は新SDKでの再ビルドおよび iPhone Duo スクリーンショット要件への対応が必要です。`
-                        : `直近（${releaseStr}）にビルド・公開されています。すでに iOS 27 SDK 以降でビルドされている場合は、実機での669pt低縦幅レイアウト崩れがないかのみご確認ください。`}
+                        : `直近（${releaseStr}）にビルド・公開されています。すでに iOS 27 SDK 以降でビルドされている場合は、Xcode 27 公式シミュレータおよびクラウド実機環境（Remote TestKit等）での669pt低縦幅レイアウト崩れがないかのみご確認ください。`}
                     </p>
                   </div>
 
@@ -328,7 +345,7 @@ export default async function DynamicDiagnosisPage(props: {
 
                   <p className="text-xs text-slate-200 leading-relaxed jp-phrase">
                     {hasIpad
-                      ? 'iPad用レイアウト登録がありますが、iPhone Duo展開時は縦幅が669ptと低く中央に折り目領域があるため、新SDKビルド時に下部ボタン見切れがないかの実機確認を推奨します。'
+                      ? 'iPad用レイアウト登録がありますが、iPhone Duo展開時は縦幅が669ptと低く中央に折り目領域があるため、新SDKビルド時に下部ボタン見切れがないかの公式シミュレータ＋クラウド実機検証を推奨します。'
                       : '現在iPhone縦長画面のみで登録されているため、iOS 27+ SDKで再ビルドして黒帯保護が解除されると、展開時（縦幅669pt）に下部ボタン見切れや中央折り目干渉が起きやすい構成です。'}
                   </p>
                 </div>
@@ -340,14 +357,20 @@ export default async function DynamicDiagnosisPage(props: {
               <div className="space-y-1.5 max-w-2xl">
                 <h2 className="text-base sm:text-lg font-extrabold text-[#0B1220] jp-phrase">
                   {isLowRisk
-                    ? '次回更新時の実機確認や、定額アプリ保守（月額29,800円〜）のご相談はこちら'
-                    : '【一次コード診断0円・検収後払い】2027年4月以降の更新予定がある場合の技術引き継ぎ'}
+                    ? '次回更新時の14項目ストア適合・検収確認や、定額アプリ保守（月額29,800円〜）のご相談はこちら'
+                    : '【Zoom商談不要・0円一次コード静的診断】2027年4月以降の更新予定がある場合の技術引き継ぎ'}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#344054] leading-relaxed jp-phrase">
-                  当時の開発会社との保守契約が終了している場合や、社内エンジニアが基幹開発で多忙な場合、株式会社OpenHealthにてNDA締結のうえ<strong>現行ソースコードのビルド再現性確認（一次判定無料）〜新SDK改修・審査通過（検収後払い・iOS単体19.8万円〜）</strong>を黒子・直販問わずお引き受けしております。
+                  当時の開発会社との保守契約が終了している場合や、社内エンジニアが基幹開発で多忙な場合、株式会社OpenHealthにて<strong>署名不要の差し入れ型機密保持誓約書PDF＋0円一次コード静的診断 → Xcode 27 / Android 公式シミュレータ・エミュレータおよびクラウド実機環境（Remote TestKit等）による14項目検収 → ストア審査承認後の検収精算（iOS単体19.8万円〜）</strong>までメール＆ドキュメント完結でお引き受けしております。
                 </p>
               </div>
-              <div className="shrink-0">
+              <div className="shrink-0 flex flex-col sm:flex-row gap-2.5">
+                <Link
+                  href={`/${locale}/app-rescue/sample-report`}
+                  className="inline-flex items-center justify-center px-4 py-3.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0B1220] font-bold text-xs sm:text-sm whitespace-nowrap"
+                >
+                  無料診断書の実物見本を見る
+                </Link>
                 <Link
                   href={`/${locale}/app-rescue#diagnosis`}
                   className="inline-flex items-center justify-center gap-1.5 bg-[#175CD3] hover:bg-[#1849A9] text-white font-bold text-sm px-5 py-3.5 rounded-xl transition-colors whitespace-nowrap"

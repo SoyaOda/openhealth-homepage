@@ -1,9 +1,28 @@
 import type { MetadataRoute } from 'next'
+import { APP_RESCUE_GUIDE_SLUGS } from '@/lib/appRescueGuides'
 
 const baseUrl = 'https://www.openhealth.co.jp'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
+
+  const guideEntries: MetadataRoute.Sitemap = APP_RESCUE_GUIDE_SLUGS.flatMap((slug) => {
+    const jaUrl = `${baseUrl}/ja/app-rescue/guides/${slug}`
+    const enUrl = `${baseUrl}/en/app-rescue/guides/${slug}`
+    return [
+      {
+        url: jaUrl,
+        lastModified: now,
+        alternates: { languages: { ja: jaUrl, en: enUrl } },
+      },
+      {
+        url: enUrl,
+        lastModified: now,
+        alternates: { languages: { ja: jaUrl, en: enUrl } },
+      },
+    ]
+  })
+
   return [
     {
       url: `${baseUrl}/ja`,
@@ -45,6 +64,47 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     },
+    {
+      url: `${baseUrl}/ja/app-rescue/sample-report`,
+      lastModified: now,
+      alternates: {
+        languages: {
+          ja: `${baseUrl}/ja/app-rescue/sample-report`,
+          en: `${baseUrl}/en/app-rescue/sample-report`,
+        },
+      },
+    },
+    {
+      url: `${baseUrl}/en/app-rescue/sample-report`,
+      lastModified: now,
+      alternates: {
+        languages: {
+          ja: `${baseUrl}/ja/app-rescue/sample-report`,
+          en: `${baseUrl}/en/app-rescue/sample-report`,
+        },
+      },
+    },
+    {
+      url: `${baseUrl}/ja/app-rescue/guides`,
+      lastModified: now,
+      alternates: {
+        languages: {
+          ja: `${baseUrl}/ja/app-rescue/guides`,
+          en: `${baseUrl}/en/app-rescue/guides`,
+        },
+      },
+    },
+    {
+      url: `${baseUrl}/en/app-rescue/guides`,
+      lastModified: now,
+      alternates: {
+        languages: {
+          ja: `${baseUrl}/ja/app-rescue/guides`,
+          en: `${baseUrl}/en/app-rescue/guides`,
+        },
+      },
+    },
+    ...guideEntries,
     {
       url: `${baseUrl}/ja/local-funnels`,
       lastModified: now,

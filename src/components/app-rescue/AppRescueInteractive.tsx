@@ -49,10 +49,10 @@ export function FoldableSimulator({
       <div className="px-5 py-3.5 bg-[#111827] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#3B82F6]" />
-          <span className="font-mono text-xs sm:text-[13px] font-bold text-white">
+          <span className="font-mono text-xs sm:text-[13px] font-bold text-white jp-phrase">
             {isJa
-              ? 'iPhone Duo（7.6型展開・2007×2853）実機レイアウト検証'
-              : 'iPhone Duo (7.6" Unfolded · 2007×2853) Layout Preview'}
+              ? 'iPhone Duo（7.6型展開・2007×2853）公式シミュレータ＋クラウド実機14項目検収'
+              : 'iPhone Duo (7.6" Unfolded · 2007×2853) Official Simulator + Cloud Device Check'}
           </span>
         </div>
         <span className="font-mono text-xs text-slate-300 bg-white/[0.06] px-2.5 py-0.5 rounded-md border border-white/10 tnum">
@@ -337,6 +337,51 @@ interface InquiryFormProps {
   variant: 'a' | 'b'
 }
 
+export function DiagnosisShareToolbar({
+  trackId,
+  trackName,
+  version,
+  minimumOsVersion,
+  statusSummary,
+}: {
+  trackId: number
+  trackName: string
+  version: string
+  minimumOsVersion: string
+  statusSummary: string
+}) {
+  const [copiedShare, setCopiedShare] = useState(false)
+
+  const handleCopyShare = async () => {
+    const shareUrl = `https://www.openhealth.co.jp/ja/app-rescue/diagnosis?id=${trackId}`
+    const summary = [
+      `【社内確認用】公式iOSアプリ「${trackName}」（v${version} / MinimumOS: iOS ${minimumOsVersion}）の2027年春・4月ストア提出要件照合メモ`,
+      `・公開メタデータ判定：${statusSummary}`,
+      `・技術照合シートURL：${shareUrl}`,
+      `・無料一次コード確認・検収後払い詳細：https://www.openhealth.co.jp/ja/app-rescue`,
+    ].join('\n')
+    await navigator.clipboard.writeText(summary)
+    setCopiedShare(true)
+    track('app_rescue_diagnosis_internal_share_copy')
+  }
+
+  return (
+    <div className="rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="text-xs text-[#1E3A8A] leading-relaxed jp-phrase">
+        <strong>社内稟議・情報システム部門・開発委託先への共有用：</strong>
+        Slack / Teams / メールにそのまま貼れる「技術照合サマリー＋本シートURL」を1クリックでコピーできます。
+      </div>
+      <button
+        type="button"
+        onClick={handleCopyShare}
+        className="inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-[#175CD3] hover:bg-[#1849A9] text-white text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+      >
+        {copiedShare ? '社内共有テキストをコピー済 ✓' : '社内共有用サマリー＆URLをコピー'}
+      </button>
+    </div>
+  )
+}
+
 interface LookupResultItem {
   trackId: number
   trackName: string
@@ -417,7 +462,10 @@ export function LiveAppStoreChecker({ isJa }: { isJa: boolean }) {
   }
 
   return (
-    <div className="rounded-2xl bg-[#090D16] text-white border border-slate-800 shadow-device p-5 sm:p-7 space-y-4">
+    <div
+      id="live-checker"
+      className="scroll-mt-24 rounded-2xl bg-[#090D16] text-white border border-slate-800 shadow-device p-5 sm:p-7 space-y-4"
+    >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold text-[#6EE7B7]">
@@ -591,26 +639,37 @@ export function DiagnosisInquiryCard({ isJa, variant }: InquiryFormProps) {
   }
 
   return (
-    <div id="diagnosis" className="bg-white rounded-2xl border border-slate-900/[0.10] shadow-device p-6 sm:p-8">
-      <div className="flex items-center justify-between gap-2 mb-2.5">
+    <div
+      id="diagnosis"
+      className="scroll-mt-24 bg-white rounded-2xl border border-slate-900/[0.10] shadow-device p-6 sm:p-8"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
         <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#059669] bg-[#059669]/[0.08] border border-[#059669]/20 px-2.5 py-0.5 rounded-full">
           {isJa ? 'STEP 1 · 完全無料（0円）' : 'STEP 1 · 100% FREE AUDIT'}
         </span>
-        <span className="font-mono text-xs text-[#667085] tnum">
-          {isJa ? '翌営業日以内に回答' : '1-Day Turnaround'}
+        <span className="font-mono text-[11px] font-bold text-[#175CD3] bg-[#175CD3]/[0.08] border border-[#175CD3]/20 px-2.5 py-0.5 rounded-full">
+          {isJa ? 'Zoom商談不要・メール＆ドキュメント完結' : 'Zero-Zoom · 100% Async Text'}
         </span>
       </div>
 
       <h3 className="text-base sm:text-lg font-extrabold text-[#0B1220] leading-snug jp-phrase">
         {isJa
-          ? '無料：御社アプリの「4月停止リスク1枚診断書」'
+          ? '無料：御社アプリの「4月停止リスク1枚診断書」（翌営業日以内にメール送付）'
           : 'Request Your Free 1-Page April 2027 Risk Audit'}
       </h3>
-      <p className="text-xs sm:text-sm text-[#475467] mt-1.5 mb-5 leading-relaxed jp-phrase">
+      <p className="text-xs sm:text-sm text-[#475467] mt-1.5 mb-3.5 leading-relaxed jp-phrase">
         {isJa
-          ? '公開ストア情報から表示崩れ・更新ロック対象かを事前診断してお送りします。しつこい営業電話は一切いたしません。'
-          : 'Send your App Store / Google Play name or URL. No cold sales calls—receive a visual technical diagnosis within 1 business day.'}
+          ? '公開ストア情報から表示崩れ・更新ロック対象かを事前診断してお送りします。しつこい営業電話や事前Zoomヒアリングは一切ございません。'
+          : 'Send your App Store / Google Play name or URL. Zero sales calls or Zoom meetings—receive a written technical diagnosis within 1 business day.'}
       </p>
+      <div className="mb-4 rounded-xl bg-[#FAFAFC] border border-slate-900/[0.08] px-3.5 py-2.5 text-[11.5px] text-[#344054] leading-relaxed jp-phrase">
+        <strong className="text-[#0B1220]">
+          {isJa ? '非同期テキスト完結フロー：' : 'Zero-Zoom Async Flow: '}
+        </strong>
+        {isJa
+          ? '署名不要の差し入れ型機密保持誓約書PDF＋0円一次コード静的診断 → ストア審査承認後の検収精算までメール＆ドキュメントのみで完結可能です。'
+          : '1-way signed Confidentiality Pledge PDF + ¥0 static repo triage → post-approval billing, completed asynchronously via email & documents.'}
+      </div>
 
       <form onSubmit={handleSubmit} className="space-y-3.5">
         <div>
@@ -740,13 +799,13 @@ export function DiagnosisInquiryCard({ isJa, variant }: InquiryFormProps) {
         </div>
       )}
 
-      <div className="mt-4 p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-900/[0.08] text-xs text-[#475467] leading-relaxed">
+      <div className="mt-4 p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-900/[0.08] text-xs text-[#475467] leading-relaxed jp-phrase">
         <strong className="text-[#0B1220]">
           {isJa ? '【透明な検収後払いルール】' : '[Transparent Post-Approval Billing]'}
         </strong>{' '}
         {isJa
-          ? 'STEP 1（無料一次確認）で現行ソースコードのビルド再現性とストア管理権限を確認し「定額引き受け可能」と合意した案件は、着手金0円・ストア審査承認および実機確認表の充足をご確認いただくまで改修費をご請求いたしません。'
-          : 'Once Step 1 confirms build reproducibility and store permissions, you pay ¥0 upfront until your updated app passes store review.'}
+          ? 'STEP 1（無料一次確認）で現行ソースコードのビルド再現性とストア管理権限を確認し「定額引き受け可能」と合意した案件は、着手金0円・ストア審査承認および14項目ストア適合・検収確認表（Xcode 27 / Android 公式シミュレータ・エミュレータおよびクラウド実機環境［Remote TestKit等］による検証）の充足をご確認いただくまで改修費をご請求いたしません。'
+          : 'Once Step 1 confirms build reproducibility and store permissions, you pay ¥0 upfront until your updated app passes our 14-point official simulator + cloud-device verification and store review.'}
       </div>
     </div>
   )

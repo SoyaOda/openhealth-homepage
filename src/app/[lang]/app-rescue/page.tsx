@@ -5,6 +5,7 @@ import { getDictionary } from '@/lib/dictionary'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { type Locale } from '@/lib/i18n'
+import { getAllAppRescueGuides } from '@/lib/appRescueGuides'
 import {
   DiagnosisInquiryCard,
   FoldableSimulator,
@@ -45,9 +46,53 @@ export default async function AppRescuePage(props: {
   const variant: 'a' | 'b' = query.v === 'b' ? 'b' : 'a'
   const initialSimMode: 'legacy' | 'broken' | 'rescued' =
     query.sim === 'legacy' || query.sim === 'rescued' ? query.sim : 'broken'
+  const guides = getAllAppRescueGuides()
+
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: 'AppRescue 2027（他社開発iOS/Androidアプリの2027年4月ストア要件改修・定額保守引き継ぎ）',
+        provider: {
+          '@type': 'Organization',
+          name: '株式会社OpenHealth',
+          url: 'https://www.openhealth.co.jp',
+        },
+        areaServed: 'JP',
+        description:
+          '仕様書なし・前任者不在のiOS/Androidアプリを対象に、ITMS-90068 (MinimumOSVersion 15.0)・iOS 27 SDK (iPhone Duo 669pt)・Google Play Tier 3大画面要件への適合改修を一次コード調査0円・検収後払いで代行。',
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: '設計書や仕様書が残っておらず当時の開発会社と連絡が取れなくても対応可能ですか？',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'はい。現行ソースコード（GitまたはZIP）とストアアカウント管理権限があれば、ローカル静的解析CLIにより依存関係と画面構成を解析し、無料で一次引き受け判定と確定見積もりを提示します。',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'ITMS-90068（MinimumOSVersion 15.0）や2027年4月のiPhone Duo・Google Play Tier 3要件とは何ですか？',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'App Store Connectでは2026年9月よりiOS 13未満、2027年春よりiOS 15未満のビルド提出が制限され、2027年4月からはiOS 27+ SDKとiPhone Duoスクリーンショット提出、およびGoogle Play Tier 3大画面品質未達アプリの更新制限が適用されます。',
+            },
+          },
+        ],
+      },
+    ],
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAFC] text-[#0B1220] overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       {/* Urgent Compliance Strip */}
       <div className="bg-[#090D16] text-white border-b border-white/10 px-4 py-2.5 text-center text-xs sm:text-sm font-medium">
         <span className="inline-block font-mono text-[11px] font-bold text-[#FCA5A5] bg-[#DC2626]/25 border border-[#DC2626]/40 px-2 py-0.5 rounded mr-2 tnum">
@@ -279,7 +324,7 @@ export default async function AppRescuePage(props: {
                     <td className="py-4 px-5 font-extrabold text-[#0B1220] bg-[#059669]/[0.05] tnum">
                       iOS単体 198,000円〜 / 両OS 398,000円〜
                       <span className="block text-xs text-[#059669] mt-1">
-                        ※審査合格＆実機確認完了まで請求0円（検収後払い・6月末まで無償再対応保証）
+                        ※審査合格＆14項目ストア適合・検収確認完了まで請求0円（検収後払い・6月末まで無償再対応保証）
                       </span>
                     </td>
                   </tr>
@@ -313,26 +358,37 @@ export default async function AppRescuePage(props: {
           <div className="max-w-7xl mx-auto space-y-16">
             <div>
               <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#175CD3] mb-3">
-                ZERO-RISK WORKFLOW
+                ZERO-RISK &amp; ZERO-ZOOM ASYNC WORKFLOW
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#0B1220] mb-8 jp-phrase">
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#0B1220] mb-3 jp-phrase">
                 {isJa
-                  ? '「お金を払ったのに直らなかった」が構造的に起きない3ステップ'
-                  : 'Three Steps Designed for Zero Financial Risk'}
+                  ? 'Zoom商談不要・メール＆ドキュメント完結。「直らなかった」が構造的に起きない3ステップ'
+                  : 'Zero-Zoom Async Completion: Three Steps Designed for Zero Financial Risk'}
               </h2>
+              <p className="text-xs sm:text-sm text-[#344054] mb-8 leading-relaxed jp-phrase">
+                {isJa
+                  ? '多忙な情報システム部門・開発リーダー・事業責任者様向けに、営業電話やオンライン会議を一切挟まず「署名不要の差し入れ型機密保持誓約書PDF＋0円一次コード静的診断 → ストア審査承認後の検収精算」までテキストのみで完結いただけます。'
+                  : 'Designed for busy engineering leads and enterprise owners: complete NDA pledge, ¥0 static repository triage, simulator + cloud-device verification, and post-approval settlement 100% asynchronously.'}
+              </p>
 
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="rounded-2xl p-6 border border-slate-900/[0.09] bg-[#FAFAFC] space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-bold text-slate-500">STEP 01</span>
-                    <span className="font-mono text-sm font-extrabold text-[#059669] tnum">¥0（無料）</span>
+                    <span className="font-mono text-sm font-extrabold text-[#059669] tnum">¥0（Zoom不要）</span>
                   </div>
                   <h3 className="text-lg font-extrabold text-[#0B1220]">
-                    1枚リスク診断 ＆ コード・権限確認
+                    差し入れ型NDA送付 ＆ 0円一次コード静的診断
                   </h3>
                   <p className="text-xs sm:text-sm text-[#344054] leading-relaxed jp-phrase">
-                    NDA締結のうえ、Gitリポジトリ（またはZIP）と Apple / Google ストア権限の有無を確認。最新 Xcode 27.1 環境でのビルド可否と確定見積もりを3営業日以内に提示します（ここまで完全無料）。
+                    当社押印済・貴社署名不要の「差し入れ型機密保持誓約書PDF」をメール送付のうえ、Gitリポジトリ（またはZIP）とストア権限有無をローカル静的解析。Xcode 27.1 環境でのビルド可否と確定見積もりを書面提示します（ここまで0円）。
                   </p>
+                  <Link
+                    href={`/${locale}/app-rescue/sample-report`}
+                    className="inline-block text-xs font-bold text-[#175CD3] hover:underline pt-1"
+                  >
+                    無料で届く診断書＆14項目ストア適合・検収確認表の実物見本 →
+                  </Link>
                 </div>
 
                 <div className="rounded-2xl p-6 border-2 border-[#175CD3] bg-white shadow-whisper space-y-3">
@@ -341,10 +397,10 @@ export default async function AppRescuePage(props: {
                     <span className="font-mono text-sm font-extrabold text-[#175CD3]">審査合格まで ¥0</span>
                   </div>
                   <h3 className="text-lg font-extrabold text-[#0B1220]">
-                    UI崩れ改修・必須スクショ生成・審査代行
+                    UI崩れ改修・14項目検収・両ストア審査代行
                   </h3>
                   <p className="text-xs sm:text-sm text-[#344054] leading-relaxed jp-phrase">
-                    iPhone Duo / Android Tier 3 のレイアウト適合、必須解像度スクリーンショット一式の生成、両ストアへの審査提出まで一括代行。<strong>審査合格を管理画面でご確認いただいた後に初めてご請求</strong>いたします。
+                    iPhone Duo / Android Tier 3 のレイアウト適合、Xcode 27 / Android 公式シミュレータ・エミュレータおよびクラウド実機環境（Remote TestKit等）による14項目検収、必須解像度スクショ生成、審査提出まで一括代行。<strong>ストア審査承認後の検収精算</strong>となります。
                   </p>
                 </div>
 
@@ -377,16 +433,28 @@ export default async function AppRescuePage(props: {
                 </p>
                 <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2">
                   <Link
+                    href={`/${locale}/app-rescue/sample-report`}
+                    className="text-xs sm:text-sm font-bold text-[#059669] hover:underline"
+                  >
+                    無料診断書＆14項目ストア適合・検収確認表の見本を見る →
+                  </Link>
+                  <Link
+                    href={`/${locale}/app-rescue/guides`}
+                    className="text-xs sm:text-sm font-bold text-[#175CD3] hover:underline"
+                  >
+                    エラー・要件別の技術復旧ガイド（全5本） →
+                  </Link>
+                  <Link
                     href={`/${locale}/app-rescue/case-study`}
                     className="text-xs sm:text-sm font-bold text-[#175CD3] hover:underline"
                   >
-                    技術移行リファレンス・静的トリアージ仕様を見る →
+                    技術移行リファレンスを見る →
                   </Link>
                   <Link
                     href={`/${locale}`}
                     className="text-xs sm:text-sm font-bold text-[#344054] hover:underline"
                   >
-                    株式会社OpenHealth コーポレートトップ・会社概要 →
+                    コーポレートトップ・会社概要 →
                   </Link>
                 </div>
               </div>
@@ -423,8 +491,75 @@ export default async function AppRescuePage(props: {
           </div>
         </section>
 
+        {/* 4.5 Programmatic Technical Guides Hub Section (Internal SEO Link Equity) */}
+        <section className="py-20 px-4 sm:px-6 bg-[#FAFAFC] border-b border-slate-900/[0.08]">
+          <div className="max-w-7xl mx-auto space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-2 max-w-3xl">
+                <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#175CD3]">
+                  ENGINEERING KNOWLEDGE BASE · TECHNICAL GUIDES
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#0B1220] jp-phrase">
+                  {isJa
+                    ? 'エラーコード・OS要件別の技術復旧ガイド（社内調査・稟議用）'
+                    : 'Deep-Dive Engineering Guides by Store Error & Gate'}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#344054] leading-relaxed jp-phrase">
+                  {isJa
+                    ? 'ITMS-90068 / ITMS-90809 のバイナリ特定手順から、iPhone Duo 669pt論理高対応、Google Play Tier 3 更新制限の範囲、前任不在アプリの権限引き継ぎまで、実務仕様を公開しています。'
+                    : 'Detailed compiler, manifest, and store handover references prepared by OpenHealth’s mobile engineering team.'}
+                </p>
+              </div>
+              <Link
+                href={`/${locale}/app-rescue/guides`}
+                className="inline-flex items-center gap-1.5 font-bold text-xs sm:text-sm text-[#175CD3] hover:underline shrink-0"
+              >
+                <span>{isJa ? '技術復旧ガイド一覧（全5本）を見る' : 'View All 5 Engineering Guides'}</span>
+                <span aria-hidden="true" className="font-mono">→</span>
+              </Link>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {guides.map((g) => {
+                const gc = g[locale]
+                return (
+                  <Link
+                    key={g.slug}
+                    href={`/${locale}/app-rescue/guides/${g.slug}`}
+                    className="group bg-white rounded-2xl p-5 border border-slate-900/[0.08] shadow-whisper hover:border-[#175CD3]/50 transition-colors flex flex-col justify-between gap-4"
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                        <span className="font-bold text-[#175CD3] bg-[#EFF6FF] border border-[#175CD3]/20 px-2 py-0.5 rounded tnum">
+                          GUIDE {g.order}
+                        </span>
+                        <span className="text-[#667085] tnum">
+                          {isJa ? `読了 ${g.readingMinutes}分` : `${g.readingMinutes} min`}
+                        </span>
+                      </div>
+                      <h3 className="text-sm sm:text-[15px] font-extrabold text-[#0B1220] group-hover:text-[#175CD3] transition-colors leading-snug jp-phrase">
+                        {gc.title}
+                      </h3>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 pt-1 border-t border-slate-900/[0.06]">
+                      {g.targetTags.slice(0, 3).map((tag) => (
+                        <span
+                          key={tag}
+                          className="font-mono text-[10px] text-[#475467] bg-[#FAFAFC] border border-slate-900/[0.08] px-2 py-0.5 rounded tnum"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+
         {/* 5. Enterprise FAQ */}
-        <section className="py-20 px-4 sm:px-6 bg-[#FAFAFC]">
+        <section className="py-20 px-4 sm:px-6 bg-white">
           <div className="max-w-4xl mx-auto space-y-8">
             <div className="text-center space-y-2">
               <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#175CD3]">
@@ -436,7 +571,7 @@ export default async function AppRescuePage(props: {
             </div>
 
             <div className="space-y-3.5">
-              <div className="bg-white rounded-xl p-6 border border-slate-900/[0.08]">
+              <div className="bg-[#FAFAFC] rounded-xl p-6 border border-slate-900/[0.08]">
                 <h3 className="font-extrabold text-sm sm:text-base text-[#0B1220]">
                   Q. 設計書や仕様書が一切残っておらず、当時の担当者も退職していますが対応可能ですか？
                 </h3>
@@ -445,30 +580,39 @@ export default async function AppRescuePage(props: {
                 </p>
               </div>
 
-              <div className="bg-white rounded-xl p-6 border border-slate-900/[0.08]">
+              <div className="bg-[#FAFAFC] rounded-xl p-6 border border-slate-900/[0.08]">
+                <h3 className="font-extrabold text-sm sm:text-base text-[#0B1220] jp-phrase">
+                  Q. 事前のZoom商談や電話ヒアリングなし（メール・ドキュメントのみ）で診断から検収まで完結できますか？
+                </h3>
+                <p className="text-xs sm:text-sm text-[#344054] mt-2 leading-relaxed jp-phrase">
+                  A. はい、完全に非同期テキストのみで完結いただけます。多忙な情報システム担当者様・開発リーダー様向けに「公開メタデータ照合シート → 署名不要の差し入れ型機密保持誓約書PDF＋0円一次コード静的診断 → ストア審査承認後の検収精算（電子注文書PDF＋請求書銀行振込）」までZoom商談不要で進行可能です（ご希望の場合のみオンライン通話も対応いたします）。
+                </p>
+              </div>
+
+              <div className="bg-[#FAFAFC] rounded-xl p-6 border border-slate-900/[0.08]">
                 <h3 className="font-extrabold text-sm sm:text-base text-[#0B1220]">
                   Q. 「審査通過まで費用0円（検収後払い）」の適用条件と4月以降の保証を教えてください。
                 </h3>
                 <p className="text-xs sm:text-sm text-[#344054] mt-2 leading-relaxed jp-phrase">
-                  A. STEP 1（無料一次確認）にて「①公開版と一致するソースコード・署名鍵が存在し、元開発会社との契約上改変権限に問題がないこと」「②貴社名義のストア管理権限が利用可能で現行ビルドが再現できること」を確認し、確定見積もりをご提示・ご契約いただいた案件が対象です。着手金は0円で、各OSのストア審査承認および実機確認表の充足をご確認いただいた後に初めてご請求いたします。さらに1〜3月中に先行アップデートした場合も、<strong>2027年6月30日までの初回提出で対象要件（新SDK・大画面UI・必須スクショ）に関する指摘があった場合は無償で再対応</strong>いたします。
+                  A. STEP 1（無料一次確認）にて「①公開版と一致するソースコード・署名鍵が存在し、元開発会社との契約上改変権限に問題がないこと」「②貴社名義のストア管理権限が利用可能で現行ビルドが再現できること」を確認し、確定見積もりをご提示・ご契約いただいた案件が対象です。着手金は0円で、各OSのストア審査承認および「14項目ストア適合・検収確認表（Xcode 27 / Android 公式シミュレータ・エミュレータおよびクラウド実機環境［Remote TestKit等］による検証）」の充足をご確認いただいた後に初めてご請求いたします。さらに1〜3月中に先行アップデートした場合も、<strong>2027年6月30日までの初回提出で対象要件（新SDK・大画面UI・必須スクショ）に関する指摘があった場合は無償で再対応</strong>いたします。
                 </p>
               </div>
 
-              <div className="bg-white rounded-xl p-6 border border-slate-900/[0.08]">
+              <div className="bg-[#FAFAFC] rounded-xl p-6 border border-slate-900/[0.08]">
                 <h3 className="font-extrabold text-sm sm:text-base text-[#0B1220]">
                   Q. お預かりしたソースコードのセキュリティやAIへの入力はどう管理されていますか？
                 </h3>
                 <p className="text-xs sm:text-sm text-[#344054] mt-2 leading-relaxed jp-phrase">
-                  A. ソースコードご共有前に必ずNDA（または当社押印済の差し入れ型・機密保持誓約書）を締結いたします。お預かりしたコードや機密情報を外部AIサービス（モデル学習利用されるコンシューマAI等）へ送信することは社内規約で完全禁止しており、ローカル静的解析環境のみで厳格に取り扱います。また、単発改修のみ（初年度保守契約なし：iOS単体19.8万円〜／保守12ヶ月付帯時の初年度総額目安：55.56万円〜・税別）でのご発注も可能です。
+                  A. ソースコードご共有前に必ずNDA（または当社押印済・貴社署名不要の差し入れ型機密保持誓約書PDF）を締結いたします。お預かりしたコードや機密情報を外部AIサービス（モデル学習利用されるコンシューマAI等）へ送信することは社内規約で完全禁止しており、ローカル静的解析環境のみで厳格に取り扱います。また、単発改修のみ（初年度保守契約なし：iOS単体19.8万円〜／保守12ヶ月付帯時の初年度総額目安：55.56万円〜・税別）でのご発注も可能です。
                 </p>
               </div>
 
-              <div className="bg-white rounded-xl p-6 border border-slate-900/[0.08]">
+              <div className="bg-[#FAFAFC] rounded-xl p-6 border border-slate-900/[0.08]">
                 <h3 className="font-extrabold text-sm sm:text-base text-[#0B1220]">
                   Q. ITベンダー・Web制作会社ですが、自社パッケージや顧客アプリの改修を外注・黒子（OEM）で依頼できますか？
                 </h3>
                 <p className="text-xs sm:text-sm text-[#344054] mt-2 leading-relaxed jp-phrase">
-                  A. はい、多数のご相談を想定したパートナー枠をご用意しております。基幹システム開発で社内エンジニア様が多忙なソフトウェアベンダー様や、ネイティブアプリ部門を持たないWeb制作会社様向けに、顧客窓口は貴社のまま1アプリ単位でSDK移行・実機回帰確認・差分納品を行うOEM実務代行を承っております。
+                  A. はい、多数のご相談を想定したパートナー枠をご用意しております。基幹システム開発で社内エンジニア様が多忙なソフトウェアベンダー様や、ネイティブアプリ部門を持たないWeb制作会社様向けに、顧客窓口は貴社のまま1アプリ単位でSDK移行・公式シミュレータ＋クラウド実機14項目検収・差分納品を行うOEM実務代行を承っております。
                 </p>
               </div>
             </div>
