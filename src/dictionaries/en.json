@@ -1,6 +1,10 @@
 {
   "navigation": {
     "home": "Home",
+    "capabilities": "Capabilities",
+    "products": "Products",
+    "appRescue": "AppRescue 2027",
+    "companyProfile": "Company",
     "localAi": "Inquiry Funnels",
     "privacyPolicy": "Privacy Policy",
     "switchToJapanese": "日本語"
@@ -8,11 +12,11 @@
   "company": {
     "name": "OpenHealth Inc.",
     "nameShort": "OpenHealth",
-    "description": "OpenHealth Inc. is a company specializing in healthcare software development. We leverage cutting-edge technology to deliver software solutions that contribute to the medical and health sectors.",
-    "business": "Business",
-    "businessDescription": "Healthcare Software Development",
+    "description": "OpenHealth Inc. is an AI and mobile software engineering company led by a physician-scientist. From shipping consumer iOS products to rescuing enterprise mobile apps for the April 2027 Apple & Google Play mandates, we deliver high-reliability software at exceptional velocity.",
+    "business": "Core Business",
+    "businessDescription": "In-house Mobile Product Engineering / Enterprise App Rescue & Maintenance / Healthcare AI Systems",
     "mission": "Mission",
-    "missionDescription": "We contribute to solving challenges in the medical and health sectors with cutting-edge technology, supporting better health and improved quality of life for people.",
+    "missionDescription": "Combining clinical-grade scientific rigor with AI-native software engineering to ship and maintain enduring mobile products.",
     "address": "Osaka Ekimae 2nd Building 12-12, 1-2-2 Umeda, Kita-ku, Osaka 530-0001, Japan",
     "phone": "080-6827-1623",
     "localAi": {
@@ -39,7 +43,7 @@
     }
   },
   "footer": {
-    "copyright": "© 2025 OpenHealth Inc."
+    "copyright": "© 2026 OpenHealth Inc. All rights reserved."
   },
   "privacyPolicy": {
     "title": "Privacy Policy",

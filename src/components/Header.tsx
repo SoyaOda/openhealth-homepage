@@ -11,55 +11,68 @@ interface HeaderProps {
 
 export default function Header({ dict, lang }: HeaderProps) {
   return (
-    <header className="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
-        {/* Logo/Company Name */}
-        <div className="flex items-center">
+    <header className="sticky top-0 z-50 bg-white/92 backdrop-blur-md border-b border-slate-900/[0.08]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-8">
           <Link
             href={`/${lang}`}
-            className="group flex items-center space-x-3 text-xl font-black text-gray-900 transition-all duration-300 hover:text-blue-600 sm:text-2xl"
+            className="flex items-center gap-2.5 text-slate-950 font-extrabold text-lg tracking-tight hover:opacity-85 transition-opacity"
           >
             <Image
               src="/assets/openhealth/openhealth-logo-icon.png"
-              alt=""
-              width={40}
-              height={40}
-              className="h-10 w-10 rounded-xl object-contain transition-transform duration-300 group-hover:scale-110"
+              alt="OpenHealth"
+              width={34}
+              height={34}
+              className="h-8.5 w-8.5 rounded-lg object-contain border border-slate-900/[0.06]"
             />
-            <span className="tracking-tight">{dict.company.nameShort}</span>
+            <span>{dict.company.nameShort}</span>
+            <span className="hidden sm:inline-block font-mono text-[10px] font-semibold tracking-widest uppercase text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
+              INC.
+            </span>
           </Link>
+
+          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+            <Link
+              href={`/${lang}#products`}
+              className="hover:text-slate-950 transition-colors"
+            >
+              {dict.navigation.products}
+            </Link>
+            <Link
+              href={`/${lang}#capabilities`}
+              className="hover:text-slate-950 transition-colors"
+            >
+              {dict.navigation.capabilities}
+            </Link>
+            <Link
+              href={`/${lang}/app-rescue`}
+              className="inline-flex items-center gap-1.5 text-slate-900 font-semibold hover:text-[#175CD3] transition-colors"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+              <span>{dict.navigation.appRescue}</span>
+              <span className="font-mono text-[10px] font-semibold text-[#175CD3] bg-[#175CD3]/[0.08] border border-[#175CD3]/20 px-1.5 py-0.5 rounded tnum">
+                2027.04
+              </span>
+            </Link>
+            <Link
+              href={`/${lang}#company`}
+              className="hover:text-slate-950 transition-colors"
+            >
+              {dict.navigation.companyProfile}
+            </Link>
+          </nav>
         </div>
 
-        {/* Navigation */}
-        <nav className="hidden md:flex items-center space-x-8">
-          <Link
-            href={`/${lang}`}
-            className="relative text-gray-700 hover:text-blue-600 transition-colors font-semibold group py-2"
-          >
-            <span>{dict.navigation.home}</span>
-            <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-teal-500 group-hover:w-full transition-all duration-300"></div>
-          </Link>
-          <Link
-            href={`/${lang}/local-funnels`}
-            className="relative text-gray-700 hover:text-blue-600 transition-colors font-semibold group py-2"
-          >
-            <span>{dict.navigation.localAi}</span>
-            <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-teal-500 group-hover:w-full transition-all duration-300"></div>
-          </Link>
-          <Link
-            href={`/${lang}/privacy-policy`}
-            className="relative text-gray-700 hover:text-blue-600 transition-colors font-semibold group py-2"
-          >
-            <span>{dict.navigation.privacyPolicy}</span>
-            <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-teal-500 group-hover:w-full transition-all duration-300"></div>
-          </Link>
-        </nav>
-
-        {/* Language Switcher */}
-        <div className="flex items-center">
+        <div className="flex items-center gap-3">
           <LanguageSwitcher currentLang={lang} />
+          <Link
+            href={`/${lang}/app-rescue#diagnosis`}
+            className="hidden sm:inline-flex items-center gap-1.5 bg-[#0B1220] hover:bg-[#175CD3] text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition-colors"
+          >
+            <span>{lang === 'ja' ? '無料アプリ診断' : 'Free App Audit'}</span>
+            <span aria-hidden="true" className="font-mono">→</span>
+          </Link>
         </div>
-
       </div>
     </header>
   )

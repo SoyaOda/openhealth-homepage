@@ -1,0 +1,471 @@
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import Link from 'next/link'
+import { getDictionary } from '@/lib/dictionary'
+import Header from '@/components/Header'
+import Footer from '@/components/Footer'
+import { type Locale } from '@/lib/i18n'
+import {
+  DiagnosisInquiryCard,
+  FoldableSimulator,
+} from '@/components/app-rescue/AppRescueInteractive'
+
+export async function generateMetadata(props: {
+  params: Promise<{ lang: string }>
+}): Promise<Metadata> {
+  const { lang } = await props.params
+  const isJa = lang !== 'en'
+  return {
+    title: isJa
+      ? 'AppRescue 2027｜2027年4月 iPhone Duo・Google Play更新停止対策＆アプリ保守引き継ぎ'
+      : 'AppRescue 2027 | April 2027 iPhone Duo & Google Play Compliance & App Maintenance',
+    description: isJa
+      ? '他社開発・仕様書なし・前任者不在の放置iOS/Androidアプリを救済。事前コード調査0円・両ストア審査通過まで費用0円（完全成果保証）・月額29,800円〜の定額アプリ保守引き継ぎ。株式会社OpenHealth運営。'
+      : 'Zero-upfront mobile app rescue and maintenance takeover for the April 2027 Apple iPhone Duo & Google Play Tier 3 enforcement deadline. Operated by OpenHealth Inc.',
+    alternates: {
+      canonical: `/${lang}/app-rescue`,
+      languages: {
+        ja: '/ja/app-rescue',
+        en: '/en/app-rescue',
+      },
+    },
+  }
+}
+
+export default async function AppRescuePage(props: {
+  params: Promise<{ lang: string }>
+  searchParams: Promise<{ v?: string; sim?: string }>
+}) {
+  const { lang } = await props.params
+  const query = await props.searchParams
+  const locale = (lang === 'en' ? 'en' : 'ja') as Locale
+  const dict = await getDictionary(locale)
+  const isJa = locale === 'ja'
+  const variant: 'a' | 'b' = query.v === 'b' ? 'b' : 'a'
+  const initialSimMode: 'legacy' | 'broken' | 'rescued' =
+    query.sim === 'legacy' || query.sim === 'rescued' ? query.sim : 'broken'
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#FAFAFC] text-[#0B1220] overflow-x-clip">
+      {/* Urgent Compliance Strip */}
+      <div className="bg-[#090D16] text-white border-b border-white/10 px-4 py-2.5 text-center text-xs sm:text-sm font-medium">
+        <span className="inline-block font-mono text-[11px] font-bold text-[#FCA5A5] bg-[#DC2626]/25 border border-[#DC2626]/40 px-2 py-0.5 rounded mr-2 tnum">
+          2027.04 DEADLINE · 残り105日
+        </span>
+        <span>
+          {isJa
+            ? 'Apple（iOS 27 SDK / iPhone Duo）＆ Google Play（Tier 3 更新完全ブロック）同時適用に向けた緊急引き継ぎ枠を受付中'
+            : 'Now accepting priority enterprise handovers ahead of the April 2027 Apple & Google Play update block'}
+        </span>
+      </div>
+
+      <Header dict={dict} lang={locale} />
+
+      <main className="flex-1">
+        {/* 1. Hero + Interactive Inquiry Form */}
+        <section className="bg-architectural-grid border-b border-slate-900/[0.08] py-12 sm:py-16 lg:py-20 px-4 sm:px-6">
+          <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-7 min-w-0 space-y-6">
+              <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-900/[0.08] shadow-whisper">
+                <span className="h-2 w-2 rounded-full bg-[#059669]" />
+                <span className="font-mono text-xs font-semibold text-slate-700">
+                  {variant === 'b'
+                    ? isJa
+                      ? '他社開発・仕様書なしアプリの保守コスト半額リプレイス'
+                      : '50% COST REDUCTION ON LEGACY APP RETAINERS'
+                    : isJa
+                      ? '他社開発・前任者不在・仕様書なしの放置アプリ救済専門'
+                      : 'LEGACY & UNDOCUMENTED MOBILE APP RESCUE'}
+                </span>
+              </div>
+
+              <h1 className="text-[25px] sm:text-5xl font-extrabold tracking-[-0.025em] leading-[1.28] sm:leading-[1.22] text-[#0B1220] jp-phrase">
+                {variant === 'b' ? (
+                  isJa ? (
+                    <>
+                      他社開発アプリの保守を
+                      <br />
+                      <span className="text-[#175CD3]">月額29,800円へ半額移行</span>し、
+                      <br />
+                      2027年4月対応も一括完了。
+                    </>
+                  ) : (
+                    <>
+                      Cut legacy app maintenance to{' '}
+                      <span className="text-[#175CD3]">¥29,800/mo</span> and pass April 2027 gates.
+                    </>
+                  )
+                ) : isJa ? (
+                  <>
+                    2027年4月のアプリ更新停止ロックを、
+                    <br />
+                    <span className="text-[#175CD3]">両ストア審査通過まで費用0円</span>で
+                    <br />
+                    完全解除します。
+                  </>
+                ) : (
+                  <>
+                    Unlock the April 2027 store update block with{' '}
+                    <span className="text-[#175CD3]">¥0 upfront until approved</span>.
+                  </>
+                )}
+              </h1>
+
+              <p className="text-base sm:text-lg text-[#344054] leading-[1.75] jp-phrase">
+                {isJa
+                  ? '「数年前に外注で作ったアプリ、当時の開発会社と連絡が取れない」「引き継ぎ調査だけで他社に50万〜100万円と言われた」法人様へ。株式会社OpenHealthのAIコード構造解析パイプラインにより、事前コード調査0円・最短5営業日でiPhone Duo / Google Play Tier 3要件へ適合させます。'
+                  : 'Built for businesses whose external agency disappeared or quoted ¥1M+ just to inspect legacy code. OpenHealth’s automated static & simulator pipeline modernizes your iOS and Android apps in as little as 5 business days—backed by a 100% store-approval guarantee.'}
+              </p>
+
+              {/* 3 Key Pillars */}
+              <div className="grid sm:grid-cols-3 gap-3.5 pt-1">
+                <div className="bg-white rounded-xl p-4 border border-slate-900/[0.08] shadow-whisper">
+                  <div className="font-mono text-2xl font-extrabold text-[#059669] tnum">¥0</div>
+                  <div className="text-xs font-bold text-[#0B1220] mt-1">
+                    {isJa ? '他社コード・権限の事前調査' : 'Source & Account Triage'}
+                  </div>
+                  <div className="text-[11px] text-[#667085] mt-0.5 tnum">
+                    {isJa ? '（一般的な受託相場 30〜100万円）' : '(Industry avg: ¥300k–1M)'}
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-xl p-4 border border-slate-900/[0.08] shadow-whisper">
+                  <div className="font-mono text-2xl font-extrabold text-[#175CD3] tnum">100%</div>
+                  <div className="text-xs font-bold text-[#0B1220] mt-1">
+                    {isJa ? 'ストア審査通過・完全成果保証' : 'Store Approval Guarantee'}
+                  </div>
+                  <div className="text-[11px] text-[#667085] mt-0.5">
+                    {isJa ? '合格確認まで改修費お支払い不要' : 'Pay nothing if not approved'}
+                  </div>
+                </div>
+
+                <div className="bg-white rounded-xl p-4 border border-slate-900/[0.08] shadow-whisper">
+                  <div className="font-mono text-2xl font-extrabold text-[#0B1220] tnum">
+                    ¥29,800<span className="text-xs font-semibold">/月〜</span>
+                  </div>
+                  <div className="text-xs font-bold text-[#0B1220] mt-1">
+                    {isJa ? '移行後のAI定額アプリ保守' : 'Ongoing OS Retainer'}
+                  </div>
+                  <div className="text-[11px] text-[#667085] mt-0.5">
+                    {isJa ? '年2回OS対応保証＋月1軽微修正込' : 'Includes annual OS SDK updates'}
+                  </div>
+                </div>
+              </div>
+
+              {/* A/B Angle Toggle Helper & Tech Stack Chips */}
+              <div className="pt-2 flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#667085]">
+                <span className="font-semibold text-[#0B1220]">対応スタック:</span>
+                <span className="px-2 py-0.5 rounded bg-white border border-slate-900/[0.08]">Swift / UIKit / SwiftUI</span>
+                <span className="px-2 py-0.5 rounded bg-white border border-slate-900/[0.08]">Kotlin / Android</span>
+                <span className="px-2 py-0.5 rounded bg-white border border-slate-900/[0.08]">Flutter 3.x</span>
+                <span className="px-2 py-0.5 rounded bg-white border border-slate-900/[0.08]">React Native / Expo</span>
+              </div>
+            </div>
+
+            {/* Right 5 Cols: Conversion Form */}
+            <div className="lg:col-span-5 min-w-0">
+              <DiagnosisInquiryCard isJa={isJa} variant={variant} />
+            </div>
+          </div>
+        </section>
+
+        {/* 2. Interactive Visual Proof: Why April 2027 Breaks Legacy Apps */}
+        <section className="py-20 px-4 sm:px-6 bg-white border-b border-slate-900/[0.08]">
+          <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-5 min-w-0 space-y-5">
+              <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#DC2626]">
+                APRIL 2027 ENFORCEMENT · TECHNICAL REALITY
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#0B1220] jp-phrase">
+                {isJa
+                  ? 'なぜ「2027年4月」を過ぎると既存アプリが更新不能になるのか？'
+                  : 'Why Legacy Apps Face an Update Freeze in April 2027'}
+              </h2>
+              <p className="text-sm sm:text-base text-[#344054] leading-relaxed jp-phrase">
+                {isJa
+                  ? 'Apple と Google が奇しくも同じ「2027年4月」を境に折りたたみ・大画面対応を義務化します。両ストアの規制内容は異なるため、正確な技術理解に基づいた対応が不可欠です。'
+                  : 'Both Apple and Google enforce mandatory foldable and large-screen standards in April 2027—each with distinct technical failure modes.'}
+              </p>
+
+              <div className="space-y-4">
+                <div className="p-5 rounded-xl bg-[#FAFAFC] border border-slate-900/[0.09]">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-extrabold text-sm sm:text-[15px] text-[#0B1220]">
+                      1. Apple App Store（iOS 27+ SDK・Duo画面必須）
+                    </span>
+                    <span className="font-mono text-[11px] font-bold text-[#B91C1C] bg-[#FEE2E2] px-2.5 py-0.5 rounded-md whitespace-nowrap shrink-0 tnum">
+                      2027.04〜
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-[13.5px] text-[#344054] mt-2 leading-[1.7] jp-phrase">
+                    iPhone Duo専用解像度（外側 <code className="font-mono font-semibold text-[#0B1220] tnum">1398×2034</code> / 内側 <code className="font-mono font-semibold text-[#0B1220] tnum">2007×2853</code>）の提出が必須化。さらに新SDKで再ビルドすると従来の黒帯保護が解除され、縦幅 <code className="font-mono font-semibold text-[#0B1220] tnum">669pt</code> 制限でのボタン見切れや中央折り目被りが顕在化します。
+                  </p>
+                </div>
+
+                <div className="p-5 rounded-xl bg-[#FEF2F2]/75 border border-[#DC2626]/25">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-extrabold text-sm sm:text-[15px] text-[#991B1B]">
+                      2. Google Play（Tier 3 未達で更新完全ブロック）
+                    </span>
+                    <span className="font-mono text-[11px] font-bold text-white bg-[#DC2626] px-2.5 py-0.5 rounded-md whitespace-nowrap shrink-0">
+                      更新完全停止
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-[13.5px] text-[#7F1D1D] mt-2 leading-[1.7] jp-phrase">
+                    Google側はさらに厳格です。Tier 3（黒帯の完全撤廃・画面開閉時のフォーム入力やスクロール状態保持・マルチウィンドウ）と専用スクショを満たさない通常アプリは、Play Console上で緊急バグ修正を含む一切のアップデートが拒否されます。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 min-w-0">
+              <FoldableSimulator isJa={isJa} initialMode={initialSimMode} />
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Transparent Pricing & Competitor Comparison */}
+        <section className="py-20 px-4 sm:px-6 bg-[#FAFAFC] border-b border-slate-900/[0.08]">
+          <div className="max-w-7xl mx-auto">
+            <div className="max-w-3xl mb-12 space-y-3">
+              <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#175CD3]">
+                PRICING &amp; ARCHITECTURE COMPARISON
+              </div>
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-[-0.02em] text-[#0B1220] jp-phrase">
+                {isJa
+                  ? '従来の受託開発会社とのコスト・保証比較'
+                  : 'How AppRescue Compares to Traditional Agencies'}
+              </h2>
+              <p className="text-sm sm:text-base text-[#344054] leading-relaxed jp-phrase">
+                {isJa
+                  ? '人間が手作業で数週間かけていた「仕様書なしコードの依存関係解析」と「全姿勢UI崩れ検証」をAIエージェント基盤で自動化しているため、品質を落とさず初期調査0円・圧倒的低価格を実現しています。'
+                  : 'Automated static dependency analysis and multi-posture simulator testing eliminate weeks of manual reverse-engineering.'}
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-slate-900/[0.09] shadow-whisper overflow-x-auto">
+              <table className="w-full text-left border-collapse min-w-[720px]">
+                <thead>
+                  <tr className="bg-[#090D16] text-white text-xs sm:text-sm">
+                    <th className="py-4 px-5 font-semibold w-[22%]">比較項目</th>
+                    <th className="py-4 px-5 font-semibold text-slate-300 w-[23%]">一般的なアプリ受託会社</th>
+                    <th className="py-4 px-5 font-semibold text-slate-300 w-[23%]">個人フリーランス外注</th>
+                    <th className="py-4 px-5 font-bold text-[#6EE7B7] bg-[#111827] w-[32%]">
+                      株式会社OpenHealth（AppRescue）
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-900/[0.08] text-xs sm:text-sm">
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#0B1220]">他社コード引き継ぎ調査</td>
+                    <td className="py-4 px-5 text-[#344054] tnum">30万〜100万円（1〜2ヶ月）</td>
+                    <td className="py-4 px-5 text-[#344054] tnum">5万〜15万円（頓挫リスクあり）</td>
+                    <td className="py-4 px-5 font-extrabold text-[#059669] bg-[#059669]/[0.05] tnum">
+                      完全無料（0円・最短3営業日判定）
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#0B1220]">
+                      2027年4月改修・審査代行
+                    </td>
+                    <td className="py-4 px-5 text-[#344054] tnum">60万〜150万円（着手金前払い）</td>
+                    <td className="py-4 px-5 text-[#344054] tnum">10万〜30万円（審査通過保証なし）</td>
+                    <td className="py-4 px-5 font-extrabold text-[#0B1220] bg-[#059669]/[0.05] tnum">
+                      iOS単体 198,000円〜 / 両OS 398,000円〜
+                      <span className="block text-xs text-[#059669] mt-1">
+                        ※両ストア審査合格まで費用0円（完全成果保証）
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#0B1220]">移行後の月額アプリ保守</td>
+                    <td className="py-4 px-5 text-[#344054] tnum">月額 80,000〜200,000円</td>
+                    <td className="py-4 px-5 text-[#344054]">継続保守なし（連絡途絶リスク）</td>
+                    <td className="py-4 px-5 font-extrabold text-[#175CD3] bg-[#059669]/[0.05] tnum">
+                      月額 29,800円〜（年2回OS更新保証込）
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-5 font-bold text-[#0B1220]">開発体制・技術証明</td>
+                    <td className="py-4 px-5 text-[#344054]">営業窓口のみ（実作業は下請け丸投げ）</td>
+                    <td className="py-4 px-5 text-[#344054]">個人依存・法人与信なし</td>
+                    <td className="py-4 px-5 font-bold text-[#0B1220] bg-[#059669]/[0.05]">
+                      株式会社OpenHealth 直轄開発
+                      <span className="block text-xs font-semibold text-[#344054] mt-0.5">
+                        （自社iOSアプリをApp Storeで現役開発・運用）
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Risk-Zero 3-Step Flow & Engineering Proof */}
+        <section className="py-20 px-4 sm:px-6 bg-white border-b border-slate-900/[0.08]">
+          <div className="max-w-7xl mx-auto space-y-16">
+            <div>
+              <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#175CD3] mb-3">
+                ZERO-RISK WORKFLOW
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#0B1220] mb-8 jp-phrase">
+                {isJa
+                  ? '「お金を払ったのに直らなかった」が構造的に起きない3ステップ'
+                  : 'Three Steps Designed for Zero Financial Risk'}
+              </h2>
+
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="rounded-2xl p-6 border border-slate-900/[0.09] bg-[#FAFAFC] space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold text-slate-500">STEP 01</span>
+                    <span className="font-mono text-sm font-extrabold text-[#059669] tnum">¥0（無料）</span>
+                  </div>
+                  <h3 className="text-lg font-extrabold text-[#0B1220]">
+                    1枚リスク診断 ＆ コード・権限確認
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#344054] leading-relaxed jp-phrase">
+                    NDA締結のうえ、Gitリポジトリ（またはZIP）と Apple / Google ストア権限の有無を確認。最新 Xcode 27.1 環境でのビルド可否と確定見積もりを3営業日以内に提示します（ここまで完全無料）。
+                  </p>
+                </div>
+
+                <div className="rounded-2xl p-6 border-2 border-[#175CD3] bg-white shadow-whisper space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold text-[#175CD3]">STEP 02</span>
+                    <span className="font-mono text-sm font-extrabold text-[#175CD3]">審査合格まで ¥0</span>
+                  </div>
+                  <h3 className="text-lg font-extrabold text-[#0B1220]">
+                    UI崩れ改修・必須スクショ生成・審査代行
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#344054] leading-relaxed jp-phrase">
+                    iPhone Duo / Android Tier 3 のレイアウト適合、必須解像度スクリーンショット一式の生成、両ストアへの審査提出まで一括代行。<strong>審査合格を管理画面でご確認いただいた後に初めてご請求</strong>いたします。
+                  </p>
+                </div>
+
+                <div className="rounded-2xl p-6 border border-slate-900/[0.09] bg-[#FAFAFC] space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold text-slate-500">STEP 03</span>
+                    <span className="font-mono text-sm font-extrabold text-[#0B1220] tnum">月 ¥29,800〜</span>
+                  </div>
+                  <h3 className="text-lg font-extrabold text-[#0B1220]">
+                    AI定額アプリ保守への移行（任意）
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#344054] leading-relaxed jp-phrase">
+                    単発改修のみのご依頼も可能です。継続保守をご希望の場合、毎年秋・春の必須iOS/Android SDK追従、クラッシュ監視、月1回までの軽微な文言・バナー修正を月額29,800円〜でカバーします。
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Operated by OpenHealth Inc. Authority Box */}
+            <div className="rounded-2xl bg-[#FAFAFC] border border-slate-900/[0.09] p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 space-y-3">
+                <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[#175CD3]">
+                  OPERATED BY OPENHEALTH INC.
+                </div>
+                <h3 className="text-xl font-extrabold text-[#0B1220] jp-phrase">
+                  現役でApp Storeプロダクトを開発・運用する株式会社OpenHealthが直轄対応
+                </h3>
+                <p className="text-xs sm:text-sm text-[#344054] leading-relaxed jp-phrase">
+                  代表の小田 惣也（医師・大阪大学医学博士［AI診断学］・ハーバード大学公衆衛生大学院修士）のもと、自社でもマルチモーダルAI栄養管理アプリ『Plates』や育児支援アプリ『ねんねびより』を企画・ネイティブ開発・ストア運用しています。営業ブローカーではなく、一次開発チームが直接コードを引き継ぎます。
+                </p>
+                <div className="pt-1">
+                  <Link
+                    href={`/${locale}`}
+                    className="text-xs sm:text-sm font-bold text-[#175CD3] hover:underline"
+                  >
+                    株式会社OpenHealth コーポレートトップ・会社概要を見る →
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+                <div className="bg-white p-3.5 rounded-xl border border-slate-900/[0.08] flex items-center gap-3">
+                  <Image
+                    src="/assets/apps/plates-icon.jpg"
+                    alt="Plates"
+                    width={44}
+                    height={44}
+                    className="rounded-xl border border-slate-900/[0.08] shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <div className="text-xs font-extrabold text-[#0B1220] truncate">Plates AI</div>
+                    <div className="font-mono text-[10px] text-[#059669] font-semibold">App Store 公開中</div>
+                  </div>
+                </div>
+                <div className="bg-white p-3.5 rounded-xl border border-slate-900/[0.08] flex items-center gap-3">
+                  <Image
+                    src="/assets/apps/nennebiyori-icon.jpg"
+                    alt="ねんねびより"
+                    width={44}
+                    height={44}
+                    className="rounded-xl border border-slate-900/[0.08] shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <div className="text-xs font-extrabold text-[#0B1220] truncate">ねんねびより</div>
+                    <div className="font-mono text-[10px] text-[#059669] font-semibold">App Store 公開中</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Enterprise FAQ */}
+        <section className="py-20 px-4 sm:px-6 bg-[#FAFAFC]">
+          <div className="max-w-4xl mx-auto space-y-8">
+            <div className="text-center space-y-2">
+              <div className="font-mono text-xs font-semibold uppercase tracking-widest text-[#175CD3]">
+                FREQUENTLY ASKED QUESTIONS
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220]">
+                よくあるご質問
+              </h2>
+            </div>
+
+            <div className="space-y-3.5">
+              <div className="bg-white rounded-xl p-6 border border-slate-900/[0.08]">
+                <h3 className="font-extrabold text-sm sm:text-base text-[#0B1220]">
+                  Q. 設計書や仕様書が一切残っておらず、当時の担当者も退職していますが対応可能ですか？
+                </h3>
+                <p className="text-xs sm:text-sm text-[#344054] mt-2 leading-relaxed jp-phrase">
+                  A. はい、問題ございません。引き継ぎ案件の大半は仕様書が存在しない状態です。ソースコード（GitHub / GitLab / Bitbucket または ZIPファイル）とストアアカウント権限さえあれば、AIコード解析により画面遷移・依存ライブラリを自動復元して診断いたします。万一ソースコード自体が紛失している場合も、STEP 1（無料）で判別し最適な再構築プランをご提案可能です。
+                </p>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 border border-slate-900/[0.08]">
+                <h3 className="font-extrabold text-sm sm:text-base text-[#0B1220]">
+                  Q. 「審査通過まで費用0円（全額返金保証）」の適用条件を教えてください。
+                </h3>
+                <p className="text-xs sm:text-sm text-[#344054] mt-2 leading-relaxed jp-phrase">
+                  A. STEP 1の無料診断にて「①最新のソースコードが存在し第三者改変権に問題がないこと」「②貴社名義のストア管理権限にアクセス可能であること」を確認し、当社が「引き受け可能」として確定見積もりを提示・ご契約いただいた案件が対象です。その後、当社の改修によって2027年4月要件のApp Store / Google Play審査を通過できなかった場合、費用は一切ご請求いたしません（着手金も0円です）。
+                </p>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 border border-slate-900/[0.08]">
+                <h3 className="font-extrabold text-sm sm:text-base text-[#0B1220]">
+                  Q. Web制作会社・広告代理店ですが、クライアント企業のアプリ対応を黒子（OEM）でお願いできますか？
+                </h3>
+                <p className="text-xs sm:text-sm text-[#344054] mt-2 leading-relaxed jp-phrase">
+                  A. はい、大歓迎です。アプリ開発部隊を持たないWeb制作会社様・デザイン会社様向けに、貴社名義でのOEM実務代行およびご紹介パートナー制度をご用意しております。上記フォームの「現在の状況」からOEM相談を選択してお送りください。
+                </p>
+              </div>
+            </div>
+
+            <div className="pt-4 text-center">
+              <a
+                href="#diagnosis"
+                className="inline-flex items-center justify-center gap-2 bg-[#175CD3] hover:bg-[#1849A9] text-white font-bold text-sm sm:text-base px-8 py-4 rounded-xl transition-colors"
+              >
+                <span>無料1枚リスク診断を申し込む（上部フォームへ）</span>
+                <span aria-hidden="true" className="font-mono">↑</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer dict={dict} lang={locale} />
+    </div>
+  )
+}

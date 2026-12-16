@@ -16,6 +16,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: { ja: `${baseUrl}/ja`, en: `${baseUrl}/en` } },
     },
     {
+      url: `${baseUrl}/ja/app-rescue`,
+      lastModified: now,
+      alternates: { languages: { ja: `${baseUrl}/ja/app-rescue`, en: `${baseUrl}/en/app-rescue` } },
+    },
+    {
+      url: `${baseUrl}/en/app-rescue`,
+      lastModified: now,
+      alternates: { languages: { ja: `${baseUrl}/ja/app-rescue`, en: `${baseUrl}/en/app-rescue` } },
+    },
+    {
       url: `${baseUrl}/ja/local-funnels`,
       lastModified: now,
       alternates: { languages: { ja: `${baseUrl}/ja/local-funnels`, en: `${baseUrl}/en/local-funnels` } },

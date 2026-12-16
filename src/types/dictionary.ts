@@ -1,6 +1,10 @@
 export interface Dictionary {
   navigation: {
     home: string
+    capabilities: string
+    products: string
+    appRescue: string
+    companyProfile: string
     localAi: string
     privacyPolicy: string
     switchToEnglish?: string

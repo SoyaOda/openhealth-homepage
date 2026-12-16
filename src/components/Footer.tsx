@@ -10,54 +10,71 @@ interface FooterProps {
 
 export default function Footer({ dict, lang }: FooterProps) {
   return (
-    <footer className="bg-gradient-to-br from-gray-900 to-gray-800 text-white mt-auto">
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        {/* Main Footer Content */}
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
-          {/* Company Info */}
-          <div className="space-y-4">
-            <div className="flex items-center space-x-3">
+    <footer className="bg-[#090D16] text-slate-300 border-t border-white/10 mt-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+        <div className="grid md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+          <div className="md:col-span-5 space-y-4">
+            <div className="flex items-center gap-2.5">
               <Image
                 src="/assets/openhealth/openhealth-logo-icon.png"
-                alt=""
-                width={40}
-                height={40}
-                className="h-10 w-10 rounded-xl bg-white object-contain"
+                alt="OpenHealth"
+                width={34}
+                height={34}
+                className="h-8.5 w-8.5 rounded-lg bg-white p-0.5 object-contain"
               />
-              <h3 className="text-xl font-bold">{dict.company.nameShort}</h3>
+              <span className="text-lg font-extrabold text-white tracking-tight">
+                {dict.company.name}
+              </span>
             </div>
-            <p className="text-gray-300 leading-relaxed">
+            <p className="text-sm text-slate-400 leading-relaxed max-w-md jp-phrase">
               {lang === 'ja'
-                ? '最先端のテクノロジーで医療・健康分野の課題解決に貢献します。'
-                : 'Contributing to solving healthcare challenges with cutting-edge technology.'
-              }
+                ? '医学研究の緻密さとAIネイティブなソフトウェア工学で、自社モバイルプロダクト開発および法人向けアプリの最新OS適応・定額保守を提供します。'
+                : 'Combining clinical-grade rigor with AI-native software engineering to ship consumer mobile products and enterprise app maintenance.'}
+            </p>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              {dict.company.address}
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold">{lang === 'ja' ? 'クイックリンク' : 'Quick Links'}</h4>
-            <ul className="space-y-2">
+          <div className="md:col-span-4 space-y-3">
+            <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
+              {lang === 'ja' ? '事業・プロダクト' : 'Solutions & Products'}
+            </h4>
+            <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
-                  href={`/${lang}`}
-                  className="text-gray-300 hover:text-white transition-colors hover:underline"
+                  href={`/${lang}/app-rescue`}
+                  className="text-slate-300 hover:text-white transition-colors inline-flex items-center gap-2"
                 >
-                  {dict.navigation.home}
+                  <span>
+                    {lang === 'ja'
+                      ? 'AppRescue 2027（法人アプリ改修・保守引き継ぎ）'
+                      : 'AppRescue 2027 (Enterprise App Rescue)'}
+                  </span>
                 </Link>
               </li>
               <li>
                 <Link
-                  href={`/${lang}/local-funnels`}
-                  className="text-gray-300 hover:text-white transition-colors hover:underline"
+                  href={`/${lang}#products`}
+                  className="text-slate-300 hover:text-white transition-colors"
                 >
-                  {dict.navigation.localAi}
+                  {lang === 'ja'
+                    ? '自社開発アプリ実績（Plates / ねんねびより）'
+                    : 'In-House iOS Apps (Plates / Nennebiyori)'}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${lang}#company`}
+                  className="text-slate-300 hover:text-white transition-colors"
+                >
+                  {dict.navigation.companyProfile}
                 </Link>
               </li>
               <li>
                 <Link
                   href={`/${lang}/privacy-policy`}
-                  className="text-gray-300 hover:text-white transition-colors hover:underline"
+                  className="text-slate-400 hover:text-white transition-colors"
                 >
                   {dict.navigation.privacyPolicy}
                 </Link>
@@ -65,32 +82,39 @@ export default function Footer({ dict, lang }: FooterProps) {
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold">{lang === 'ja' ? 'お問い合わせ' : 'Contact'}</h4>
-            <div className="space-y-3">
-              <a href={`mailto:${dict.privacyPolicy.email}`} className="flex items-center space-x-3 text-gray-300 hover:text-white">
-                <svg className="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-                <span className="font-mono">{dict.privacyPolicy.email}</span>
+          <div className="md:col-span-3 space-y-3">
+            <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
+              {lang === 'ja' ? '法人お問い合わせ窓口' : 'Corporate Contact'}
+            </h4>
+            <div className="space-y-2.5 text-sm">
+              <a
+                href={`mailto:${dict.privacyPolicy.email}`}
+                className="block font-mono text-white hover:text-[#60A5FA] transition-colors"
+              >
+                {dict.privacyPolicy.email}
               </a>
-              <a href="tel:08068271623" className="flex items-center space-x-3 text-gray-300 hover:text-white">
-                <svg className="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2 5.5A2.5 2.5 0 014.5 3h2A1.5 1.5 0 018 4.25l.52 2.61A1.5 1.5 0 017.8 8.5l-1 .5a13 13 0 006.7 6.7l.5-1a1.5 1.5 0 011.64-.72l2.61.52A1.5 1.5 0 0119.5 16v2A2.5 2.5 0 0117 20.5h-.5A14.5 14.5 0 012 6z" />
-                </svg>
-                <span className="font-mono">{dict.company.phone}</span>
-              </a>
-              <p className="text-sm text-gray-400 leading-relaxed">{dict.company.address}</p>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                {lang === 'ja'
+                  ? '平日 9:00–19:00（メール・診断フォームは24時間受付／原則翌営業日以内に回答）'
+                  : 'Mon–Fri 9:00–19:00 JST (24/7 form & email intake; response within 1 business day)'}
+              </p>
+              <Link
+                href={`/${lang}/app-rescue#diagnosis`}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6EE7B7] hover:underline pt-1"
+              >
+                <span>
+                  {lang === 'ja'
+                    ? '無料アプリ停止リスク診断を申し込む →'
+                    : 'Request Free April 2027 Risk Audit →'}
+                </span>
+              </Link>
             </div>
           </div>
         </div>
 
-        {/* Copyright */}
-        <div className="pt-8 border-t border-gray-700 text-center">
-          <p className="text-gray-400">
-            {dict.footer.copyright}
-          </p>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <p className="font-mono tnum">{dict.footer.copyright}</p>
+          <p className="font-mono">Osaka, Japan · OpenHealth Engineering</p>
         </div>
       </div>
     </footer>

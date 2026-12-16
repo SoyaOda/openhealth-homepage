@@ -1,6 +1,10 @@
 {
   "navigation": {
     "home": "ホーム",
+    "capabilities": "事業領域",
+    "products": "自社プロダクト",
+    "appRescue": "2027年4月アプリ対応・保守",
+    "companyProfile": "会社概要",
     "localAi": "問い合わせ導線",
     "privacyPolicy": "プライバシーポリシー",
     "switchToEnglish": "English"
@@ -8,11 +12,11 @@
   "company": {
     "name": "株式会社 OpenHealth",
     "nameShort": "OpenHealth",
-    "description": "株式会社 OpenHealth はヘルスケア領域のソフトウェア開発を専門とする企業です。最先端のテクノロジーを活用し、医療・健康分野に貢献するソフトウェアソリューションを提供しています。",
+    "description": "株式会社 OpenHealth は、医師・AI研究者が率いるモバイル・AIソフトウェア開発企業です。自社iOSアプリの企画・開発・ストア運用から、法人向けモバイルアプリの2027年4月規約対応・保守引き継ぎ（AppRescue）、ヘルスケアDXまで一気通貫で提供します。",
     "business": "事業内容",
-    "businessDescription": "ヘルスケアソフトウェア開発",
+    "businessDescription": "モバイルアプリの企画・開発・運営 ／ 法人向けアプリ改修・保守引き継ぎ（AppRescue） ／ 医療・ヘルスケアAIソフトウェア開発",
     "mission": "ミッション",
-    "missionDescription": "最先端のテクノロジーで医療・健康分野の課題解決に貢献し、人々のより良い健康と生活の質向上を支援します。",
+    "missionDescription": "医学研究の緻密さとAIネイティブなソフトウェア工学を融合し、企業と人々の日常で長く信頼され続けるプロダクトを実装します。",
     "address": "〒530-0001 大阪府大阪市北区梅田1丁目2番2号 大阪駅前第2ビル12-12",
     "phone": "080-6827-1623",
     "localAi": {
@@ -39,7 +43,7 @@
     }
   },
   "footer": {
-    "copyright": "© 2025 OpenHealth Inc."
+    "copyright": "© 2026 OpenHealth Inc. All rights reserved."
   },
   "privacyPolicy": {
     "title": "プライバシーポリシー",
