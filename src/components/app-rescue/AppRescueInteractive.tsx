@@ -665,11 +665,11 @@ export function DiagnosisInquiryCard({ isJa, variant, initialApp = '' }: Inquiry
       </p>
       <div className="mb-4 rounded-xl bg-[#FAFAFC] border border-slate-900/[0.08] px-3.5 py-2.5 text-[11.5px] text-[#344054] leading-relaxed jp-phrase">
         <strong className="text-[#0B1220]">
-          {isJa ? '非同期テキスト完結フロー：' : 'Zero-Zoom Async Flow: '}
+          {isJa ? 'コード未回収でもURLだけで相談OK：' : 'URL-Only Zero-Friction Start: '}
         </strong>
         {isJa
-          ? '署名不要の差し入れ型機密保持誓約書PDF＋0円一次コード静的診断 → ストア審査承認後の検収精算までメール＆ドキュメントのみで完結可能です。'
-          : '1-way signed Confidentiality Pledge PDF + ¥0 static repo triage → post-approval billing, completed asynchronously via email & documents.'}
+          ? 'ストアURLのみで公開リスク診断書＋前任開発元への引継確認テンプレ（Web制作会社様には貴社名義の白ラベル提案用診断PDF）を無償送付。原則メール完結（ご希望時のみ15分通話も可）。'
+          : 'Start with just your store URL for a free risk audit & handover checklist (or white-label client PDF for Web agencies). Completed asynchronously via email.'}
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-3.5">
@@ -713,9 +713,9 @@ export function DiagnosisInquiryCard({ isJa, variant, initialApp = '' }: Inquiry
             {isJa ? (
               <>
                 <option>当時の開発会社と保守契約が切れている／連絡が取れない</option>
+                <option>ソースコードや署名鍵が揃っているか不明なので引き継ぎ確認方法から知りたい</option>
                 <option>今の開発会社の改修見積もり・月額保守費が高い（乗り換え検討）</option>
-                <option>仕様書・ソースコードが揃っているか分からないので確認したい</option>
-                <option>Web制作会社・代理店として顧客アプリの黒子（OEM）対応を相談したい</option>
+                <option>Web制作会社・代理店として顧問先アプリの白ラベル無料診断PDF・OEM提携を相談したい</option>
               </>
             ) : (
               <>

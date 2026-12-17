@@ -22,7 +22,7 @@ export async function generateMetadata(props: {
       ? 'AppRescue 2027｜2027年4月 iPhone Duo・Google Play更新停止対策＆アプリ保守引き継ぎ'
       : 'AppRescue 2027 | April 2027 iPhone Duo & Google Play Compliance & App Maintenance',
     description: isJa
-      ? '他社開発・仕様書なし・前任者不在の放置iOS/Androidアプリを救済。事前コード調査0円・両ストア審査通過まで費用0円（完全成果保証）・月額29,800円〜の定額アプリ保守引き継ぎ。株式会社OpenHealth運営。'
+      ? '他社開発・仕様書なし・前任者不在の放置iOS/Androidアプリを救済。コード所在不明でもURLだけで無料診断・着手金0円・ストア審査承認後の検収後払い（年間保守セット時 初期98,000円〜／単発198,000円〜）。株式会社OpenHealth運営。'
       : 'Zero-upfront mobile app rescue and maintenance takeover for the April 2027 Apple iPhone Duo & Google Play Tier 3 enforcement deadline. Operated by OpenHealth Inc.',
     alternates: {
       canonical: `/${lang}/app-rescue`,
@@ -80,7 +80,7 @@ export default async function AppRescuePage(props: {
             name: 'ITMS-90068（MinimumOSVersion 15.0）や2027年4月のiPhone Duo・Google Play Tier 3要件とは何ですか？',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'App Store Connectでは2026年9月よりiOS 13未満、2027年春よりiOS 15未満のビルド提出が制限され、2027年4月からはiOS 27+ SDKとiPhone Duoスクリーンショット提出、およびGoogle Play Tier 3大画面品質未達アプリの更新制限が適用されます。',
+              text: 'App Store Connectでは2026年9月よりiOS 13未満、2027年春よりiOS 15未満のビルド提出が制限され、2027年4月からはiOS 27+ SDKとiPhone Duoスクリーンショット提出、およびGoogle Play Tier 3大画面品質未達アプリの更新制限が適用される見込みです（2026年12月時点の公開情報）。',
             },
           },
         ],
@@ -118,8 +118,8 @@ export default async function AppRescuePage(props: {
                 <span className="font-mono text-xs font-semibold text-slate-700">
                   {variant === 'b'
                     ? isJa
-                      ? '他社開発・仕様書なしアプリの保守コスト半額リプレイス'
-                      : '50% COST REDUCTION ON LEGACY APP RETAINERS'
+                      ? '他社開発・仕様書なしアプリの定額保守リプレイス'
+                      : 'PREDICTABLE FIXED-RATE LEGACY APP RETAINERS'
                     : isJa
                       ? '他社開発・前任者不在・仕様書なしの放置アプリ救済専門'
                       : 'LEGACY & UNDOCUMENTED MOBILE APP RESCUE'}
@@ -132,13 +132,13 @@ export default async function AppRescuePage(props: {
                     <>
                       他社開発アプリの保守を
                       <br />
-                      <span className="text-[#175CD3]">月額29,800円へ半額移行</span>し、
+                      <span className="text-[#175CD3]">月額29,800円〜へ定額移行</span>し、
                       <br />
                       2027年4月対応も一括完了。
                     </>
                   ) : (
                     <>
-                      Cut legacy app maintenance to{' '}
+                      Move legacy app maintenance to{' '}
                       <span className="text-[#175CD3]">¥29,800/mo</span> and pass April 2027 gates.
                     </>
                   )
@@ -161,7 +161,7 @@ export default async function AppRescuePage(props: {
               <p className="text-base sm:text-lg text-[#344054] leading-[1.75] jp-phrase">
                 {isJa
                   ? '「数年前に外注で作ったアプリ、当時の開発会社と連絡が取れない」「引き継ぎ調査だけで他社に50万〜100万円と言われた」法人様へ。株式会社OpenHealthのAIコード構造解析パイプラインにより、事前コード調査0円・最短5営業日でiPhone Duo / Google Play Tier 3要件へ適合させます。'
-                  : 'Built for businesses whose external agency disappeared or quoted ¥1M+ just to inspect legacy code. OpenHealth’s automated static & simulator pipeline modernizes your iOS and Android apps in as little as 5 business days—backed by a 100% store-approval guarantee.'}
+                  : 'Built for businesses whose external agency disappeared or quoted ¥1M+ just to inspect legacy code. OpenHealth’s automated static & simulator pipeline modernizes your iOS and Android apps in as little as 5 business days—with ¥0 upfront and post-approval settlement.'}
               </p>
 
               {/* 3 Key Pillars */}
@@ -172,7 +172,7 @@ export default async function AppRescuePage(props: {
                     {isJa ? '他社コード・権限の事前調査' : 'Source & Account Triage'}
                   </div>
                   <div className="text-[11px] text-[#667085] mt-0.5 tnum">
-                    {isJa ? '（一般的な受託相場 30〜100万円）' : '(Industry avg: ¥300k–1M)'}
+                    {isJa ? '（一般的な受託見積目安・当社調べ）' : '(Typical agency quote range)'}
                   </div>
                 </div>
 
@@ -194,7 +194,7 @@ export default async function AppRescuePage(props: {
                     {isJa ? '移行後のAI定額アプリ保守' : 'Ongoing OS Retainer'}
                   </div>
                   <div className="text-[11px] text-[#667085] mt-0.5">
-                    {isJa ? '年次OS適合＋月2h軽微改修込' : 'Includes annual OS SDK updates'}
+                    {isJa ? '年次OS適合＋月1回（2h）軽微修正' : 'Includes annual OS SDK updates'}
                   </div>
                 </div>
               </div>
@@ -264,7 +264,7 @@ export default async function AppRescuePage(props: {
                     </span>
                   </div>
                   <p className="text-xs sm:text-[13.5px] text-[#7F1D1D] mt-2 leading-[1.7] jp-phrase">
-                    Google側はさらに厳格です。Tier 3（黒帯の完全撤廃・画面開閉時のフォーム入力やスクロール状態保持・マルチウィンドウ）と専用スクショを満たさない通常アプリは、Play Console上で緊急バグ修正を含む一切のアップデートが拒否されます。
+                    Google側はさらに厳格です。Tier 3（黒帯の完全撤廃・画面開閉時のフォーム入力やスクロール状態保持・マルチウィンドウ）と専用スクショを満たさない通常アプリは、Play Console上でのアップデート提出が制限される見込みです（2026年12月時点の公開情報）。
                   </p>
                 </div>
               </div>
@@ -300,8 +300,8 @@ export default async function AppRescuePage(props: {
                 <thead>
                   <tr className="bg-[#090D16] text-white text-xs sm:text-sm">
                     <th className="py-4 px-5 font-semibold w-[22%]">比較項目</th>
-                    <th className="py-4 px-5 font-semibold text-slate-300 w-[23%]">一般的なアプリ受託会社</th>
-                    <th className="py-4 px-5 font-semibold text-slate-300 w-[23%]">個人フリーランス外注</th>
+                    <th className="py-4 px-5 font-semibold text-slate-300 w-[23%]">一般的な受託開発会社（当社調べ目安）</th>
+                    <th className="py-4 px-5 font-semibold text-slate-300 w-[23%]">個人フリーランス外注（目安）</th>
                     <th className="py-4 px-5 font-bold text-[#6EE7B7] bg-[#111827] w-[32%]">
                       株式会社OpenHealth（AppRescue）
                     </th>
@@ -323,9 +323,17 @@ export default async function AppRescuePage(props: {
                     <td className="py-4 px-5 text-[#344054] tnum">60万〜150万円（着手金前払い）</td>
                     <td className="py-4 px-5 text-[#344054] tnum">10万〜30万円（審査通過保証なし）</td>
                     <td className="py-4 px-5 font-extrabold text-[#0B1220] bg-[#059669]/[0.05] tnum">
-                      iOS単体 198,000円〜 / 両OS 398,000円〜
+                      <span className="inline-block text-[11px] font-bold text-[#059669] bg-[#ECFDF5] border border-[#A7F3D0] px-2 py-0.5 rounded mb-1">
+                        年間保守12ヶ月セット割（iOS初期50%OFF／両OS 15万円圧縮）
+                      </span>
+                      <span className="block">
+                        iOS初期 98,000円〜 / 両OS初期 248,000円〜
+                      </span>
+                      <span className="block text-xs font-bold text-[#344054] mt-0.5">
+                        （単発改修のみ：iOS 198,000円〜 / 両OS 398,000円〜）
+                      </span>
                       <span className="block text-xs text-[#059669] mt-1">
-                        ※審査合格＆14項目ストア適合・検収確認完了まで請求0円（検収後払い・6月末まで無償再対応保証）
+                        ※着手金0円・ストア審査承認＆14項目検収完了後の検収後払い（6月末まで無償再対応保証）
                       </span>
                     </td>
                   </tr>
@@ -334,7 +342,7 @@ export default async function AppRescuePage(props: {
                     <td className="py-4 px-5 text-[#344054] tnum">月額 80,000〜200,000円</td>
                     <td className="py-4 px-5 text-[#344054]">継続保守なし（連絡途絶リスク）</td>
                     <td className="py-4 px-5 font-extrabold text-[#175CD3] bg-[#059669]/[0.05] tnum">
-                      月額 29,800円〜／1アプリ（年次OS適合＋月2h軽微改修込）
+                      月額 29,800円〜／1アプリ（年次OS適合＋月1回［2h以内］軽微修正込）
                     </td>
                   </tr>
                   <tr>
@@ -363,8 +371,8 @@ export default async function AppRescuePage(props: {
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#0B1220] mb-3 jp-phrase">
                 {isJa
-                  ? 'Zoom商談不要・メール＆ドキュメント完結。「直らなかった」が構造的に起きない3ステップ'
-                  : 'Zero-Zoom Async Completion: Three Steps Designed for Zero Financial Risk'}
+                  ? 'Zoom商談不要・メール＆ドキュメント完結。着手金0円・検収後払いで進める安心の3ステップ'
+                  : 'Zero-Zoom Async Completion: Three Steps with Post-Approval Settlement'}
               </h2>
               <p className="text-xs sm:text-sm text-[#344054] mb-8 leading-relaxed jp-phrase">
                 {isJa
@@ -379,10 +387,10 @@ export default async function AppRescuePage(props: {
                     <span className="font-mono text-sm font-extrabold text-[#059669] tnum">¥0（Zoom不要）</span>
                   </div>
                   <h3 className="text-lg font-extrabold text-[#0B1220]">
-                    差し入れ型NDA送付 ＆ 0円一次コード静的診断
+                    URL無料点検・前任引継支援 ＆ 0円一次コード静的診断
                   </h3>
                   <p className="text-xs sm:text-sm text-[#344054] leading-relaxed jp-phrase">
-                    当社押印済・貴社署名不要の「差し入れ型機密保持誓約書PDF」をメール送付のうえ、Gitリポジトリ（またはZIP）とストア権限有無をローカル静的解析。Xcode 27.1 環境でのビルド可否と確定見積もりを書面提示します（ここまで0円）。
+                    ソースコードや署名鍵の保管場所が不明な段階でも、ストアURL 1本だけで公開リスク点検シートと「前任開発元への引き継ぎ確認テンプレ」を無償送付。コード確認時も当社押印済・貴社署名不要の「差し入れ型機密保持誓約書PDF」を添えてローカル静的解析し、確定見積を書面提示します（ここまで0円）。
                   </p>
                   <Link
                     href={`/${locale}/app-rescue/sample-report`}
@@ -414,7 +422,7 @@ export default async function AppRescuePage(props: {
                     AI定額アプリ保守への移行（任意）
                   </h3>
                   <p className="text-xs sm:text-sm text-[#344054] leading-relaxed jp-phrase">
-                    単発改修のみのご依頼も可能です。継続保守をご希望の場合、毎年秋・春の必須iOS/Android SDK追従、クラッシュ監視、月1回までの軽微な文言・バナー修正を月額29,800円〜でカバーします。
+                    単発改修のみのご依頼も可能です。継続保守をご希望の場合、毎年秋・春の必須iOS/Android SDK追従、クラッシュ監視、月1回（2h以内）までの軽微な文言・バナー修正を月額29,800円〜でカバーします。
                   </p>
                 </div>
               </div>
@@ -471,7 +479,7 @@ export default async function AppRescuePage(props: {
                   />
                   <div className="min-w-0">
                     <div className="text-xs font-extrabold text-[#0B1220] truncate">Plates AI</div>
-                    <div className="font-mono text-[10px] text-[#059669] font-semibold">App Store 公開中</div>
+                    <div className="font-mono text-[10px] text-[#059669] font-semibold">iOS 27 / Duo 669pt 検証済</div>
                   </div>
                 </div>
                 <div className="bg-white p-3.5 rounded-xl border border-slate-900/[0.08] flex items-center gap-3">
@@ -484,7 +492,7 @@ export default async function AppRescuePage(props: {
                   />
                   <div className="min-w-0">
                     <div className="text-xs font-extrabold text-[#0B1220] truncate">ねんねびより</div>
-                    <div className="font-mono text-[10px] text-[#059669] font-semibold">App Store 公開中</div>
+                    <div className="font-mono text-[10px] text-[#059669] font-semibold">自社App Store現役運用</div>
                   </div>
                 </div>
               </div>
@@ -586,7 +594,7 @@ export default async function AppRescuePage(props: {
                   Q. 事前のZoom商談や電話ヒアリングなし（メール・ドキュメントのみ）で診断から検収まで完結できますか？
                 </h3>
                 <p className="text-xs sm:text-sm text-[#344054] mt-2 leading-relaxed jp-phrase">
-                  A. はい、完全に非同期テキストのみで完結いただけます。多忙な情報システム担当者様・開発リーダー様向けに「公開メタデータ照合シート → 署名不要の差し入れ型機密保持誓約書PDF＋0円一次コード静的診断 → ストア審査承認後の検収精算（電子注文書PDF＋請求書銀行振込）」までZoom商談不要で進行可能です（ご希望の場合のみオンライン通話も対応いたします）。
+                  A. はい、完全に非同期テキストのみで完結いただけます。多忙な情報システム担当者様・事業責任者様向けに「ストアURLでの公開リスク点検 → 署名不要の差し入れ型機密保持誓約書PDF＋0円一次コード静的診断 → 着手金0円・ストア審査承認後の検収精算（電子注文書PDF＋請求書銀行振込）」までメール＆書面のみで進行可能です（ご希望の場合のみ15分オンライン通話も承ります）。
                 </p>
               </div>
 
@@ -595,7 +603,7 @@ export default async function AppRescuePage(props: {
                   Q. 「審査通過まで費用0円（検収後払い）」の適用条件と4月以降の保証を教えてください。
                 </h3>
                 <p className="text-xs sm:text-sm text-[#344054] mt-2 leading-relaxed jp-phrase">
-                  A. STEP 1（無料一次確認）にて「①公開版と一致するソースコード・署名鍵が存在し、元開発会社との契約上改変権限に問題がないこと」「②貴社名義のストア管理権限が利用可能で現行ビルドが再現できること」を確認し、確定見積もりをご提示・ご契約いただいた案件が対象です。着手金は0円で、各OSのストア審査承認および「14項目ストア適合・検収確認表（Xcode 27 / Android 公式シミュレータ・エミュレータおよびクラウド実機環境［Remote TestKit等］による検証）」の充足をご確認いただいた後に初めてご請求いたします。さらに1〜3月中に先行アップデートした場合も、<strong>2027年6月30日までの初回提出で対象要件（新SDK・大画面UI・必須スクショ）に関する指摘があった場合は無償で再対応</strong>いたします。
+                  A. STEP 1（無料一次確認）にて「①公開版と一致するソースコード・署名鍵が存在し、元開発会社との契約上、貴社に改変権限があることをご確認いただけること」「②貴社名義のストア管理権限が利用可能で現行ビルドが再現できること」を確認し、確定見積もりをご提示・ご契約いただいた案件が対象です。着手金は0円で、各OSのストア審査承認および「14項目ストア適合・検収確認表（Xcode 27 / Android 公式シミュレータ・エミュレータおよびクラウド実機環境［Remote TestKit等］による検証）」の充足をご確認いただいた後に初めてご請求いたします。さらに1〜3月中に先行アップデートした場合も、<strong>2027年6月30日までの初回提出で対象要件（新SDK・大画面UI・必須スクショ）に関する指摘があった場合は無償で再対応</strong>いたします。
                 </p>
               </div>
 
@@ -604,16 +612,16 @@ export default async function AppRescuePage(props: {
                   Q. お預かりしたソースコードのセキュリティやAIへの入力はどう管理されていますか？
                 </h3>
                 <p className="text-xs sm:text-sm text-[#344054] mt-2 leading-relaxed jp-phrase">
-                  A. ソースコードご共有前に必ずNDA（または当社押印済・貴社署名不要の差し入れ型機密保持誓約書PDF）を締結いたします。お預かりしたコードや機密情報を外部AIサービス（モデル学習利用されるコンシューマAI等）へ送信することは社内規約で完全禁止しており、ローカル静的解析環境のみで厳格に取り扱います。また、単発改修のみ（初年度保守契約なし：iOS単体19.8万円〜／保守12ヶ月付帯時の初年度総額目安：55.56万円〜・税別）でのご発注も可能です。
+                  A. ソースコードご共有前に必ずNDA（または当社押印済・貴社署名不要の差し入れ型機密保持誓約書PDF）を締結いたします。お預かりしたコードや機密情報を外部AIサービス（モデル学習利用されるコンシューマAI等）へ送信することは社内規約で完全禁止しており、ローカル静的解析環境のみで厳格に取り扱います。料金プランも「AI定額保守12ヶ月セット割（iOS初期98,000円＋月額29,800円＝初年度総額455,600円〜・税別）」と「単発改修のみ（保守なし：iOS単体198,000円〜・税別）」からお選びいただけます。
                 </p>
               </div>
 
               <div className="bg-[#FAFAFC] rounded-xl p-6 border border-slate-900/[0.08]">
                 <h3 className="font-extrabold text-sm sm:text-base text-[#0B1220]">
-                  Q. ITベンダー・Web制作会社ですが、自社パッケージや顧客アプリの改修を外注・黒子（OEM）で依頼できますか？
+                  Q. Web制作会社・代理店ですが、顧問先アプリの提案用診断書作成や黒子（OEM）をお願いできますか？
                 </h3>
                 <p className="text-xs sm:text-sm text-[#344054] mt-2 leading-relaxed jp-phrase">
-                  A. はい、多数のご相談を想定したパートナー枠をご用意しております。基幹システム開発で社内エンジニア様が多忙なソフトウェアベンダー様や、ネイティブアプリ部門を持たないWeb制作会社様向けに、顧客窓口は貴社のまま1アプリ単位でSDK移行・公式シミュレータ＋クラウド実機14項目検収・差分納品を行うOEM実務代行を承っております。
+                  A. はい、ネイティブアプリ部門を持たないWeb制作会社様・広告代理店様向けの黒子OEMパートナー枠をご用意しております。顧問先様のアプリURL（複数まとめて可）をお送りいただければ、<strong>OpenHealth名義を出さない「貴社名義のクライアント提案用1枚リスク診断PDF」を翌営業日までに無償作成</strong>いたします。受注時も着手金0円・ストア審査承認後の検収後払い（直販比20%OFF卸：保守セット初期78,400円〜／単発158,400円〜、または丸投げ紹介20%還元・Web領域への顧客不可侵保証）にてご利用いただけます。
                 </p>
               </div>
             </div>
