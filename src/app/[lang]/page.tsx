@@ -204,8 +204,8 @@ export default async function Home(props: { params: Promise<{ lang: string }> })
                 </h2>
                 <p className="text-sm text-slate-300 leading-relaxed jp-phrase">
                   {isJa
-                    ? '2027年4月以降、iPhone Duo（iOS 27+ SDK）およびGoogle Play（Tier 3大画面要件）未対応のアプリはアップデート提出がブロックされます。事前コード診断0円・審査合格後の後払い保証・月額29,800円〜の定額保守への乗り換えを提供しています。'
-                    : 'Starting April 2027, apps lacking iOS 27+ SDK / iPhone Duo assets or Google Play Tier 3 compliance face update blocks. Free code triage, pay-only-on-approval guarantee, and ¥29,800/mo ongoing maintenance.'}
+                    ? '2027年4月以降、次回更新の提出にはiOS 27以降のSDKやGoogle PlayのTier 3大画面要件への対応が必要です。iPhone Duoのスクリーンショットが必須となるのは、iOS 27.1以降のSDKでビルドする場合です。事前コード診断0円・審査合格後の後払い保証・月額29,800円〜の定額保守への乗り換えを提供しています。'
+                    : 'Starting April 2027, updates must meet the iOS 27 SDK or Google Play Tier 3 requirements. iPhone Duo screenshots are required only for apps built with the iOS 27.1 SDK or later. Free code triage, pay-only-on-approval guarantee, and ¥29,800/mo ongoing maintenance.'}
                 </p>
               </div>
               <div className="shrink-0">
@@ -392,8 +392,8 @@ export default async function Home(props: { params: Promise<{ lang: string }> })
                 </h3>
                 <p className="text-sm text-[#344054] leading-relaxed jp-phrase">
                   {isJa
-                    ? '前開発会社との契約終了や仕様書不在で放置されたiOS/AndroidアプリをAIコード解析で高速引き継ぎ。2027年4月必須のiPhone Duo（iOS 27.1 SDK）・Google Play Tier 3対応を「審査通過まで費用0円」で完遂し、月額29,800円〜の定額保守へ移行します。'
-                    : 'Takeover and modernization for legacy iOS/Android apps without documentation. Full compliance with April 2027 iPhone Duo & Google Play Tier 3 rules backed by a zero-upfront approval guarantee.'}
+                    ? '前開発会社との契約終了や仕様書不在で放置されたiOS/AndroidアプリをAIコード解析で高速引き継ぎ。2027年4月からのiOS 27 SDK・Google Play Tier 3の更新要件への対応を「審査通過まで費用0円」で完遂し、月額29,800円〜の定額保守へ移行します。'
+                    : 'Takeover and modernization for legacy iOS/Android apps without documentation. Support for the April 2027 iOS 27 SDK and Google Play Tier 3 submission requirements backed by a zero-upfront approval guarantee.'}
                 </p>
                 <div className="pt-2">
                   <Link

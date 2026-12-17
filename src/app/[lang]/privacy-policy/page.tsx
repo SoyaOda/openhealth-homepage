@@ -82,6 +82,11 @@ export default async function PrivacyPolicy(props: { params: Promise<{ lang: str
                   <li key={index} className="leading-relaxed">{purpose}</li>
                 ))}
               </ul>
+              <p className="text-gray-700 mt-4 leading-relaxed">
+                {lang === 'ja'
+                  ? 'AppRescueの診断フォームから送信された内容は、診断とご連絡のため、Cloudflareのクラウドデータベース（D1）に保存します。'
+                  : 'We store AppRescue diagnostic form submissions in Cloudflare’s D1 cloud database to carry out the audit and contact you.'}
+              </p>
             </section>
 
             {/* Article 10 */}

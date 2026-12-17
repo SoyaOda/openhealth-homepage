@@ -104,8 +104,8 @@ export default function Footer({ dict, lang }: FooterProps) {
               >
                 <span>
                   {lang === 'ja'
-                    ? '無料アプリ停止リスク診断を申し込む →'
-                    : 'Request Free April 2027 Risk Audit →'}
+                    ? '次回更新リスクの無料診断を申し込む →'
+                    : 'Request a free audit for your next update →'}
                 </span>
               </Link>
             </div>

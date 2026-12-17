@@ -303,8 +303,13 @@ export default async function DynamicDiagnosisPage(props: {
                     </div>
                     <p className="text-[#344054] leading-relaxed jp-phrase">
                       {isPreIos27Sdk
-                        ? `最終リリース（${releaseStr}）が iOS 27 SDK 公開前のため、2027年4月以降にアップデートを提出する際は新SDKでの再ビルドおよび iPhone Duo スクリーンショット要件への対応が必要です。`
-                        : `直近（${releaseStr}）にビルド・公開されています。すでに iOS 27 SDK 以降でビルドされている場合は、Xcode 27 公式シミュレータおよびクラウド実機環境（Remote TestKit等）での669pt低縦幅レイアウト崩れがないかのみご確認ください。`}
+                        ? `最終リリース（${releaseStr}）が iOS 27 SDK 公開前のため、2027年4月以降にアップデートを提出する際は、iOS 27以降のSDKでの再ビルドが必要です。`
+                        : `直近（${releaseStr}）にビルド・公開されています。すでに iOS 27 SDK 以降でビルドされている場合は、Xcode 27 公式シミュレータおよびクラウド実機環境（Remote TestKit等）で669pt低縦幅のレイアウトをご確認ください。`}
+                    </p>
+                    <p className="text-[#344054] leading-relaxed jp-phrase">
+                      {locale === 'ja'
+                        ? '2027年4月以降、iPhone Duoのスクリーンショットが必須となるのは、iOS 27.1以降のSDKでビルドしたアプリのみです。'
+                        : 'From April 2027, iPhone Duo screenshots are required only for apps built with the iOS 27.1 SDK or later.'}
                     </p>
                   </div>
 
@@ -391,8 +396,8 @@ export default async function DynamicDiagnosisPage(props: {
             <DiagnosisInquiryCard
               isJa={locale === 'ja'}
               variant="a"
-              initialCompany={app.sellerName}
-              initialApp={`${app.trackName} (Track ID: ${app.trackId})`}
+              initialCompany={app.sellerName.slice(0, 200)}
+              initialApp={`${app.trackName} (Track ID: ${app.trackId})`.slice(0, 300)}
             />
 
             <div className="pt-2 border-t border-slate-900/[0.06] flex flex-col sm:flex-row justify-between gap-2 text-[11px] text-[#667085] font-mono">
