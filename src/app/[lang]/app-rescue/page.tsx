@@ -19,11 +19,11 @@ export async function generateMetadata(props: {
   const isJa = lang !== 'en'
   return {
     title: isJa
-      ? 'AppRescue 2027｜2027年4月 iPhone Duo・Google Play更新停止対策＆アプリ保守引き継ぎ'
-      : 'AppRescue 2027 | April 2027 iPhone Duo & Google Play Compliance & App Maintenance',
+      ? 'AppRescue 2027｜放置アプリの改修・保守引き継ぎ｜iOS 27 SDK・Google Play Tier 3'
+      : 'AppRescue 2027 | App Rescue & Maintenance | iOS 27 SDK & Google Play Tier 3',
     description: isJa
-      ? '他社開発・仕様書なし・前任者不在の放置iOS/Androidアプリを救済。コード所在不明でもURLだけで無料診断・着手金0円・ストア審査承認後の検収後払い（年間保守セット時 初期98,000円〜／単発198,000円〜）。株式会社OpenHealth運営。'
-      : 'Zero-upfront mobile app rescue and maintenance takeover for the April 2027 Apple iPhone Duo & Google Play Tier 3 enforcement deadline. Operated by OpenHealth Inc.',
+      ? '放置されたiOS・Androidアプリの改修・保守を引き受けます。ストアURLで無料診断。無料確認後に引き受けが決まった案件は、ストア審査承認・検収まで費用0円（年間保守セット時 初期98,000円〜／単発198,000円〜）。株式会社OpenHealth運営。'
+      : 'OpenHealth takes over maintenance and updates for abandoned iOS and Android apps. Start with a free audit. Accepted projects cost nothing until store approval and acceptance.',
     alternates: {
       canonical: `/${lang}/app-rescue`,
       languages: {
@@ -80,7 +80,7 @@ export default async function AppRescuePage(props: {
             name: 'ITMS-90068（MinimumOSVersion 15.0）や2027年4月のiPhone Duo・Google Play Tier 3要件とは何ですか？',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'App Store Connectでは2026年9月よりiOS 13未満、2027年春よりiOS 15未満のビルド提出が制限され、2027年4月からはiOS 27+ SDKとiPhone Duoスクリーンショット提出、およびGoogle Play Tier 3大画面品質未達アプリの更新制限が適用される見込みです（2026年12月時点の公開情報）。',
+              text: 'App Store Connectでは2026年9月よりiOS 13未満、2027年春よりiOS 15未満のビルド提出が制限され、2027年4月からはiOS 27以降のSDKが必要です。同月からiPhone Duoのスクリーンショット提出が必須となるのは、iOS 27.1以降のSDKでビルドしたアプリです。Google PlayでもTier 3大画面品質未達のアプリの更新提出が制限されます。',
             },
           },
         ],
@@ -127,41 +127,24 @@ export default async function AppRescuePage(props: {
               </div>
 
               <h1 className="text-[25px] sm:text-5xl font-extrabold tracking-[-0.025em] leading-[1.28] sm:leading-[1.22] text-[#0B1220] jp-phrase">
-                {variant === 'b' ? (
-                  isJa ? (
-                    <>
-                      他社開発アプリの保守を
-                      <br />
-                      <span className="text-[#175CD3]">月額29,800円〜へ定額移行</span>し、
-                      <br />
-                      2027年4月対応も一括完了。
-                    </>
-                  ) : (
-                    <>
-                      Move legacy app maintenance to{' '}
-                      <span className="text-[#175CD3]">¥29,800/mo</span> and pass April 2027 gates.
-                    </>
-                  )
-                ) : isJa ? (
+                {isJa ? (
                   <>
-                    2027年4月のアプリ更新停止リスクを、
-                    <br />
-                    <span className="text-[#175CD3]">ストア審査承認まで着手金0円</span>で
-                    <br />
-                    一括解除します。
+                    放置アプリの改修と保守を、引き受けます。<br />
+                    ストアの審査に通るまで、<br />
+                    費用は<span className="tnum">0円</span>。
                   </>
                 ) : (
                   <>
-                    Unlock the April 2027 store update block with{' '}
-                    <span className="text-[#175CD3]">¥0 upfront until approved</span>.
+                    We take over abandoned apps.{' '}<br />
+                    You pay nothing until the store approves the update.
                   </>
                 )}
               </h1>
 
               <p className="text-base sm:text-lg text-[#344054] leading-[1.75] jp-phrase">
                 {isJa
-                  ? '「数年前に外注で作ったアプリ、当時の開発会社と連絡が取れない」「引き継ぎ調査だけで他社に50万〜100万円と言われた」法人様へ。株式会社OpenHealthのAIコード構造解析パイプラインにより、事前コード調査0円・最短5営業日でiPhone Duo / Google Play Tier 3要件へ適合させます。'
-                  : 'Built for businesses whose external agency disappeared or quoted ¥1M+ just to inspect legacy code. OpenHealth’s automated static & simulator pipeline modernizes your iOS and Android apps in as little as 5 business days—with ¥0 upfront and post-approval settlement.'}
+                  ? '開発会社と連絡が取れない場合や、仕様書が残っていない場合も、まずはストアURLから無料で診断します。無料の一次確認後に引き受けが決まった案件は、ストア審査承認・検収まで費用はかかりません。'
+                  : 'Start with a free audit using your store URL, even if you can’t reach the original developer or have no documentation. For projects we accept after the free check, you pay only after store approval and acceptance.'}
               </p>
 
               {/* 3 Key Pillars */}
@@ -172,7 +155,7 @@ export default async function AppRescuePage(props: {
                     {isJa ? '他社コード・権限の事前調査' : 'Source & Account Triage'}
                   </div>
                   <div className="text-[11px] text-[#667085] mt-0.5 tnum">
-                    {isJa ? '（一般的な受託見積目安・当社調べ）' : '(Typical agency quote range)'}
+                    {isJa ? '引き受け可否の確認まで無料' : 'Free until we confirm we can take it on'}
                   </div>
                 </div>
 
@@ -230,41 +213,46 @@ export default async function AppRescuePage(props: {
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.02em] text-[#0B1220] jp-phrase">
                 {isJa
-                  ? 'なぜ「2027年4月」を過ぎると既存アプリが更新不能になるのか？'
-                  : 'Why Legacy Apps Face an Update Freeze in April 2027'}
+                  ? '2027年4月から、次回のアップデート提出に必要なこと'
+                  : 'What Your Next App Update Needs From April 2027'}
               </h2>
               <p className="text-sm sm:text-base text-[#344054] leading-relaxed jp-phrase">
                 {isJa
-                  ? 'Apple と Google が奇しくも同じ「2027年4月」から新SDK・大画面品質要件を適用します。公開中のアプリが直ちにストアから消えるわけではありませんが、4月以降は不具合修正・キャンペーン更新・OS不具合対応を含む次回のアップデート提出時に新要件への適合が必須となります。'
-                  : 'Both Apple and Google enforce new SDK and foldable/large-screen standards starting April 2027 for all subsequent app updates.'}
+                  ? '現在公開中のアプリは、更新しなくても引き続き利用できます。2027年4月以降に不具合修正や機能追加などのアップデートを提出する場合は、各ストアの新要件への適合が必要です。'
+                  : 'Published apps remain available without an update. If you submit a bug fix or feature update from April 2027 onward, the submission needs to meet the new store requirements.'}
               </p>
 
               <div className="space-y-4">
                 <div className="p-5 rounded-xl bg-[#FAFAFC] border border-slate-900/[0.09]">
                   <div className="flex items-center justify-between gap-3">
                     <span className="font-extrabold text-sm sm:text-[15px] text-[#0B1220]">
-                      1. Apple App Store（iOS 27+ SDK・Duo画面必須）
+                      {isJa ? '1. Apple App Store（iOS 27 SDK以降）' : '1. Apple App Store (iOS 27 SDK or later)'}
                     </span>
                     <span className="font-mono text-[11px] font-bold text-[#B91C1C] bg-[#FEE2E2] px-2.5 py-0.5 rounded-md whitespace-nowrap shrink-0 tnum">
                       2027.04〜
                     </span>
                   </div>
                   <p className="text-xs sm:text-[13.5px] text-[#344054] mt-2 leading-[1.7] jp-phrase">
-                    iPhone Duo専用解像度（外側 <code className="font-mono font-semibold text-[#0B1220] tnum">1398×2034</code> / 内側 <code className="font-mono font-semibold text-[#0B1220] tnum">2007×2853</code>）の提出が必須化。さらに新SDKで再ビルドすると従来の黒帯保護が解除され、縦幅 <code className="font-mono font-semibold text-[#0B1220] tnum">669pt</code> 制限でのボタン見切れや中央折り目被りが顕在化します。
+                    {isJa
+                      ? 'iPhone Duo専用スクリーンショットの提出が必須となるのは、iOS 27.1以降のSDKでビルドしたアプリのみです。'
+                      : 'Dedicated iPhone Duo screenshots are required only for apps built with the iOS 27.1 SDK or later.'}{' '}
+                    {isJa ? '外側' : 'Outer display'} <code className="font-mono font-semibold text-[#0B1220] tnum">1398×2034</code> / {isJa ? '内側' : 'inner display'} <code className="font-mono font-semibold text-[#0B1220] tnum">2007×2853</code>{isJa ? '。' : '.'}
                   </p>
                 </div>
 
                 <div className="p-5 rounded-xl bg-[#FEF2F2]/75 border border-[#DC2626]/25">
                   <div className="flex items-center justify-between gap-3">
                     <span className="font-extrabold text-sm sm:text-[15px] text-[#991B1B]">
-                      2. Google Play（Tier 3 未達で更新完全ブロック）
+                      {isJa ? '2. Google Play（Tier 3 の大画面要件）' : '2. Google Play (Tier 3 adaptive requirements)'}
                     </span>
                     <span className="font-mono text-[11px] font-bold text-white bg-[#DC2626] px-2.5 py-0.5 rounded-md whitespace-nowrap shrink-0">
-                      更新完全停止
+                      {isJa ? '更新提出要件' : 'UPDATE REQUIREMENT'}
                     </span>
                   </div>
                   <p className="text-xs sm:text-[13.5px] text-[#7F1D1D] mt-2 leading-[1.7] jp-phrase">
-                    Google側はさらに厳格です。Tier 3（黒帯の完全撤廃・画面開閉時のフォーム入力やスクロール状態保持・マルチウィンドウ）と専用スクショを満たさない通常アプリは、Play Console上でのアップデート提出が制限される見込みです（2026年12月時点の公開情報）。
+                    {isJa
+                      ? '通常アプリのアップデート提出には、折りたたみ端末向けのTier 3（黒帯解消・開閉時の入力やスクロール状態の保持・マルチウィンドウ対応）と専用スクリーンショットが必要です。'
+                      : 'Updates to standard apps must meet Tier 3 foldable requirements, including filling the screen, preserving input and scroll position during folding, and supporting multi-window mode. Dedicated foldable screenshots are also required.'}
                   </p>
                 </div>
               </div>
@@ -409,7 +397,7 @@ export default async function AppRescuePage(props: {
                     UI崩れ改修・14項目検収・両ストア審査代行
                   </h3>
                   <p className="text-xs sm:text-sm text-[#344054] leading-relaxed jp-phrase">
-                    iPhone Duo / Android Tier 3 のレイアウト適合、Xcode 27 / Android 公式シミュレータ・エミュレータおよびクラウド実機環境（Remote TestKit等）による14項目検収、必須解像度スクショ生成、審査提出まで一括代行。<strong>ストア審査承認後の検収精算</strong>となります。
+                    iPhone Duo / Android Tier 3 のレイアウト適合、Xcode 27 / Android 公式シミュレータ・エミュレータおよびクラウド実機環境（Remote TestKit等）による14項目検収、対象のストア要件に応じたスクリーンショットの生成、審査提出まで一括代行。<strong>ストア審査承認後の検収精算</strong>となります。
                   </p>
                 </div>
 
@@ -497,6 +485,21 @@ export default async function AppRescuePage(props: {
                 </div>
               </div>
             </div>
+            <article className="mt-4 rounded-2xl bg-[#FAFAFC] border border-slate-900/[0.09] p-6 sm:p-8 space-y-3">
+              <p className="text-xs font-semibold text-[#667085]">
+                {isJa ? '開発中・医院名は非公開' : 'In development · Practice name withheld'}
+              </p>
+              <h3 className="text-xl font-extrabold text-[#0B1220] jp-phrase">
+                {isJa
+                  ? '歯科医院の業務システムを、現場の聞き取りから開発中'
+                  : 'Building a dental practice system with input from staff'}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#344054] leading-relaxed jp-phrase">
+                {isJa
+                  ? '代表の親族が運営する歯科医院で、予約や患者対応の業務を整理し、業務システムの設計と開発を進めています。いま使っているシステムを止めず、使いながら段階的に置き換える進め方です。'
+                  : 'At a dental practice run by a relative of our representative director, we’re mapping appointment scheduling and patient service workflows as we design and build a practice management system. The practice will keep using its current system while we replace it in stages.'}
+              </p>
+            </article>
           </div>
         </section>
 
@@ -603,7 +606,7 @@ export default async function AppRescuePage(props: {
                   Q. 「審査通過まで費用0円（検収後払い）」の適用条件と4月以降の保証を教えてください。
                 </h3>
                 <p className="text-xs sm:text-sm text-[#344054] mt-2 leading-relaxed jp-phrase">
-                  A. STEP 1（無料一次確認）にて「①公開版と一致するソースコード・署名鍵が存在し、元開発会社との契約上、貴社に改変権限があることをご確認いただけること」「②貴社名義のストア管理権限が利用可能で現行ビルドが再現できること」を確認し、確定見積もりをご提示・ご契約いただいた案件が対象です。着手金は0円で、各OSのストア審査承認および「14項目ストア適合・検収確認表（Xcode 27 / Android 公式シミュレータ・エミュレータおよびクラウド実機環境［Remote TestKit等］による検証）」の充足をご確認いただいた後に初めてご請求いたします。さらに1〜3月中に先行アップデートした場合も、<strong>2027年6月30日までの初回提出で対象要件（新SDK・大画面UI・必須スクショ）に関する指摘があった場合は無償で再対応</strong>いたします。
+                  A. STEP 1（無料一次確認）にて「①公開版と一致するソースコード・署名鍵が存在し、元開発会社との契約上、貴社に改変権限があることをご確認いただけること」「②貴社名義のストア管理権限が利用可能で現行ビルドが再現できること」を確認し、確定見積もりをご提示・ご契約いただいた案件が対象です。着手金は0円で、各OSのストア審査承認および「14項目ストア適合・検収確認表（Xcode 27 / Android 公式シミュレータ・エミュレータおよびクラウド実機環境［Remote TestKit等］による検証）」の充足をご確認いただいた後に初めてご請求いたします。さらに1〜3月中に先行アップデートした場合も、<strong>2027年6月30日までの初回提出で対象要件（新SDK・大画面UI・対象ビルドの必須スクリーンショット）に関する指摘があった場合は無償で再対応</strong>いたします。
                 </p>
               </div>
 
@@ -631,7 +634,7 @@ export default async function AppRescuePage(props: {
                 href="#diagnosis"
                 className="inline-flex items-center justify-center gap-2 bg-[#175CD3] hover:bg-[#1849A9] text-white font-bold text-sm sm:text-base px-8 py-4 rounded-xl transition-colors"
               >
-                <span>無料1枚リスク診断を申し込む（上部フォームへ）</span>
+                <span>{isJa ? '次回更新リスクの無料診断を申し込む' : 'Request a free audit for your next update'}</span>
                 <span aria-hidden="true" className="font-mono">↑</span>
               </a>
             </div>

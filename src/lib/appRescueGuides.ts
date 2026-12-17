@@ -271,21 +271,21 @@ end`,
     readingMinutes: 8,
     targetTags: ['iOS 27 SDK', 'iPhone Duo 669pt', 'UIScene', '1398×2034 / 2007×2853'],
     ja: {
-      badge: 'GATE B · 2027年4月〜 Apple 新SDK＆Duo画面必須化',
+      badge: 'GATE B · 2027年4月〜 Apple 新SDK要件とDuo対応',
       severity: 'crimson',
       shortTitle: 'iOS 27 SDK・iPhone Duo（669pt論理高／UIScene）対策とスクショ仕様',
       title:
-        '2027年4月必須化 iOS 27 SDK・iPhone Duo（669pt論理高／UIScene必須化）レイアウト崩れ対策と提出スクショ仕様',
+        '2027年4月のiOS 27 SDK要件とiPhone Duo（669pt論理高／UIScene）のレイアウト・スクリーンショット対策',
       metaTitle:
         '2027年4月 iOS 27 SDK・iPhone Duo（669pt論理高・UIScene・1398×2034/2007×2853）改修ガイド | AppRescue 2027',
       metaDescription:
-        '2027年4月からのiOS 27+ SDK必須化に伴うUIApplicationSceneManifest移行、互換黒帯解除後の内側669pt低縦幅による下部ボタン見切れ・中央折り目干渉対策、App Store Connect必須スクショ解像度（1398×2034 / 2007×2853）を解説。',
+        '2027年4月からのiOS 27+ SDK必須化に伴うUIApplicationSceneManifest移行、互換黒帯解除後の内側669pt低縦幅による下部ボタン見切れ・中央折り目干渉対策、iOS 27.1以降のSDKでのビルド時に必須となるiPhone Duoスクリーンショットの仕様（1398×2034 / 2007×2853）を解説。',
       summary:
-        '2027年4月以降、App Store Connectへ提出するすべての新規アプリおよびアップデートには「Xcode 27 / iOS 27+ SDKでのビルド」と「iPhone Duo専用スクリーンショットの提出」が求められます。最大のリスクは、新SDKで単純に再ビルドした瞬間に旧アプリの「左右黒帯（互換レターボックス）保護」が解除され、展開時の論理縦幅669pt制限による決済・予約ボタン見切れや中央ヒンジ被りが一斉に露呈する点にあります。',
+        '2027年4月以降、App Store Connectへ提出する新規アプリとアップデートにはiOS 27以降のSDKでのビルドが必要です。iPhone Duo専用スクリーンショットの提出が必須となるのは、iOS 27.1以降のSDKでビルドしたアプリのみです。最大のリスクは、新SDKで単純に再ビルドした瞬間に旧アプリの「左右黒帯（互換レターボックス）保護」が解除され、展開時の論理縦幅669pt制限による決済・予約ボタン見切れや中央ヒンジ被りが一斉に露呈する点にあります。',
       keyTakeaways: [
         'iOS 27+ SDKで再ビルドし UIApplicationSceneManifest（UISceneライフサイクル）へ移行すると、旧SDK向けの左右黒帯保護が外れフルキャンバス描画へ切り替わります。',
         'iPhone Duo 展開時（7.6型相当）は横幅が広がる一方、利用可能な論理縦幅が「669pt」と近年の縦長iPhone（844〜956pt）より約200pt低くなるため、ScrollView未格納の下部CTAボタンが画面外へ見切れます。',
-        'App Store Connect提出には外側カバー画面（1398×2034 px）および内側展開画面（2007×2853 px）の専用スクリーンショット登録が必要です。',
+        'iOS 27.1以降のSDKでビルドしたアプリのApp Store Connect提出には、外側カバー画面（1398×2034 px）および内側展開画面（2007×2853 px）の専用スクリーンショット登録が必要です。',
       ],
       sections: [
         {
@@ -364,7 +364,7 @@ end`,
           eyebrow: '03 / APP STORE CONNECT ASSETS & VERIFICATION',
           heading: 'App Store Connect 提出スクリーンショット仕様（1398×2034 / 2007×2853）と検証体制',
           paragraphs: [
-            '2027年4月以降のアップデート提出では、バイナリ改修だけでなく App Store Connect メタデータ側でも iPhone Duo 対応スクリーンショット（外側カバーディスプレイ 1398×2034 px ／ 内側展開ディスプレイ 2007×2853 px）の登録が求められます。レイアウトが崩れたままキャプチャを提出すると Guideline 2.1 / 4.0（UI完成度・表示欠損）でのリジェクト要因となります。',
+            '2027年4月以降、iOS 27.1以降のSDKでビルドしたアプリを提出する場合は、App Store ConnectでiPhone Duo対応スクリーンショット（外側カバーディスプレイ 1398×2034 px ／ 内側展開ディスプレイ 2007×2853 px）の登録が求められます。レイアウトが崩れたままキャプチャを提出すると Guideline 2.1 / 4.0（UI完成度・表示欠損）でのリジェクト要因となります。',
             '株式会社OpenHealthのSTEP 2改修では、Xcode 27 / Android 公式シミュレータ・エミュレータおよびクラウド実機環境（Remote TestKit等）による14項目検収を実施し、全主要画面の証跡とストア提出用スクリーンショット一式を揃えて審査承認まで一貫代行します。',
           ],
           bullets: [
@@ -379,7 +379,7 @@ end`,
         'Xcode 27 / iOS 27+ SDK でアーカイブし、UIApplicationSceneManifest（UIScene）が有効化され UIRequiresFullScreen 依存が解消されているか',
         '展開時（論理縦幅 669pt）に全主要画面の下部CTAボタン・利用規約同意チェック・キーボード表示時の入力欄が見切れず操作可能か',
         '会員バーコード・QRコード・主要ダイアログが中央ヒンジ領域で分断されないよう左右ペインまたは余白制御されているか',
-        '外側（1398×2034 px）および内側（2007×2853 px）の提出用スクリーンショットが実ビルド描画から欠損なく生成されているか',
+        'iOS 27.1以降のSDKでビルドした場合、外側（1398×2034 px）および内側（2007×2853 px）の提出用スクリーンショットが欠損なく生成されているか',
         'Xcode 27 公式シミュレータおよびクラウド実機環境（Remote TestKit等）による検収確認表（iOS-01〜07）をすべて満たしているか',
       ],
       faqs: [
@@ -405,17 +405,17 @@ end`,
       severity: 'crimson',
       shortTitle: 'iOS 27 SDK & iPhone Duo (669pt Height / UIScene) Migration Guide',
       title:
-        'April 2027 Mandatory iOS 27 SDK & iPhone Duo Migration: UIScene Lifecycle, 669pt Height Clipping & Screenshot Specs',
+        'April 2027 iOS 27 SDK Requirements and iPhone Duo Layout and Screenshot Guide',
       metaTitle:
         'April 2027 iOS 27 SDK & iPhone Duo (669pt / UIScene / 1398×2034 & 2007×2853) Guide | AppRescue 2027',
       metaDescription:
         'Engineering guide for April 2027 Apple App Store submissions: iOS 27+ SDK, UIApplicationSceneManifest, 669pt unfolded height CTA clipping fixes, crease safe areas, and 1398×2034 / 2007×2853 screenshots.',
       summary:
-        'Starting April 2027, all App Store updates must be compiled with Xcode 27 / iOS 27+ SDK and include iPhone Duo screenshots. Recompiling legacy apps removes compatibility pillarboxes, exposing hardcoded vertical layouts to a 669pt unfolded logical height and center-crease collisions.',
+        'Starting April 2027, App Store updates must be built with the iOS 27 SDK or later. iPhone Duo screenshots are required only for apps built with the iOS 27.1 SDK or later. Recompiling legacy apps removes compatibility pillarboxes, exposing hardcoded vertical layouts to a 669pt unfolded logical height and center-crease collisions.',
       keyTakeaways: [
         'Migrating to iOS 27+ SDK and UIApplicationSceneManifest unlocks full-screen unfolded rendering and removes legacy compatibility letterboxes.',
         'Unfolded inner logical height drops to 669pt—clipping fixed-coordinate bottom checkout/booking CTAs unless wrapped in adaptive scroll or split-pane containers.',
-        'App Store Connect requires dedicated outer (1398×2034 px) and inner (2007×2853 px) iPhone Duo screenshots.',
+        'For apps built with the iOS 27.1 SDK or later, App Store Connect requires dedicated outer (1398×2034 px) and inner (2007×2853 px) iPhone Duo screenshots.',
       ],
       sections: [
         {
@@ -457,7 +457,7 @@ end`,
         'Archived with Xcode 27 / iOS 27+ SDK with UIApplicationSceneManifest enabled',
         'All primary CTAs reachable at 669pt unfolded logical height including keyboard presentation',
         'Barcodes, QR codes, and key inputs positioned clear of the center hinge axis',
-        '1398×2034 (outer) and 2007×2853 (inner) App Store Connect screenshots generated and verified',
+        '1398×2034 (outer) and 2007×2853 (inner) iPhone Duo screenshots generated and verified when using the iOS 27.1 SDK or later',
         'Passed all iOS checkpoints via Xcode 27 official simulator and cloud real-device environments',
       ],
       faqs: [
@@ -1081,10 +1081,10 @@ find ./ios/Pods ./ios/Vendor \\( -name "*.a" -o -name "*.framework" \\) -print0 
       metaDescription:
         '同一・派生コードベースで5〜30本の店舗・会員証・業務アプリを運用するB2Bソフトウェアベンダー向けに、Xcode Multi-Target / Android productFlavors の一括MinimumOS 15.0・iOS 27 SDK・Play Tier 3移行とfastlane自動化、B3/B5/B10/B20ボリューム経済性を解説。',
       summary:
-        '小売会員証・学習塾・保育連絡帳・施設予約などのホワイトラベル（OEM）基盤で5〜30本の顧客別アプリを運用しているB2Bソフトウェアベンダーにとって、2027年春（ITMS-90068 / MinimumOSVersion 15.0）および2027年4月（iOS 27+ SDK・iPhone Duoスクショ／Google Play Tier 3）への対応を「1本ずつ手作業」で行うと、基幹プロダクトの開発速度が数ヶ月間停止します。本稿では共通コア改修＋fastlaneマトリクス自動ビルドによる一括移行設計と、単発比50%以上圧縮するボリュームバンドル経済性を解説します。',
+        '小売会員証・学習塾・保育連絡帳・施設予約などのホワイトラベル（OEM）基盤で5〜30本の顧客別アプリを運用しているB2Bソフトウェアベンダーにとって、2027年春（ITMS-90068 / MinimumOSVersion 15.0）および2027年4月（iOS 27以降のSDK・iPhone Duoスクリーンショット（iOS 27.1以降のSDKでビルドした場合）／Google Play Tier 3）への対応を「1本ずつ手作業」で行うと、基幹プロダクトの開発速度が数ヶ月間停止します。本稿では共通コア改修＋fastlaneマトリクス自動ビルドによる一括移行設計と、単発比50%以上圧縮するボリュームバンドル経済性を解説します。',
       keyTakeaways: [
         '5〜30本の顧客別アプリを個別リポジトリや手動Xcodeアーカイブで直すと工数が線形爆発しますが、共通コア層（UIScene / 669pt対応 / Android縦固定解除）を1回改修し xcconfig・productFlavors で横展開すれば実働工数を70〜85%削減できます。',
-        'iPhone Duo 必須スクリーンショット（外側 1398×2034 / 内側 2007×2853）および Play Console 大画面アセットも、fastlane + simctl スクリプトでテナント別テーマカラー・ロゴを自動注入して一括生成可能です。',
+        'iOS 27.1以降のSDKでビルドした場合に必須となるiPhone Duoスクリーンショット（外側 1398×2034 / 内側 2007×2853）および Play Console 大画面アセットも、fastlane + simctl スクリプトでテナント別テーマカラー・ロゴを自動注入して一括生成可能です。',
         '共通基盤（ソース差分10%未満）のベンダー向けボリューム枠（B3 / B5 / B10 / B20）では、10本両OS一括 188万円（1本あたり18.8万円・単発比52%OFF）かつ「審査承認単位での分割検収後払い」に対応しています。',
       ],
       sections: [
@@ -1170,7 +1170,7 @@ end`,
         '全テナントターゲット（および NotificationService 等の全 App Extension）の IPHONEOS_DEPLOYMENT_TARGET が 15.0 以上に統一されているか',
         '共通 UI コア層で UIApplicationSceneManifest（UIScene）対応と iPhone Duo 展開時（論理高 669pt）の ScrollView / 2ペイン適応が完了しているか',
         'Android 全 productFlavors において screenOrientation="portrait" が除去され、端末開閉時の ViewModel / SavedStateHandle 状態保持が機能するか',
-        'テナント別の iPhone Duo 専用スクリーンショット（1398×2034 / 2007×2853）および Play Console 大画面スクリーンショットが欠損なく生成されているか',
+        'iOS 27.1以降のSDKでビルドしたテナント別のiPhone Duo専用スクリーンショット（1398×2034 / 2007×2853）および Play Console 大画面スクリーンショットが欠損なく生成されているか',
         '代表ターゲットおよび差分ターゲットについて Xcode 27 / Android 公式シミュレータ・エミュレータ＋クラウド実機（Remote TestKit等）による14項目検収をクリアしたか',
       ],
       faqs: [
@@ -1202,10 +1202,10 @@ end`,
       metaDescription:
         'How B2B software vendors managing 5–30 tenant apps migrate Xcode multi-target schemes and Android productFlavors to MinimumOS 15.0, iOS 27 SDK, and Google Play Tier 3 using fastlane and B3/B5/B10/B20 bulk rescue bundles.',
       summary:
-        'For vertical B2B software vendors maintaining 5 to 30 white-label store, loyalty, education, or workforce apps on a shared codebase, fixing Spring 2027 (ITMS-90068 / MinimumOS 15.0) and April 2027 (iOS 27+ SDK / iPhone Duo / Google Play Tier 3) manually per app paralyzes core product roadmaps. This guide details single-core patching, fastlane matrix builds, and B3/B5/B10/B20 bulk economics.',
+        'For vertical B2B software vendors maintaining 5 to 30 white-label store, loyalty, education, or workforce apps on a shared codebase, fixing Spring 2027 (ITMS-90068 / MinimumOS 15.0) and April 2027 (iOS 27 SDK or later, iPhone Duo screenshots for builds using the iOS 27.1 SDK or later, and Google Play Tier 3) manually per app paralyzes core product roadmaps. This guide details single-core patching, fastlane matrix builds, and B3/B5/B10/B20 bulk economics.',
       keyTakeaways: [
         'Patching shared UI/SDK core layers once and parameterizing tenant metadata via .xcconfig and Android productFlavors cuts total engineering hours by 70–85% across 5–30 apps.',
-        'Automated fastlane lanes enforce MinimumOSVersion >= 15.0 across all embedded .appex bundles, verify zero UIWebView symbols, and batch-generate 1398×2034 & 2007×2853 screenshots.',
+        'Automated fastlane lanes enforce MinimumOSVersion >= 15.0 across all embedded .appex bundles, verify zero UIWebView symbols, and batch-generate iPhone Duo screenshots (1398×2034 and 2007×2853) for builds using the iOS 27.1 SDK or later.',
         'OpenHealth’s B3/B5/B10/B20 white-label bulk bundles (e.g., B10 Dual-OS up to 10 apps for ¥1,880,000—over 50% below per-app pricing) support per-app post-approval split settlement.',
       ],
       sections: [
@@ -1250,7 +1250,7 @@ end`,
         'All tenant app targets and embedded extensions unified to IPHONEOS_DEPLOYMENT_TARGET >= 15.0',
         'Shared UI core updated for UIScene lifecycle and 669pt unfolded iPhone Duo layouts',
         'All Android productFlavors unlocked from portrait lock with ViewModel state retention',
-        'Per-tenant 1398×2034 & 2007×2853 iOS and Play Console large-screen assets generated',
+        'Per-tenant Play Console large-screen assets and, for builds using the iOS 27.1 SDK or later, 1398×2034 and 2007×2853 iPhone Duo screenshots generated',
         '14-point verification completed on Xcode 27 / Android official simulators & cloud devices',
       ],
       faqs: [
@@ -1504,7 +1504,7 @@ end`,
       metaTitle:
         'Web制作会社向け 顧問先の放置iOS/Androidアプリ改修・黒子OEM収益化ガイド | AppRescue 2027',
       metaDescription:
-        'ネイティブアプリ部門を持たないWeb制作会社・デジタルエージェンシーが、顧問先企業の2027年4月アプリ更新停止相談を断らずに収益化する黒子OEM卸（直販20%OFF・iOS 158,400円〜・検収後払い）と紹介20%還元スキーム、顧客不可侵MOUを解説。',
+        'ネイティブアプリ部門を持たないWeb制作会社・デジタルエージェンシーが、顧問先企業の2027年4月以降のアプリ更新提出に関する相談を断らずに収益化する黒子OEM卸（直販20%OFF・iOS 158,400円〜・検収後払い）と紹介20%還元スキーム、顧客不可侵MOUを解説。',
       summary:
         '2027年春・4月の Apple / Google 両ストア新要件（ITMS-90068・iOS 27 SDK・iPhone Duo・Google Play Tier 3）が迫るなか、数年前に別ベンダーで公式アプリを作った事業会社が最初に相談を持ちかけるのは「毎月定例で顔を合わせている顧問Web制作会社・EC運用エージェンシー」です。本稿では、社内に Swift / Kotlin / Flutter エンジニアを1人も抱えていないWeb制作会社が、炎上リスク・持ち出しキャッシュゼロでアプリ改修と継続保守を収益化する黒子OEM実務を公開します。',
       keyTakeaways: [
@@ -1544,10 +1544,10 @@ end`,
 openhealth_oem_wholesale_cost:
   step1_static_code_triage:     "¥0 (差し入れ型NDA付・不成立時コスト0円)"
   step2_dual_os_wholesale:      "¥318,400 (ストア審査承認＆14項目検収後の後払い)"
-  step3_monthly_oem_wholesale:  "¥31,840/月 (両OS保守卸) × 12ヶ月 = ¥382,080"
+  step3_monthly_oem_wholesale:  "¥39,840/月 (両OS保守卸) × 12ヶ月 = ¥478,080"
 
 agency_net_gross_profit:
-  first_year_net_margin:        "¥395,120 / 1顧問先あたり (アプリエンジニア採用費・固定費 ¥0)"`,
+  first_year_net_margin:        "¥299,120 / 1顧問先あたり (アプリエンジニア採用費・固定費 ¥0)"`,
           },
         },
         {
@@ -1556,7 +1556,7 @@ agency_net_gross_profit:
           heading: '「顧客不可侵条項」入りパートナー覚書（印紙税0円PDF）と、ディレクター負荷ゼロの非同期進行',
           paragraphs: [
             '制作会社様が外部技術パートナーを使う際に最も警戒される「紹介したクライアントへ裏から直接営業されるのではないか」「Web改修案件まで奪われるのではないか」という懸念を排除するため、当社の『AppRescue パートナー基本覚書（MOU）』では、①スキームA登録顧客への直接営業・直接契約の禁止（顧客不可侵）、および②Web制作・EC構築・広告運用領域での競合行為禁止と貴社優先推薦を条項として明記しています（賠償責任上限も受領報酬額範囲内で明確化・電子PDF締結により印紙税0円）。',
-            '実務進行も完全非同期（Zero-Zoom）です。まずは本ページの「3秒無料照合」に顧問先アプリ名を入力して『1枚技術照合シートURL』を発行し、クライアントの定例会で「4月以降アプリの更新が止まる可能性があるため、提携技術チームで無料診断できます」と画面を見せるだけで提案が完了します。',
+            '実務進行も完全非同期（Zero-Zoom）です。まずは本ページの「3秒無料照合」に顧問先アプリ名を入力して『1枚技術照合シートURL』を発行し、クライアントの定例会で「4月以降の更新提出に必要な対応を、提携技術チームが無料で診断します」と画面を見せるだけで提案が完了します。',
           ],
         },
       ],
@@ -1627,6 +1627,7 @@ agency_net_gross_profit:
   ios_single_spot:    "¥158,400 (20% off ¥198,000 direct spot)"
   dual_os_spot:       "¥318,400 (20% off ¥398,000 direct spot)"
   monthly_retainer:   "from ¥23,840/mo (20% off ¥29,800/mo)"
+  dual_os_retainer:   "¥39,840/mo (20% off ¥49,800/mo) × 12 = ¥478,080"
 scheme_b_referral_commission:
   payout_rate:      "20% of closed rescue contract value upon store approval"`,
           },
@@ -1692,7 +1693,7 @@ scheme_b_referral_commission:
       summary:
         '広告収益やサブスクリプション課金（IAP）を実装しているアプリを2027年4月の iOS 27+ SDK および Google Play Tier 3 へ移行する際、最も直接的に売上毀損と審査リジェクトを引き起こすのが「開閉リサイズ時の AdMob バナー幅不整合」と「論理高 669pt での課金ペイウォール見切れ」です。本稿では収益導線を守る具体的なリサイズ実装と、公式シミュレータ＋クラウド実機による14項目検収基準を解説します。',
       keyTakeaways: [
-        'カバー画面（狭幅）でロードした Google AdMob バナーを展開画面（広幅）へそのまま持ち越す、あるいは逆方向に折りたたむと、バナーが画面端からはみ出してコンテンツと重なり AdMob ポリシー違反（広告配信停止リスク）および UI 崩れを招きます。',
+        'カバー画面（狭幅）でロードした Google AdMob バナーを展開画面（広幅）へそのまま持ち越す、あるいは逆方向に折りたたむと、バナーが画面端からはみ出してコンテンツと重なり AdMob ポリシー違反（広告配信が停止されるおそれ）および UI 崩れを招きます。',
         '縦長 iPhone（852pt前後）向けに固定レイアウトされた StoreKit / RevenueCat / Superwall の課金画面は、iPhone Duo 展開時の論理縦幅「669pt」で『×（閉じる）』『復元』『自動更新規約または購入ボタン』が見切れ、Apple Guideline 3.1.2 / 2.1 リジェクトの直撃を受けます。',
         'Android 側では Google Play Billing シート表示中または購入直後に端末を開閉（Activity 再生成）した際、Purchase トランザクションの acknowledge 漏れが起きないよう ViewModel / BillingClient シングルトン層で状態保持する必要があります。',
       ],

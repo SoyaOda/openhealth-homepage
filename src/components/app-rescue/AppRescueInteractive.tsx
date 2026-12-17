@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import Link from 'next/link'
 import { track } from '@vercel/analytics'
 
 type SimulatorMode = 'legacy' | 'broken' | 'rescued'
@@ -306,7 +307,7 @@ export function FoldableSimulator({
           <span className="leading-relaxed jp-phrase">
             {mode === 'legacy' &&
               (isJa
-                ? '現状：専用スクショ未提出＆Google Play Tier 3未達のため、2027年4月以降はアプリ更新がブロックされます。'
+                ? '現状：旧iOS SDKやGoogle Play Tier 3未達のままでは、2027年4月以降のアップデートを提出できません。'
                 : 'Legacy SDK builds fail April 2027 store update submission gates.')}
             {mode === 'broken' &&
               (isJa
@@ -314,8 +315,8 @@ export function FoldableSimulator({
                 : 'Recompiling with iOS 27.1 SDK removes black bars and exposes hardcoded UI bugs.')}
             {mode === 'rescued' &&
               (isJa
-                ? 'AppRescue改修後：2ペイン最適化・開閉時の状態保持・必須スクショ（1398×2034 / 2007×2853）まで一括適合。'
-                : 'Clean split-pane adaptation + required Duo & Play Tier 3 store assets.')}
+                ? 'AppRescue改修後：2ペイン表示と開閉時の状態保持に対応し、iOS 27.1以降のSDKでビルドした場合に必須となるDuoスクリーンショットも用意。'
+                : 'Split-pane layouts preserve state when folded. Duo screenshots are included for builds using the iOS 27.1 SDK or later.')}
           </span>
           <span
             className={`font-mono text-[11px] font-bold px-2.5 py-1 rounded-md shrink-0 self-start sm:self-auto tnum ${
@@ -331,6 +332,8 @@ export function FoldableSimulator({
     </div>
   )
 }
+
+const INQUIRY_ENDPOINT = 'https://apprescue-inquiry.kaisatsu-dev.workers.dev/requests'
 
 interface InquiryFormProps {
   isJa: boolean
@@ -612,62 +615,62 @@ export function DiagnosisInquiryCard({
 }: InquiryFormProps) {
   const [company, setCompany] = useState(initialCompany)
   const [appUrl, setAppUrl] = useState(initialApp)
-  const [situation, setSituation] = useState(
-    isJa
-      ? '当時の開発会社と保守契約が切れている／連絡が取れない'
-      : 'No active maintenance contract with original developer'
-  )
+  const [situation, setSituation] = useState('')
   const [email, setEmail] = useState('')
-  const [draftMail, setDraftMail] = useState<{ subject: string; body: string } | null>(null)
-  const [copied, setCopied] = useState(false)
+  const [isSending, setIsSending] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const [accepted, setAccepted] = useState<{ email: string; receipt: string } | null>(null)
+  const attempt = useRef<{ payload: string; requestId: string } | null>(null)
+  const formId = useId()
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    track(`app_rescue_form_draft_v_${variant}`, {
-      prefilled: initialApp.length > 0 ? 'yes' : 'no',
-      segment: situation.includes('OEM') ? 'oem_agency' : 'direct',
-    })
+    if (isSending) return
 
-    const subject = isJa
-      ? `【2027年4月アプリ要件・無料一次確認】${company} / ${appUrl}`
-      : `[Free April 2027 App Audit] ${company} / ${appUrl}`
-
-    const body = isJa
-      ? [
-          '株式会社OpenHealth AppRescue担当 宛',
-          '',
-          '以下のアプリについて、2027年4月ストア要件（iOS 27 SDK・iPhone Duo / Google Play Tier 3）の無料一次確認を申し込みます。',
-          '',
-          `■ 貴社名・団体名：${company}`,
-          `■ アプリ名 または ストアURL：${appUrl}`,
-          `■ 現在の状況：${situation}`,
-          `■ ご担当者メールアドレス：${email}`,
-          `■ 参照プラン：Variant ${variant.toUpperCase()}`,
-        ].join('\n')
-      : [
-          'To: OpenHealth Inc. AppRescue Engineering Team',
-          '',
-          `Company: ${company}`,
-          `App Name / Store URL: ${appUrl}`,
-          `Current Situation: ${situation}`,
-          `Contact Email: ${email}`,
-          `Variant: ${variant.toUpperCase()}`,
-        ].join('\n')
-
-    setDraftMail({ subject, body })
-    try {
-      await navigator.clipboard.writeText(body)
-      setCopied(true)
-    } catch {
-      setCopied(false)
+    const payload = {
+      app: appUrl.trim(),
+      email: email.trim(),
+      company: company.trim(),
+      situation,
+      variant,
+      locale: isJa ? 'ja' : 'en',
+      website: new FormData(e.currentTarget).get('website') ?? '',
     }
-  }
+    const serialized = JSON.stringify(payload)
+    const analytics = {
+      variant,
+      prefilled: initialApp || initialCompany ? 'yes' : 'no',
+      segment: situation.includes('OEM') ? 'oem_agency' : 'direct',
+    }
 
-  const copyBody = async () => {
-    if (!draftMail) return
-    await navigator.clipboard.writeText(draftMail.body)
-    setCopied(true)
-    track('app_rescue_form_copy_click')
+    setIsSending(true)
+    setFailed(false)
+    let receipt: string | undefined
+    try {
+      // Reuse the ID if a retry sends the same data after a lost response.
+      if (attempt.current?.payload !== serialized) {
+        attempt.current = { payload: serialized, requestId: crypto.randomUUID() }
+      }
+      const response = await fetch(INQUIRY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...payload, requestId: attempt.current.requestId }),
+        signal: AbortSignal.timeout(15000),
+      })
+      if (!response.ok) throw new Error('Inquiry submission failed')
+      const result = await response.json()
+      if (typeof result?.receipt !== 'string' || !/^AR-[2-9A-HJ-NP-Z]{8}$/.test(result.receipt)) {
+        throw new Error('Missing or invalid inquiry receipt')
+      }
+      receipt = result.receipt
+    } catch {
+      setFailed(true)
+    } finally {
+      setIsSending(false)
+    }
+
+    if (receipt) setAccepted({ email: payload.email, receipt })
+    track(receipt ? 'app_rescue_request_accepted' : 'app_rescue_request_failed', analytics)
   }
 
   return (
@@ -686,8 +689,8 @@ export function DiagnosisInquiryCard({
 
       <h3 className="text-base sm:text-lg font-extrabold text-[#0B1220] leading-snug jp-phrase">
         {isJa
-          ? '無料：御社アプリの「4月停止リスク1枚診断書」（翌営業日以内にメール送付）'
-          : 'Request Your Free 1-Page April 2027 Risk Audit'}
+          ? '無料：御社アプリの「次回更新リスク」診断書（翌営業日までにメール送付）'
+          : 'Free Audit for Your App’s Next Update'}
       </h3>
       <p className="text-xs sm:text-sm text-[#475467] mt-1.5 mb-3.5 leading-relaxed jp-phrase">
         {isJa
@@ -703,132 +706,129 @@ export function DiagnosisInquiryCard({
           : 'Start with just your store URL for a free risk audit & handover checklist (or white-label client PDF for Web agencies). Completed asynchronously via email.'}
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-3.5">
-        <div>
-          <label className="block text-xs font-bold text-[#344054] mb-1">
-            {isJa ? '貴社名・団体名 *' : 'Company / Organization *'}
-          </label>
-          <input
-            type="text"
-            required
-            value={company}
-            onChange={(e) => setCompany(e.target.value)}
-            placeholder={isJa ? '例：株式会社〇〇ホテルズ' : 'Acme Corp.'}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#0B1220] focus:outline-none focus:border-[#175CD3]"
-          />
-        </div>
-
-        <div>
-          <label className="block text-xs font-bold text-[#344054] mb-1">
-            {isJa ? 'アプリ名 または App Store / Google Play URL *' : 'App Name or Store URL *'}
-          </label>
-          <input
-            type="text"
-            required
-            value={appUrl}
-            onChange={(e) => setAppUrl(e.target.value)}
-            placeholder={isJa ? '例：〇〇公式会員アプリ' : 'App Name or URL'}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#0B1220] focus:outline-none focus:border-[#175CD3]"
-          />
-        </div>
-
-        <div>
-          <label className="block text-xs font-bold text-[#344054] mb-1">
-            {isJa ? '現在の状況 *' : 'Current Situation *'}
-          </label>
-          <select
-            value={situation}
-            onChange={(e) => setSituation(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#0B1220] bg-white focus:outline-none focus:border-[#175CD3]"
-          >
-            {isJa ? (
-              <>
-                <option>当時の開発会社と保守契約が切れている／連絡が取れない</option>
-                <option>ソースコードや署名鍵が揃っているか不明なので引き継ぎ確認方法から知りたい</option>
-                <option>今の開発会社の改修見積もり・月額保守費が高い（乗り換え検討）</option>
-                <option>Web制作会社・代理店として顧問先アプリの白ラベル無料診断PDF・OEM提携を相談したい</option>
-              </>
-            ) : (
-              <>
-                <option>No active maintenance contract with original developer</option>
-                <option>Current agency quote / monthly retainer is too expensive</option>
-                <option>Unsure about source code / store account handover status</option>
-                <option>Agency / OEM partnership inquiry</option>
-              </>
-            )}
-          </select>
-        </div>
-
-        <div>
-          <label className="block text-xs font-bold text-[#344054] mb-1">
-            {isJa ? '診断レポート送付先メールアドレス *' : 'Work Email *'}
-          </label>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="name@company.co.jp"
-            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#0B1220] font-mono focus:outline-none focus:border-[#175CD3]"
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="w-full py-3.5 px-5 rounded-xl bg-[#175CD3] hover:bg-[#1849A9] text-white font-bold text-sm transition-colors cursor-pointer"
-        >
-          {isJa ? '無料診断の送信文を作成する（1クリック送信） →' : 'Prepare Inquiry Email (1-Click Send) →'}
-        </button>
-      </form>
-
-      {draftMail && (
-        <div className="mt-4 p-4 rounded-xl bg-[#EFF6FF] border-2 border-[#175CD3] space-y-3">
-          <div className="text-xs font-extrabold text-[#1E3A8A] leading-relaxed">
+      {accepted ? (
+        <div role="status" className="rounded-xl bg-[#059669]/[0.08] border border-[#059669]/20 p-4 space-y-2 text-sm text-[#0B1220] break-words">
+          <p className="font-bold">
+            {isJa ? '受付番号' : 'Receipt number'} <span className="font-mono">{accepted.receipt}</span>
+          </p>
+          <p>
             {isJa
-              ? '▼ あと1クリックで送信完了です：普段お使いのメール環境を選択して送信してください（本文はクリップボードにもコピー済みです）'
-              : '▼ Choose your email client below to complete sending (text also copied to clipboard):'}
-          </div>
-          <div className="grid sm:grid-cols-2 gap-2">
-            <a
-              href={`https://mail.google.com/mail/?view=cm&fs=1&to=info@openhealth.co.jp&su=${encodeURIComponent(draftMail.subject)}&body=${encodeURIComponent(draftMail.body)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track(`app_rescue_send_gmail_v_${variant}`)}
-              className="inline-flex items-center justify-center px-3 py-2.5 rounded-lg bg-[#175CD3] hover:bg-[#1849A9] text-white text-xs font-bold text-center"
-            >
-              {isJa ? 'Gmail（Web）で開いて送信' : 'Send via Gmail Web'}
-            </a>
-            <a
-              href={`https://outlook.office.com/mail/deeplink/compose?to=info@openhealth.co.jp&subject=${encodeURIComponent(draftMail.subject)}&body=${encodeURIComponent(draftMail.body)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track(`app_rescue_send_outlook_v_${variant}`)}
-              className="inline-flex items-center justify-center px-3 py-2.5 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-bold text-center"
-            >
-              {isJa ? 'Outlook / M365（Web）で送信' : 'Send via Outlook Web'}
-            </a>
-            <a
-              href={`mailto:info@openhealth.co.jp?subject=${encodeURIComponent(draftMail.subject)}&body=${encodeURIComponent(draftMail.body)}`}
-              onClick={() => track(`app_rescue_send_mailto_v_${variant}`)}
-              className="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-white border border-slate-300 text-[#0B1220] text-xs font-bold text-center hover:bg-slate-50"
-            >
-              {isJa ? 'PC標準メールアプリを起動' : 'Open Default Mail App'}
-            </a>
-            <button
-              type="button"
-              onClick={copyBody}
-              className="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-[#059669] text-white text-xs font-bold cursor-pointer"
-            >
-              {copied
-                ? isJa
-                  ? '本文コピー済 ✓ (info@openhealth.co.jp)'
-                  : 'Copied ✓ (info@openhealth.co.jp)'
-                : isJa
-                  ? '申込本文を再コピー'
-                  : 'Copy Inquiry Text'}
-            </button>
-          </div>
+              ? `お申し込みを受け付けました。翌営業日までに ${accepted.email} へ診断書をお送りします。`
+              : `We received your request. We’ll email the audit to ${accepted.email} by the next business day.`}
+          </p>
+          <p>
+            {isJa
+              ? '公開ストア情報を確認し、次回更新に必要な対応と引き継ぎの進め方をご案内します。'
+              : 'We’ll check your public store listing and explain what your next update and handover will require.'}
+          </p>
         </div>
+      ) : (
+        <form onSubmit={handleSubmit}>
+          <fieldset disabled={isSending} className="min-w-0 space-y-3.5">
+            <div>
+              <label htmlFor={`${formId}-company`} className="block text-xs font-bold text-[#344054] mb-1">
+                {isJa ? '貴社名・団体名（任意）' : 'Company / Organization (optional)'}
+              </label>
+              <input
+                id={`${formId}-company`}
+                maxLength={200}
+                type="text"
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                placeholder={isJa ? '例：株式会社〇〇ホテルズ' : 'Acme Corp.'}
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#0B1220] focus:outline-none focus:border-[#175CD3]"
+              />
+            </div>
+
+            <div>
+              <label htmlFor={`${formId}-app`} className="block text-xs font-bold text-[#344054] mb-1">
+                {isJa ? 'アプリ名 または App Store / Google Play URL *' : 'App Name or Store URL *'}
+              </label>
+              <input
+                id={`${formId}-app`}
+                maxLength={300}
+                type="text"
+                required
+                value={appUrl}
+                onChange={(e) => setAppUrl(e.target.value)}
+                placeholder={isJa ? '例：〇〇公式会員アプリ' : 'App Name or URL'}
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#0B1220] focus:outline-none focus:border-[#175CD3]"
+              />
+            </div>
+
+            <div>
+              <label htmlFor={`${formId}-situation`} className="block text-xs font-bold text-[#344054] mb-1">
+                {isJa ? '現在の状況（任意）' : 'Current Situation (optional)'}
+              </label>
+              <select
+                id={`${formId}-situation`}
+                value={situation}
+                onChange={(e) => setSituation(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#0B1220] bg-white focus:outline-none focus:border-[#175CD3]"
+              >
+                <option value="">{isJa ? '選択してください（任意）' : 'Select an option (optional)'}</option>
+                {isJa ? (
+                  <>
+                    <option>当時の開発会社と保守契約が切れている／連絡が取れない</option>
+                    <option>ソースコードや署名鍵が揃っているか不明なので引き継ぎ確認方法から知りたい</option>
+                    <option>今の開発会社の改修見積もり・月額保守費が高い（乗り換え検討）</option>
+                    <option>Web制作会社・代理店として顧問先アプリの白ラベル無料診断PDF・OEM提携を相談したい</option>
+                  </>
+                ) : (
+                  <>
+                    <option>No active maintenance contract with original developer</option>
+                    <option>Current agency quote / monthly retainer is too expensive</option>
+                    <option>Unsure about source code / store account handover status</option>
+                    <option>Agency / OEM partnership inquiry</option>
+                  </>
+                )}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor={`${formId}-email`} className="block text-xs font-bold text-[#344054] mb-1">
+                {isJa ? '診断レポート送付先メールアドレス *' : 'Work Email *'}
+              </label>
+              <input
+                id={`${formId}-email`}
+                maxLength={254}
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="name@company.co.jp"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-[#0B1220] font-mono focus:outline-none focus:border-[#175CD3]"
+              />
+            </div>
+
+            <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-label="Website" />
+            </div>
+
+            {failed && (
+              <p role="alert" className="text-sm text-[#B91C1C] break-words">
+                {isJa ? '送信できませんでした。もう一度お試しいただくか、' : 'Your request was not sent. Try again or email '}
+                <a href="mailto:info@openhealth.co.jp" className="underline">info@openhealth.co.jp</a>
+                {isJa ? ' へご連絡ください。' : '.'}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="w-full py-3.5 px-5 rounded-xl bg-[#175CD3] hover:bg-[#1849A9] text-white font-bold text-sm transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+            >
+              {isSending
+                ? (isJa ? '送信中…' : 'Sending…')
+                : (isJa ? '無料で診断を申し込む' : 'Request a free audit')}
+            </button>
+          </fieldset>
+          <p className="mt-2 text-xs text-[#475467] leading-relaxed jp-phrase">
+            {isJa ? '送信内容は診断とご連絡にのみ使います。' : 'We use your submission only for the audit and to contact you. '}
+            <Link href={`/${isJa ? 'ja' : 'en'}/privacy-policy`} className="text-[#175CD3] underline">
+              {isJa ? 'プライバシーポリシー' : 'Privacy Policy'}
+            </Link>
+          </p>
+        </form>
       )}
 
       <div className="mt-4 p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-900/[0.08] text-xs text-[#475467] leading-relaxed jp-phrase">

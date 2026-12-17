@@ -56,7 +56,8 @@ const CHECKLIST_ITEMS = [
   {
     id: 'iOS-06',
     gate: 'Duo Assets',
-    item: 'App Store Connect 必須の iPhone Duo 専用スクリーンショット（外側 1398×2034 / 内側 2007×2853）を生成・提出完了',
+    itemEn: 'Generate and submit iPhone Duo screenshots (outer 1398×2034 / inner 2007×2853) for builds using the iOS 27.1 SDK or later.',
+    item: 'iOS 27.1以降のSDKでビルドした場合に必須となる iPhone Duo 専用スクリーンショット（外側 1398×2034 / 内側 2007×2853）を生成・提出完了',
   },
   {
     id: 'iOS-07',
@@ -280,7 +281,9 @@ export default async function SampleReportPage(props: {
                   </span>
                   <div className="space-y-0.5">
                     <div className="font-mono text-[11px] font-bold text-[#175CD3]">{c.gate}</div>
-                    <p className="text-[#344054] leading-relaxed jp-phrase">{c.item}</p>
+                    <p className="text-[#344054] leading-relaxed jp-phrase">
+                      {locale === 'en' && 'itemEn' in c ? c.itemEn : c.item}
+                    </p>
                   </div>
                 </div>
               ))}
