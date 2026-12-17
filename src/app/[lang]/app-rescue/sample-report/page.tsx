@@ -175,9 +175,12 @@ export default async function SampleReportPage(props: {
                   </div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-[#ECFDF5] border border-[#059669]/30">
-                  <div className="text-[#065F46] font-semibold">確定お見積もり（税別）</div>
-                  <div className="font-mono text-base font-extrabold text-[#059669] mt-0.5 tnum">
-                    ¥398,000（検収後払い）
+                  <div className="text-[#065F46] font-semibold">確定お見積もり例（税別・後払い）</div>
+                  <div className="font-mono text-sm sm:text-base font-extrabold text-[#059669] mt-0.5 tnum">
+                    保守セット初期 ¥248,000
+                  </div>
+                  <div className="font-mono text-[11px] text-[#065F46] tnum">
+                    （単発時 ¥398,000 ／ iOS単体は ¥98,000〜）
                   </div>
                 </div>
               </div>

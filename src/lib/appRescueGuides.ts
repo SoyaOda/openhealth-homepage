@@ -586,7 +586,7 @@ class BookingViewModel(
         {
           question: 'iOS版（iPhone Duo対応）とAndroid版（Tier 3対応）をまとめて一括で引き継げますか？',
           answer:
-            'はい。両OS一括プラン（398,000円〜・税別／ストア審査承認および14項目ストア適合・検収確認完了までの完全後払い）にて、iOS・Android双方のビルド復旧から提出用スクリーンショット作成・審査承認まで一括代行いたします。',
+            'はい。年間保守12ヶ月セット時の両OS初期費用 248,000円〜（単発改修のみの場合は 398,000円〜・いずれも税別／着手金0円・ストア審査承認および14項目ストア適合・検収確認完了後の検収後払い）にて、iOS・Android双方のビルド復旧から提出用スクリーンショット作成・審査承認まで一括代行いたします。',
         },
         {
           question: '社内エンジニアが基幹開発で多忙なため、該当改修だけ切り出して外注（OEM）できますか？',
@@ -665,7 +665,7 @@ class BookingViewModel(
         {
           question: 'Can OpenHealth modernize both iOS and Android apps together under post-approval billing?',
           answer:
-            'Yes. Our Dual-OS Rescue starts at ¥398,000 (tax excl.) with ¥0 upfront until both stores approve the release and our 14-point acceptance checklist is fulfilled.',
+            'Yes. Our Dual-OS Rescue starts at ¥248,000 initial with a 12-month maintenance bundle (or ¥398,000 one-off, tax excl.) with ¥0 upfront until both stores approve the release and our 14-point acceptance checklist is fulfilled.',
         },
         {
           question: 'Do you support white-label OEM pull-request delivery for software vendors and agencies?',
@@ -777,7 +777,7 @@ class BookingViewModel(
         {
           question: '改修が完了したあと、毎月の高額な保守契約に縛られることはありますか？',
           answer:
-            'いいえ、単発改修のみ（iOS単体198,000円〜／両OS 398,000円〜・税別、検収後払い）でのご発注も歓迎しております。ご希望の場合のみ、年次OSアップデート追従と月2時間までの軽微修正を含む定額保守（月額29,800円〜）へ任意で移行いただけます。',
+            'いいえ、単発改修のみ（iOS単体198,000円〜／両OS 398,000円〜・税別、検収後払い）でのご発注も歓迎しております。なお、年次OSアップデート追従と月1回（2h）までの軽微修正を含む12ヶ月定額保守（月額29,800円〜）を同時にお申し込みいただく場合は、初期改修費用が iOS 98,000円〜／両OS 248,000円〜 へ圧縮されます。',
         },
         {
           question: 'お預かりしたソースコードが ChatGPT などの外部AIの学習に使われる心配はありませんか？',
@@ -857,7 +857,7 @@ class BookingViewModel(
         {
           question: 'Is an ongoing monthly retainer mandatory after the rescue update?',
           answer:
-            'No. One-off compliance rescue (from ¥198,000 iOS / ¥398,000 Dual-OS, billed post-approval) is available standalone; our ¥29,800/mo retainer is completely optional.',
+            'No. One-off compliance rescue (from ¥198,000 iOS / ¥398,000 Dual-OS, billed post-approval) is available standalone; bundling our 12-month retainer (¥29,800/mo~) lowers initial migration to ¥98,000 iOS / ¥248,000 Dual-OS.',
         },
         {
           question: 'Do you send our proprietary source code to external consumer AI services?',
@@ -1530,8 +1530,8 @@ end`,
             '自社iOSアプリ（Plates等）開発・AIソフトウェア工学の株式会社OpenHealth（代表取締役・博士：小田 惣也）では、パートナー制作会社様の体制やクライアント関係値に合わせて、案件単位で下記2スキームを自由に使い分けていただけます。経済条件はどちらも「直販標準価格の20%相当がパートナー様の確定利益ベース（または自由上乗せ）」となる完全対称設計です。',
           ],
           bullets: [
-            '【スキームA：黒子OEM卸モデル（貴社名義・直請け維持）】クライアント ⇔ 貴社 ⇔ OpenHealth（黒子再委託）。OEM卸価格（税別）：Green判定 iOS単体 158,400円〜（直販198,000円の20%OFF）／ 両OS一括 318,400円〜（直販398,000円の20%OFF）／ 移行後の月額OEM保守 23,840円〜（直販29,800円の20%OFF）。貴社はクライアントへ 29.8万〜59.8万円＋月額5〜8万円等で自由に値付け可能。ストア審査承認後の検収後払いのため貴社の先行キャッシュアウトは0円。',
-            '【スキームB：トスアップ紹介モデル（PM工数ゼロ・丸投げ）】クライアント ⇔ OpenHealth が直接契約（事前調査0円・検収後払い保証）。ディレクション工数を一切かけたくない案件に最適で、成約・検収完了時にご請求金額（19.8万〜248万円）の 20% を紹介手数料として貴社へお支払いします（例：両OS 39.8万円成約で 79,600円還元）。',
+            '【スキームA：黒子OEM卸モデル（貴社名義・自由値付けで高粗利確保）】クライアント ⇔ 貴社 ⇔ OpenHealth（黒子再委託）。OEM固定卸価格（税別・直販比20%OFF）：保守12ヶ月セット初期 iOS 78,400円〜・両OS 198,400円〜（単発時 iOS 158,400円〜・両OS 318,400円〜）／ 月額OEM保守 23,840円〜。貴社からクライアント様への販売価格は 30万〜50万円＋月額5〜8万円等で自由に設定でき、1案件あたり15万〜30万円超の粗利と継続保守マージンを確保いただけます（着手金0円・審査承認後の検収後払いのため貴社の先行キャッシュアウトは0円、提案時はOpenHealth名義ゼロの白ラベル1枚診断PDFを0円作成）。',
+            '【スキームB：トスアップ紹介モデル（PM工数ゼロ・丸投げ）】クライアント ⇔ OpenHealth が直接契約（事前調査0円・検収後払い）。ディレクション工数を一切かけたくない案件に最適で、成約・検収完了時にご請求金額の 20% を紹介手数料として貴社へお支払いします（Web制作・広告領域への顧客不可侵を覚書で保証）。',
           ],
           codeBlock: {
             label: 'OEMパートナー粗利シミュレーション例（スキームA・顧問先1社の両OS改修＋年間保守を組み込んだ場合）',
@@ -1623,9 +1623,10 @@ agency_net_gross_profit:
             label: 'Symmetric OEM Partner Economics (Tax Excl. · Post-Approval Billing)',
             language: 'yaml',
             code: `scheme_a_white_label_wholesale:
-  ios_single_green: "¥158,400 (20% off ¥198,000 direct)"
-  dual_os_green:    "¥318,400 (20% off ¥398,000 direct)"
-  monthly_retainer: "from ¥23,840/mo (20% off ¥29,800/mo)"
+  ios_bundle_initial: "¥78,400 (20% off ¥98,000 direct 12-mo bundle)"
+  ios_single_spot:    "¥158,400 (20% off ¥198,000 direct spot)"
+  dual_os_spot:       "¥318,400 (20% off ¥398,000 direct spot)"
+  monthly_retainer:   "from ¥23,840/mo (20% off ¥29,800/mo)"
 scheme_b_referral_commission:
   payout_rate:      "20% of closed rescue contract value upon store approval"`,
           },

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { track } from '@vercel/analytics'
 
 type SimulatorMode = 'legacy' | 'broken' | 'rescued'
@@ -336,6 +336,7 @@ interface InquiryFormProps {
   isJa: boolean
   variant: 'a' | 'b'
   initialApp?: string
+  initialCompany?: string
 }
 
 export function DiagnosisShareToolbar({
@@ -352,6 +353,28 @@ export function DiagnosisShareToolbar({
   statusSummary: string
 }) {
   const [copiedShare, setCopiedShare] = useState(false)
+
+  useEffect(() => {
+    let sent = false
+    const emitHumanView = () => {
+      if (sent) return
+      sent = true
+      track('app_rescue_diagnosis_human_view', {
+        trackId: String(trackId),
+      })
+    }
+    const timer = window.setTimeout(emitHumanView, 4000)
+    const onScroll = () => {
+      if (window.scrollY > 120) {
+        emitHumanView()
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [trackId, trackName])
 
   const handleCopyShare = async () => {
     const shareUrl = `https://www.openhealth.co.jp/ja/app-rescue/diagnosis?id=${trackId}`
@@ -581,8 +604,13 @@ export function LiveAppStoreChecker({ isJa }: { isJa: boolean }) {
   )
 }
 
-export function DiagnosisInquiryCard({ isJa, variant, initialApp = '' }: InquiryFormProps) {
-  const [company, setCompany] = useState('')
+export function DiagnosisInquiryCard({
+  isJa,
+  variant,
+  initialApp = '',
+  initialCompany = '',
+}: InquiryFormProps) {
+  const [company, setCompany] = useState(initialCompany)
   const [appUrl, setAppUrl] = useState(initialApp)
   const [situation, setSituation] = useState(
     isJa
@@ -595,7 +623,10 @@ export function DiagnosisInquiryCard({ isJa, variant, initialApp = '' }: Inquiry
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    track(`app_rescue_form_draft_v_${variant}`)
+    track(`app_rescue_form_draft_v_${variant}`, {
+      prefilled: initialApp.length > 0 ? 'yes' : 'no',
+      segment: situation.includes('OEM') ? 'oem_agency' : 'direct',
+    })
 
     const subject = isJa
       ? `【2027年4月アプリ要件・無料一次確認】${company} / ${appUrl}`

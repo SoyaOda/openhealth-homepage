@@ -354,8 +354,8 @@ export default async function AppRescueGuideArticlePage(props: {
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-300 leading-[1.8] jp-phrase">
                     {isJa
-                      ? '営業電話やヒアリング会議は不要です。「公開メタデータ3秒照合 → 署名不要の差し入れ型機密保持誓約書PDF＋0円一次コード静的診断 → ストア審査承認後の検収精算（iOS単体198,000円〜／両OS 398,000円〜・税別）」までテキストのみで迅速に完結します。'
-                      : 'Complete the entire diagnostic and rescue flow asynchronously: 3-second public metadata check → 1-way Confidentiality Pledge PDF + ¥0 static repo triage → post-approval invoicing.'}
+                      ? '営業電話やヒアリング会議は不要です。「ストアURLのみでの前任引継テンプレ・白ラベル提案PDF（0円）→ 署名不要の差し入れ型機密保持誓約書PDF＋0円一次コード静的診断 → 着手金0円・ストア審査承認後の検収後払い（保守12ヶ月セット時 iOS初期 98,000円〜・両OS初期 248,000円〜／単発時 iOS 198,000円〜・両OS 398,000円〜・税別）」までメール完結します。'
+                      : 'Complete the entire diagnostic and rescue flow asynchronously: URL-only handover checklist or white-label agency PDF (¥0) → 1-way Confidentiality Pledge PDF + ¥0 static repo triage → ¥0-upfront post-approval billing (bundle initial from ¥98,000 iOS / spot from ¥198,000).'}
                   </p>
                 </div>
 
@@ -443,26 +443,26 @@ export default async function AppRescueGuideArticlePage(props: {
                 <ul className="space-y-2 text-xs text-[#344054] leading-relaxed">
                   <li className="flex items-start gap-2">
                     <span className="font-mono font-bold text-[#059669]">✓</span>
-                    <span className="jp-phrase">
+                    <span className="jp-phrase tnum">
                       {isJa
-                        ? '署名不要の差し入れ型機密保持誓約書PDFを即日送付'
-                        : 'Immediate 1-way signed Confidentiality Pledge PDF'}
+                        ? 'ストアURLのみで前任引継テンプレ／制作会社様向け白ラベル提案PDFを0円送付'
+                        : 'Free URL-only handover checklist or white-label agency client PDF'}
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="font-mono font-bold text-[#059669]">✓</span>
                     <span className="jp-phrase">
                       {isJa
-                        ? 'ローカル静的解析（外部AI送信ゼロ）で0円確定見積'
-                        : '100% local static triage (zero external AI upload)'}
+                        ? '署名不要の差し入れ型機密保持誓約書PDF＋ローカル静的解析（外部AI送信ゼロ）'
+                        : '1-way Confidentiality Pledge PDF + 100% local static triage'}
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="font-mono font-bold text-[#059669]">✓</span>
                     <span className="jp-phrase tnum">
                       {isJa
-                        ? '公式シミュレータ＋クラウド実機14項目検収＆審査合格後の後払い（iOS 19.8万円〜）'
-                        : '14-point simulator + cloud-device check & post-approval billing (from ¥198k)'}
+                        ? '着手金0円・14項目検収＆審査承認後の後払い（保守セット初期 9.8万円〜／単発19.8万円〜）'
+                        : '¥0 upfront · post-approval billing (bundle initial from ¥98k / spot ¥198k)'}
                     </span>
                   </li>
                 </ul>

@@ -268,7 +268,7 @@ export default async function AppRescueGuidesHubPage(props: {
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-[1.8] jp-phrase">
                 {isJa
-                  ? '署名不要の差し入れ型機密保持誓約書PDF＋0円一次コード静的診断 → Xcode 27 / Android 公式シミュレータ・エミュレータおよびクラウド実機環境（Remote TestKit等）による14項目検収 → ストア審査承認後の検収精算（iOS単体 198,000円〜／両OS 398,000円〜・税別）まで、メール＆ドキュメントのみで完結いただけます。'
+                  ? 'ストアURLのみでの前任引継チェックリスト・OEM白ラベル診断PDF（0円）→ 署名不要の差し入れ型機密保持誓約書PDF＋0円一次コード静的診断 → Xcode 27 / Android 公式シミュレータ・エミュレータおよびクラウド実機環境（Remote TestKit等）による14項目検収 → 着手金0円・ストア審査承認後の検収後払い（保守12ヶ月セット時 iOS初期 98,000円〜・両OS初期 248,000円〜／単発時 iOS 198,000円〜・両OS 398,000円〜・税別）までメール完結で対応します。'
                   : 'Pre-signed 1-way Confidentiality Pledge PDF + ¥0 local static code triage → 14-point verification on Xcode 27 / Android official simulators & emulators plus cloud real-device environments (Remote TestKit, etc.) → post-approval billing.'}
               </p>
             </div>

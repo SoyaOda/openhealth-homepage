@@ -5,7 +5,10 @@ import { getDictionary } from '@/lib/dictionary'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { type Locale } from '@/lib/i18n'
-import { DiagnosisShareToolbar } from '@/components/app-rescue/AppRescueInteractive'
+import {
+  DiagnosisInquiryCard,
+  DiagnosisShareToolbar,
+} from '@/components/app-rescue/AppRescueInteractive'
 
 interface ItunesAppRecord {
   trackId: number
@@ -14,7 +17,7 @@ interface ItunesAppRecord {
   sellerName: string
   version: string
   minimumOsVersion: string
-  currentVersionReleaseDate: string
+  currentVersionReleaseDate: string | null
   screenshotUrls: string[]
   ipadScreenshotUrls: string[]
   artworkUrl512?: string
@@ -70,9 +73,10 @@ async function fetchAppStoreRecord(trackId: string): Promise<ItunesAppRecord | n
     minimumOsVersion:
       typeof item.minimumOsVersion === 'string' ? item.minimumOsVersion : '不明',
     currentVersionReleaseDate:
-      typeof item.currentVersionReleaseDate === 'string'
+      typeof item.currentVersionReleaseDate === 'string' &&
+      item.currentVersionReleaseDate.length >= 10
         ? item.currentVersionReleaseDate
-        : '2025-01-01T00:00:00Z',
+        : null,
     screenshotUrls: Array.isArray(item.screenshotUrls)
       ? item.screenshotUrls.filter((u): u is string => typeof u === 'string')
       : [],
@@ -125,17 +129,19 @@ export default async function DynamicDiagnosisPage(props: {
   }
 
   const now = new Date()
-  const releaseDate = new Date(app.currentVersionReleaseDate)
-  const releaseStr = releaseDate.toISOString().slice(0, 10)
-  const daysStale = Math.max(
-    0,
-    Math.floor((now.getTime() - releaseDate.getTime()) / (1000 * 60 * 60 * 24))
-  )
+  const releaseDate = app.currentVersionReleaseDate
+    ? new Date(app.currentVersionReleaseDate)
+    : null
+  const releaseStr = releaseDate ? releaseDate.toISOString().slice(0, 10) : '公開API未取得'
+  const daysStale = releaseDate
+    ? Math.max(0, Math.floor((now.getTime() - releaseDate.getTime()) / (1000 * 60 * 60 * 24)))
+    : null
 
   const minOsNum = parseOsVersion(app.minimumOsVersion)
   const isBlockedNowMinOs = minOsNum !== null && minOsNum < 13
   const isBlockedSpring2027MinOs = minOsNum !== null && minOsNum >= 13 && minOsNum < 15
-  const isPreIos27Sdk = releaseDate < new Date('2026-09-15T00:00:00Z')
+  const isPreIos27Sdk =
+    releaseDate !== null ? releaseDate < new Date('2026-09-15T00:00:00Z') : true
   const hasIpad = app.ipadScreenshotUrls.length > 0
   const isLowRisk = !isBlockedNowMinOs && !isBlockedSpring2027MinOs && !isPreIos27Sdk
 
@@ -232,7 +238,7 @@ export default async function DynamicDiagnosisPage(props: {
                         : 'bg-[#ECFDF5] text-[#065F46] border-[#059669]/30'
                     }`}
                   >
-                    最終更新: {releaseStr}（{daysStale}日経過）
+                    最終更新: {daysStale !== null ? `${releaseStr}（${daysStale}日経過）` : releaseStr}
                   </span>
                   <span
                     className={`px-2.5 py-0.5 rounded-md font-mono tnum border ${
@@ -358,10 +364,10 @@ export default async function DynamicDiagnosisPage(props: {
                 <h2 className="text-base sm:text-lg font-extrabold text-[#0B1220] jp-phrase">
                   {isLowRisk
                     ? '次回更新時の14項目ストア適合・検収確認や、定額アプリ保守（月額29,800円〜）のご相談はこちら'
-                    : '【Zoom商談不要・0円一次コード静的診断】2027年4月以降の更新予定がある場合の技術引き継ぎ'}
+                    : '【コード未回収でもURLのみで0円開始】前任引継テンプレ送付〜検収後払い改修のご案内'}
                 </h2>
                 <p className="text-xs sm:text-sm text-[#344054] leading-relaxed jp-phrase">
-                  当時の開発会社との保守契約が終了している場合や、社内エンジニアが基幹開発で多忙な場合、株式会社OpenHealthにて<strong>署名不要の差し入れ型機密保持誓約書PDF＋0円一次コード静的診断 → Xcode 27 / Android 公式シミュレータ・エミュレータおよびクラウド実機環境（Remote TestKit等）による14項目検収 → ストア審査承認後の検収精算（iOS単体19.8万円〜）</strong>までメール＆ドキュメント完結でお引き受けしております。
+                  当時の開発会社との保守契約が終了しソースコード・署名鍵の所在が不明な段階でも、株式会社OpenHealthにて<strong>①ストアURLのみでの公開リスク診断書＋前任開発元への引き継ぎ確認テンプレ（0円）→ ②署名不要の差し入れ型機密保持誓約書PDF＋0円一次コード静的診断 → ③Xcode 27 / Android 公式シミュレータ・エミュレータ＋クラウド実機（Remote TestKit等）による14項目検収 → ④着手金0円・ストア審査承認後の検収後払い（保守12ヶ月セット時 iOS初期9.8万円〜／単発19.8万円〜）</strong>までメール完結（ご希望時のみ15分通話も可）でお引き受けしております。
                 </p>
               </div>
               <div className="shrink-0 flex flex-col sm:flex-row gap-2.5">
@@ -372,14 +378,22 @@ export default async function DynamicDiagnosisPage(props: {
                   無料診断書の実物見本を見る
                 </Link>
                 <Link
-                  href={`/${locale}/app-rescue#diagnosis`}
+                  href={`/${locale}/app-rescue?app=${encodeURIComponent(app.trackName)}#pricing`}
                   className="inline-flex items-center justify-center gap-1.5 bg-[#175CD3] hover:bg-[#1849A9] text-white font-bold text-sm px-5 py-3.5 rounded-xl transition-colors whitespace-nowrap"
                 >
-                  <span>対応範囲・料金詳細を見る</span>
+                  <span>対応範囲・料金比較を見る</span>
                   <span aria-hidden="true" className="font-mono">→</span>
                 </Link>
               </div>
             </div>
+
+            {/* Inline Pre-Filled 1-Click Diagnosis / Handover Checklist Request */}
+            <DiagnosisInquiryCard
+              isJa={locale === 'ja'}
+              variant="a"
+              initialCompany={app.sellerName}
+              initialApp={`${app.trackName} (Track ID: ${app.trackId})`}
+            />
 
             <div className="pt-2 border-t border-slate-900/[0.06] flex flex-col sm:flex-row justify-between gap-2 text-[11px] text-[#667085] font-mono">
               <span>作成：株式会社 OpenHealth（https://www.openhealth.co.jp） / info@openhealth.co.jp</span>
